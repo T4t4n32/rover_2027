@@ -1,0 +1,83 @@
+<!-- Template: fases_desarrollo.md -->
+<!-- Generado por robotics-sdd — Plan de Fases RUP -->
+
+# Plan de Fases de Desarrollo: ROVER JJSS 7369
+
+**Versión:** 1.0.0  
+**Fecha:** 2026-11-29  
+**Modelo de Ciclo de Vida:** Rational Unified Process (RUP) adaptado a Robótica Competitiva (TRL 3 a TRL 5).  
+**Hito Final:** Prueba de Campo Presencial (23 de abril de 2027).  
+
+---
+
+## 1. Configuración de Entorno de Desarrollo (Hard Rule)
+
+Cada estación de trabajo y el SoC del rover deben configurar el entorno de ejecución mediante:
+```bash
+cd /home/t4t4n32/Documents/rover_2027
+# Creación del entorno virtual aislado con acceso a paquetes del sistema (rclpy)
+python3 -m venv --system-site-packages .venv
+# Activación obligatoria
+source .venv/bin/activate
+```
+*Toda compilación con `colcon` y ejecución de scripts Python debe realizarse con `.venv` activo.*
+
+---
+
+## 2. Cronograma de Fases e Hitos (WBS)
+
+### Fase 1: Inception (Concepción y Requisitos) — [CERRADA: 2026-11-29]
+- **Gate G0 Aprobado:** Requisitos oficiales de AESS analizados, descarte de Dongguan, confirmación de tornillo sinfín y stack ROS2 Humble + Ubuntu 22.04.
+- **Entregables:** `docs/contexto_funcional.md` v1.0.0 y `docs/registro_decisiones.md` v1.0.0.
+
+---
+
+### Hito Administrativo Inmediato: Inscripción Oficial AESS (15 de diciembre de 2026)
+- **Objetivo:** Formalizar la participación ante IEEE AESS Colombia y la Universidad Distrital.
+- **Entregables:**
+  1. Placa oficial registrada: `JJSS 7369`.
+  2. Abstract técnico de 90 palabras.
+  3. Descripción de arquitectura de 120 palabras.
+  4. Registro de equipo: Sebastián (Líder), Juan Diego, Juan José, Juan Sebastián.
+
+---
+
+### Fase 2: Elaboration (Arquitectura y Retiro de Riesgos) — [2026-11-30 a 2027-01-30]
+- **Objetivo:** Retirar los tres riesgos técnicos mayores (TRL 3 / CDR) y generar la documentación teórica evaluable.
+- **Sprint 2.1 (Mecánica y Sinfín):**
+  - Modelado CAD del chasis dentro del cubo de 60x60x60 cm.
+  - Prototipo de banco del mecanismo de tornillo sinfín (perforación vertical a 3 cm y dispensador de 3 semillas).
+- **Sprint 2.2 (Electrónica y micro-ROS):**
+  - Montaje de banco de pruebas ESP32 con micro-ROS Agent en Raspberry Pi.
+  - Calibración de bus I2C (BME280) y lecturas de radiación UV y pH.
+- **Sprint 2.3 (Telemetría y Dashboard):**
+  - Implementación del broker MQTT con payload JSON cifrado (MSPI).
+  - Mock del Dashboard web de datos abiertos.
+- **Gate G1 y Entregables Oficiales (Fecha límite: 30 de enero de 2027):**
+  - Presentación CDR (Critical Design Review): 6–8 diapositivas.
+  - Paper IEEE de avance: 3 páginas con formato de conferencia IEEE.
+  - BOM (Bill of Materials): Análisis de viabilidad con componentes locales.
+
+---
+
+### Fase 3: Construction (Integración de Hardware y Software) — [2027-02-01 a 2027-03-20]
+- **Objetivo:** Construir el rover físico completo y funcional (TRL 4).
+- **Sprint 3.1:** Fabricación y ensamble mecánico del chasis definitivo, tren de tracción y sujeción del sinfín.
+- **Sprint 3.2:** Cableado y aislamiento de potencia (batería, regulador DC-DC buck, driver de motores y sensores).
+- **Sprint 3.3:** Integración del software ROS 2 (nodo FSM de misión, teleoperación asistida con joystick/web y Watchdog de seguridad).
+- **Gate G2 (20 de marzo de 2027):** Video demostrativo de funcionamiento continuo de ≤2 minutos en banco/piso plano (requisito TRL 4 de la convocatoria).
+
+---
+
+### Fase 4: Transition (Pruebas de Campo y Calibración Final) — [2027-03-21 a 2027-04-22]
+- **Objetivo:** Validación en entorno representativo de pista de arena/piedra (TRL 5).
+- **Sprint 4.1:** Ensayos en pista de prueba de 1 x 6 metros; ajuste de velocidad y tracción para cumplir recorrido en <10 minutos.
+- **Sprint 4.2:** Pruebas repetitivas de perforación y siembra de 3 semillas a 3 cm en sustrato compactado.
+- **Sprint 4.3:** Elaboración del póster ilustrativo para la defensa presencial.
+- **Gate G3 (Prueba General Cero - 15 de abril de 2027):** Simulación completa de la misión con cronómetro oficial y verificación de telemetría a 10 metros.
+
+---
+
+### Hito Final: Certamen Presencial ROVER 2027 (23 de abril de 2027)
+- **Lugar:** Universidad Distrital Francisco José de Caldas, sede Aduanilla de Paiba (Calle 13 # 31-75, Bogotá).
+- **Actividades:** Defensa teórica del proyecto + Prueba oficial en pista de competencia (100 puntos de rúbrica).

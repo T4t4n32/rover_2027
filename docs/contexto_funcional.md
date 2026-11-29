@@ -1,0 +1,104 @@
+<!-- Template: contexto_funcional.md -->
+<!-- Generado por robotics-sdd — Fase 1 (Inception RUP, Gate G0 Cerrado) -->
+
+# Contexto Funcional: ROVER JJSS 7369
+
+**Fecha de creación:** 2026-11-24  
+**Última actualización:** 2026-11-29  
+**Versión:** 1.0.0 (Línea Base Aprobada - Gate G0 Cerrado)  
+**Autor:** Lucky / robotic-rup (orquestador RUP/robotics-sdd) + Sebastián (Líder de Proyecto)  
+**Estado:** APROBADO por Sebastián  
+
+**Fuente normativa:** https://aesscolombia.blogspot.com/p/rover-2027.html  
+(Reto de Innovación ROVER 2027, AESS Colombia / Universidad Distrital Francisco José de Caldas, IEEE AESS. Documento original: Germán Cabuya Parra.)
+
+---
+
+## 1. ¿Qué es el proyecto?
+
+Un rover terrestre con arquitectura IoT de tres capas (percepción, red, aplicación) construido para el "Reto de Innovación ROVER 2027": certamen de robótica terrestre y simulación de exploración marciana organizado por IEEE AESS Colombia y la Universidad Distrital Francisco José de Caldas. 
+
+El rover debe recorrer de forma semi-autónoma asistida una pista de terreno irregular que simula suelo marciano/agrícola (~1 x 6 m) en un tiempo inferior a 10 minutos, portando una suite de sensores ambientales calibrados, cámara de video y micrófono, ejecutando en cabecera o punto designado una siembra de precisión de tres semillas de maíz a exactamente 3 cm de profundidad mediante un tornillo sinfín vertical, mientras transmite telemetría en tiempo real mediante MQTT a una estación base situada a 10 metros.
+
+## 2. ¿Qué problema resuelve?
+
+Demostrar un sistema robótico móvil robusto de bajo costo con componentes locales para agricultura de precisión y exploración en terrenos hostiles, capaz de:
+1. Navegar terreno no estructurado (arena, piedra, tierra arcillosa).
+2. Adquirir y validar variables agro-climáticas (temperatura, humedad, presión atmosférica, radiación UV, pH).
+3. Transmitir telemetría segura bajo lineamientos de Gobierno Digital (MSPI / datos abiertos).
+4. Ejecutar siembra de precisión mecánica confiable sin depender de mecanismos complejos de múltiples grados de libertad que eleven el consumo de energía y la masa.
+
+## 3. Idea Central
+
+Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectura híbrida ROS2 Humble + micro-ROS ESP32, chasis todo-terreno a medida (60x60x60 cm ±25%) y sistema de perforación/dosificación por tornillo sinfín a 3 cm de profundidad.
+
+## 4. Funcionalidades Principales
+
+### 4.1 Funcionalidades Core (MVP — Rúbrica Oficial de Evaluación)
+
+| ID | Funcionalidad | Descripción | Prioridad |
+|---|---|---|---|
+| F-01 | Locomoción todo-terreno | Chasis nuevo (60x60x60 cm ±25%), tracción en terreno simulado (1x6 m arena/piedra/tierra) en <10 min | Alta (Obligatorio) |
+| F-02 | Sensado agro-ambiental | Monitoreo y calibración de temperatura, humedad de aire, presión atmosférica, radiación UV y pH | Alta (Obligatorio) |
+| F-03 | Mecanismo de siembra sinfín | Actuador vertical de tornillo sinfín con tolva dosificadora para 3 semillas de maíz a 3 cm exactos | Alta (Obligatorio) |
+| F-04 | Percepción audiovisual | Cámara HD para navegación/monitoreo de pista + micrófono a bordo | Alta (Obligatorio) |
+| F-05 | Telemetría bidireccional | Enlace inalámbrico (WiFi 2.4/5GHz) a estación base (10 m), protocolo MQTT con cifrado simétrico (MSPI) | Alta (Obligatorio) |
+| F-06 | Estación Base / Dashboard | Interfaz gráfica receptora de telemetría, almacenamiento estructurado (JSON/XML) y formato Datos Abiertos | Alta (Obligatorio) |
+
+### 4.2 Funcionalidades Extendidas (Elaboration / Construction)
+
+| ID | Funcionalidad | Descripción | Prioridad |
+|---|---|---|---|
+| F-07 | Navegación asistida (Semi-autónoma) | Control por odometría/IMU y telemetría asistida en ROS2 Humble con parada de emergencia | Media |
+| F-08 | Telemetría de diagnóstico | Monitoreo de batería (voltaje/corriente), temperatura de SoC Raspberry Pi y estado de nodos | Media |
+
+## 5. Stakeholders y Equipo de Trabajo
+
+### Equipo "JJSS" (Placa: JJSS 7369)
+- **Sebastián:** Líder de Proyecto, Arquitectura de Hardware, Integración y Control ROS2.
+- **Juan Diego:** Co-desarrollador (Electrónica / Telemetría MQTT / Sensores).
+- **Juan José:** Co-desarrollador (Diseño Mecánico / Mecanismo Sinfín / Chasis).
+- **Juan Sebastián:** Co-desarrollador (Software de Estación Base / Dashboard / Documentación).
+
+### Stakeholders Externos
+- **Jurado de Interventoría (IEEE AESS / IEEE PES):** Evaluación contra rúbrica de 100 puntos.
+- **AESS Colombia / Universidad Distrital Francisco José de Caldas:** Entidad convocante.
+- **Comunidad de Datos Abiertos:** Consumo de telemetría en formatos estandarizados.
+
+## 6. Restricciones y Supuestos
+
+### Restricciones Normativas (Convocatoria)
+- **Dimensiones:** Chasis de 60 x 60 x 60 cm (±25%).
+- **Pista de prueba:** 1 m ancho x 6 m largo con arena, piedra y tierra; tiempo límite <10 minutos.
+- **Siembra:** Exactamente 3 semillas de maíz a 3 cm de profundidad.
+- **Estación Base:** Separada 10 m lineales del inicio de pista. Protocolo MQTT/CoAP con cifrado básico.
+- **Formato:** JSON/XML en Dashboard público de Datos Abiertos.
+- **Fechas Hito:**
+  - **15 de diciembre de 2026:** Cierre definitivo de inscripción (Placa, Abstract 90 palabras, Descripción 120 palabras, datos de equipo).
+  - **30 de enero de 2027:** Entrega de CDR (6-8 diapositivas), Paper IEEE (3 páginas), BOM local.
+  - **23 de abril de 2027:** Evento presencial y prueba de campo en sede Aduanilla de Paiba (Calle 13 # 31-75, Bogotá).
+
+### Supuestos y Decisiones Técnicas Consolidadas (Línea Base G0)
+- ✅ **Stack de Software:** ROS2 Humble sobre Ubuntu 22.04 LTS en Compute Principal (Raspberry Pi 4 o 5). Modo semi-autónomo asistido (RD-001).
+- ✅ **Chasis y Cómputo (RD-002):** Chasis nuevo diseñado y fabricado para el certamen. Se descarta Dongguan (incompatible con ROS2 Humble, dimensiones no aptas y activo restringido del semillero). Microcontrolador ESP32 con micro-ROS para tiempo real.
+- ✅ **Mecanismo de Siembra (RD-004):** Perforación vertical con tornillo sinfín (auger drill) accionado por motor DC/paso a paso y servomecanismo de tolva para dosificación de 3 semillas. Se descarta brazo robótico por ineficiencia en grados de libertad y peso.
+- ✅ **Placa e Identidad (RD-005):** Placa oficial asignada `JJSS 7369`.
+
+## 7. Métricas de Éxito (Rúbrica de 100 Puntos)
+
+| Componente | Puntos | Criterio de Cumplimiento en Diseño |
+|---|---|---|
+| Mecánica y Energía | 22 pts | Chasis dentro de cotas, tracción efectiva en arena/piedra, autonomía de batería >30 min |
+| Hardware e Instrumentación | 20 pts | Sensores calibrados con error <5%, siembra a 3 cm (±2 mm) con tornillo sinfín |
+| Software, Red y Telemetría | 20 pts | Nodos ROS2 estables, publicación MQTT periódica (1 Hz), cifrado en payload |
+| Gestión de Datos y Dashboard | 20 pts | Visualización en Dashboard, esquemas JSON validados, exportación a datos abiertos |
+| Sustentación y Documentación | 18 pts | CDR riguroso, Paper IEEE 3 páginas, BOM sustentado en economía local |
+| **Total** | **100 pts** | **Evaluación Global de Interventoría** |
+
+---
+
+**Histórico de cambios:**
+| Fecha | Versión | Cambio | Autor |
+|---|---|---|---|
+| 2026-11-24 | 0.1.0 | Creación inicial de requerimientos | Lucky |
+| 2026-11-29 | 1.0.0 | Cierre de Gate G0: Descarte de Dongguan, confirmación de tornillo sinfín, asignación de placa JJSS 7369 y equipo completo | robotic-rup + Sebastián |

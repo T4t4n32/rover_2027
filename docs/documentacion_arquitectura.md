@@ -1,0 +1,133 @@
+<!-- Template: documentacion_arquitectura.md -->
+<!-- Generado por robotics-sdd — Fase 2 (Elaboration RUP, Gate G1) -->
+
+# Documentación de Arquitectura de Sistema: ROVER JJSS 7369
+
+**Fecha:** 2026-11-29  
+**Versión:** 1.0.0 (Línea Base de Elaboration)  
+**Autor:** robotic-rup / Lucky (Arquitecto de Sistemas) + Sebastián (Líder Técnico)  
+**Estado:** Propuesta de Arquitectura para Gate G1  
+
+---
+
+## 1. Visión General de la Arquitectura
+
+El sistema se basa en una **arquitectura IoT de tres capas** integrada con el framework robótico **ROS2 Humble**, combinando cómputo distribuido entre un cerebro de alto nivel (Raspberry Pi), una capa de tiempo real embebida (ESP32 con micro-ROS) y una Estación Base de control y telemetría.
+
+```
++-----------------------------------------------------------------------------------+
+|                        CAPA 3: APLICACIÓN (Estación Base a 10m)                   |
+|  - Dashboard Web (Datos Abiertos / JSON)                                         |
+|  - Broker MQTT (Eclipse Mosquitto) con Cifrado Simétrico MSPI                    |
+|  - Teleoperación / Botón de Parada de Emergencia (E-STOP)                         |
++------------------------------------------^----------------------------------------+
+                                           | WiFi 2.4/5 GHz (MQTT / CoAP)
++------------------------------------------v----------------------------------------+
+|                   CAPA 2: RED Y CÓMPUTO SUPERIOR (Raspberry Pi 4/5)               |
+|   Sistema Operativo: Ubuntu 22.04 LTS | Middleware: ROS 2 Humble                  |
+|                                                                                   |
+|   [Nodo Telemetry Bridge] <---> [Nodo Misión / FSM] <---> [Nodo Cámara/Audio]     |
+|          ^                               ^                        ^               |
+|          | (Topics ROS2)                 |                        |               |
+|   [micro-ROS Agent] <--------------------+                        |               |
++----------^--------------------------------------------------------+---------------+
+           | UART / Serial (115200 / 921600 baud)                   | USB
++----------v--------------------------------------------------------v---------------+
+|              CAPA 1: PERCEPCIÓN Y TIEMPO REAL (ESP32 Micro-ROS Client)             |
+|                                                                                   |
+|  - Tracción: Puente H (PWM motores DC con encoders de cuadratura)                 |
+|  - Siembra: Tornillo Sinfín Vertical (Motor barrena + Servo tolva 3 semillas)    |
+|  - Suite Ambiental: BME280 (Temp, Hum, Presión), Sensor UV, Sensor de pH          |
+|  - Fin de carrera / Sensor de profundidad a 3 cm exactos                          |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+## 2. Componentes de Hardware y Distribución de Cómputo
+
+### 2.1 Cómputo de Alto Nivel: Raspberry Pi 4B (4GB/8GB) o Raspberry Pi 5
+- **Función:** Coordinador de misión, nodo de telemetría MQTT, procesamiento de video HD, servidor micro-ROS agent.
+- **Alimentación:** Convertidor DC-DC Buck regulado a 5.1V / 3.5A aislado de la etapa de potencia de motores.
+- **Comunicaciones:**
+  - WiFi para enlace a Estación Base (distancia nominal: 10 metros en línea de vista).
+  - Serial UART hacia ESP32.
+  - Cámara USB / CSI para video en cabina.
+
+### 2.2 Controlador de Tiempo Real y Actuación: ESP32 NodeMCU-32S
+- **Función:** Ejecución de bucles de control PID de motores, decodificación de pulsos de encoders, lectura periódica de buses I2C y entradas analógicas, control de estado del mecanismo de siembra.
+- **Middleware:** `micro-ROS` para comunicación nativa con ROS 2 Humble sin intermediarios seriales customizados frágiles.
+- **Periféricos:**
+  - Driver de potencia (e.g. L298N reforzado o BTS7960) para tracción en terreno pesado.
+  - Driver de control para motorreductor de tornillo sinfín + Servo SG90/MG995 para la compuerta de semillas.
+  - Bus I2C para sensor agro-ambiental BME280.
+  - Entradas ADC para sonda de pH y sensor de radiación UV.
+
+### 2.3 Mecanismo de Siembra de Precisión por Tornillo Sinfín
+- **Principio físico:** Barrena helicoidal guiada verticalmente sobre el eje Z con tope mecánico y sensor de fin de carrera calibrado a **3 cm**.
+- **Secuencia de operación:**
+  1. El rover se detiene en la estación de siembra designada (`cmd_vel = 0`).
+  2. El motorreductor acciona el tornillo sinfín en sentido horario penetrando el sustrato (arena/tierra).
+  3. Al alcanzar el sensor de profundidad de 3 cm, el motor se detiene.
+  4. La tolva rotativa/servo dosificador libera 1 semilla de maíz por ciclo (3 repeticiones consecutivas o simultáneas según tolva).
+  5. El sinfín gira en sentido inverso para compactar ligeramente el hoyo y se retrae a posición de reposo.
+  6. Se emite evento de confirmación de siembra vía telemetría a la Estación Base.
+
+---
+
+## 3. Arquitectura de Software y Nodos ROS2
+
+### 3.1 Grafo de Nodos Principales
+1. **`micro_ros_agent`:** Puente serial-DDS entre el microcontrolador ESP32 y el grafo ROS 2.
+2. **`telemetry_bridge_node`:**
+   - Suscribe a `/environment_data`, `/rover_status`, `/seeding_status`.
+   - Serializa a JSON bajo estándar de la convocatoria.
+   - Aplica cifrado simétrico ligero (AES-128 / MSPI) y publica en el broker MQTT de la Estación Base (`topic: rover/jjss7369/telemetry`).
+3. **`mission_controller_node`:** Máquina de estados finitos (FSM) que orquesta las fases de la prueba:
+   - `ESTADO_INICIO` -> `ESTADO_NAVEGACION` -> `ESTADO_SENSADO` -> `ESTADO_SIEMBRA` -> `ESTADO_FIN`.
+4. **`safety_watchdog_node`:** Monitoreo de heartbeat de enlace inalámbrico. En caso de pérdida de señal >2 segundos, frena el rover (`E-STOP activo`).
+
+### 3.2 Tópicos e Interfaces de Mensajes (Topics ROS2)
+| Tópico | Tipo de Mensaje | Frecuencia | Descripción |
+|---|---|---|---|
+| `/cmd_vel` | `geometry_msgs/msg/Twist` | 10 Hz | Comandos de velocidad lineal y angular |
+| `/odom` | `nav_msgs/msg/Odometry` | 20 Hz | Estimación de desplazamiento calculada por encoders |
+| `/env/sensors` | `rover_interfaces/msg/AgroSensors` | 1 Hz | Lecturas calibradas: temp, hum, pres, UV, pH |
+| `/seeding/command` | `std_msgs/msg/String` | On-demand | Disparo de secuencia de siembra (`START`, `ABORT`) |
+| `/seeding/status` | `std_msgs/msg/String` | 2 Hz | Estado del mecanismo (`IDLE`, `DRILLING`, `DROPPING`, `DONE`) |
+
+---
+
+## 4. Telemetría IoT y Formato de Datos Abiertos
+
+### Estructura de Payload JSON (Broker MQTT)
+```json
+{
+  "placa": "JJSS 7369",
+  "timestamp": 1795874400,
+  "telemetria": {
+    "bateria_volt": 11.8,
+    "temperatura_cpu": 48.2,
+    "modo": "SEMI_AUTONOMO"
+  },
+  "sensores_ambientales": {
+    "temperatura_aire_c": 19.4,
+    "humedad_relativa_pct": 68.1,
+    "presion_hpa": 745.2,
+    "radiacion_uv_index": 3.2,
+    "ph_suelo": 6.8
+  },
+  "mision_siembra": {
+    "semillas_sembradas": 3,
+    "profundidad_cm": 3.0,
+    "estado": "COMPLETADA"
+  },
+  "seguridad_hash": "a4f89b3c10e6d2..."
+}
+```
+
+---
+
+## 5. Decisiones de Diseño y Trade-offs
+- **micro-ROS vs Serial Manual:** Se adopta micro-ROS por garantizar tipos de datos fuertemente tipados, serialización CDR eficiente y trazabilidad ROS2 nativa, reduciendo errores de parseo por strings seriales.
+- **Tornillo Sinfín vs Brazo:** Elimina 3 servomotores de alto consumo, reduciendo el riesgo de vuelco por centro de masa alto y asegurando los 3 cm exactos mediante tope lineal directo.
