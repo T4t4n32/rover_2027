@@ -22,12 +22,12 @@
 
 > *Nota de equipo:* El equipo opera sin jerarquías rígidas ni cargos fijos. Para efectos administrativos de registro ante AESS, Sebastián actúa como contacto representativo.
 
-| Integrante | Condición en Formulario | Modalidad de Trabajo |
-|---|---|---|
-| **Sebastián** | Contacto / Representante | Co-desarrollo multidisciplinar |
-| **Juan Diego** | Integrante expositor | Co-desarrollo multidisciplinar |
-| **Juan José** | Integrante expositor | Co-desarrollo multidisciplinar |
-| **Juan Sebastián** | Integrante expositor | Co-desarrollo multidisciplinar |
+| Integrante         | Condición en Formulario | Modalidad de Trabajo           |
+| ------------------ | ----------------------- | ------------------------------ |
+| **Sebastián**      | Integrante expositor    | Co-desarrollo multidisciplinar |
+| **Juan Diego**     | Integrante expositor    | Co-desarrollo multidisciplinar |
+| **Juan José**      | Integrante expositor    | Co-desarrollo multidisciplinar |
+| **Juan Sebastián** | Integrante expositor    | Co-desarrollo multidisciplinar |
 
 ---
 

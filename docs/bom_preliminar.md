@@ -31,12 +31,12 @@ Siguiendo la rúbrica de interventoría del Reto de Innovación ROVER 2027:
 ---
 
 ### 2.2 Locomoción, Chasis y Potencia de Tracción
-| Ítem | Componente | Especificaciones Técnicas | Fuente Local Recomendada | Estado Inventario | Costo Est. (COP) |
-|---|---|---|---|---|---|
-| M-01 | **4x Motores DC con reductora metálica y Encoders** | 12V DC, 150-200 RPM, torque 7-10 kg.cm (tipo JGB37-520 o similar) | Sigma / Dynamis / MercadoLibre | Por cotizar | $180.000 (juego x4) |
-| M-02 | **4x Ruedas todo-terreno de goma (diámetro 100-130 mm)** | Acople hexagonal de 4 mm / 12 mm, dibujo profundo para arena y piedra | Tiendas robótica local | Por cotizar | $90.000 (juego x4) |
-| M-03 | **2x Drivers de motor puente H BTS7960 (43A)** | Doble puente MOSFET de alta corriente, disipador integrado | Cra 9 / Sigma / MercadoLibre | Validar en T4OS | $60.000 (x2) |
-| M-04 | **Estructura de Chasis (Perfilería 2020 + Placas)** | Perfil de aluminio estructural V-Slot 2020 + escuadras + placas acrílico/aluminio | Distribuidores CNC Bogotá | Por diseñar/cortar | $140.000 |
+| Ítem | Componente                                               | Especificaciones Técnicas                                                         | Fuente Local Recomendada       | Estado Inventario  | Costo Est. (COP)    |
+| ---- | -------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------ | ------------------ | ------------------- |
+| M-01 | **4x Motores DC con reductora metálica y Encoders**      | 12V DC, 150-200 RPM, torque 7-10 kg.cm (tipo JGB37-520 o similar)                 | Sigma / Dynamis / MercadoLibre | Por cotizar        | $180.000 (juego x4) |
+| M-02 | **4x Ruedas todo-terreno de goma (diámetro 100-130 mm)** | Acople hexagonal de 4 mm / 12 mm, dibujo profundo para arena y piedra             | Tiendas robótica local         | Por cotizar        | $90.000 (juego x4)  |
+| M-03 | **2x Drivers de motor puente H BTS7960 (43A)**           | Doble puente MOSFET de alta corriente, disipador integrado                        | Cra 9 / Sigma / MercadoLibre   | Validar en T4OS    | $60.000 (x2)        |
+| M-04 | **Estructura de Chasis (Perfilería 2020 + Placas)**      | Perfil de aluminio estructural V-Slot 2020 + escuadras + placas acrílico/aluminio | Distribuidores CNC Bogotá      | Por diseñar/cortar | $140.000            |
 
 ---
 
