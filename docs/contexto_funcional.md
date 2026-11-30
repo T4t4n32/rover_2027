@@ -30,7 +30,7 @@ Demostrar un sistema robótico móvil robusto de bajo costo con componentes loca
 
 ## 3. Idea Central
 
-Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectura híbrida ROS2 Humble + micro-ROS ESP32, chasis todo-terreno a medida (60x60x60 cm ±25%) y sistema de perforación/dosificación por tornillo sinfín a 3 cm de profundidad.
+Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectura híbrida ROS 2 + micro-ROS ESP32, chasis todo-terreno a medida (60x60x60 cm ±25%) y sistema de perforación/dosificación por tornillo sinfín a 3 cm de profundidad.
 
 ## 4. Funcionalidades Principales
 
@@ -49,7 +49,7 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 
 | ID | Funcionalidad | Descripción | Prioridad |
 |---|---|---|---|
-| F-07 | Navegación asistida (Semi-autónoma) | Control por odometría/IMU y telemetría asistida en ROS2 Humble con parada de emergencia | Media |
+| F-07 | Navegación asistida (Semi-autónoma) | Control por odometría/IMU y telemetría asistida en ROS 2 con parada de emergencia | Media |
 | F-08 | Telemetría de diagnóstico | Monitoreo de batería (voltaje/corriente), temperatura de SoC Raspberry Pi y estado de nodos | Media |
 
 ## 5. Stakeholders y Equipo de Trabajo
@@ -79,8 +79,8 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
   - **23 de abril de 2027:** Evento presencial y prueba de campo en sede Aduanilla de Paiba (Calle 13 # 31-75, Bogotá).
 
 ### Supuestos y Decisiones Técnicas Consolidadas (Línea Base G0)
-- ✅ **Stack de Software:** ROS2 Humble sobre Ubuntu 22.04 LTS en Compute Principal (Raspberry Pi 4 o 5). Modo semi-autónomo asistido (RD-001).
-- ✅ **Chasis y Cómputo (RD-002):** Chasis nuevo diseñado y fabricado para el certamen. Se descarta Dongguan (incompatible con ROS2 Humble, dimensiones no aptas y activo restringido del semillero). Microcontrolador ESP32 con micro-ROS para tiempo real.
+- ✅ **Stack de Software:** ROS 2 LTS (Humble/Jazzy) LTS en Compute Principal (Raspberry Pi 4 o 5). Modo semi-autónomo asistido (RD-001).
+- ✅ **Chasis y Cómputo (RD-002):** Chasis nuevo diseñado y fabricado para el certamen. Se descarta Dongguan (incompatible con ROS 2, dimensiones no aptas y activo restringido del semillero). Microcontrolador ESP32 con micro-ROS para tiempo real.
 - ✅ **Mecanismo de Siembra (RD-004):** Perforación vertical con tornillo sinfín (auger drill) accionado por motor DC/paso a paso y servomecanismo de tolva para dosificación de 3 semillas. Se descarta brazo robótico por ineficiencia en grados de libertad y peso.
 - ✅ **Placa e Identidad (RD-005):** Placa oficial asignada `JJSS 7369`.
 

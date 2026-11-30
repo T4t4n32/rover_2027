@@ -12,14 +12,14 @@
 
 ## Entradas
 
-### [RD-001] 2026-11-24 — Stack confirmado: ROS2 Humble + Ubuntu 22.04, modo semi-autónomo
+### [RD-001] 2026-11-24 — Stack confirmado: ROS 2 LTS (evaluación entre Humble y Jazzy según versión de RPi) + Ubuntu 22.04, modo semi-autónomo
 
 **Fase:** Inception (G0)  
 **Tipo:** Decisión de Arquitectura  
 **Severidad:** Mayor  
 
 **Descripción:**  
-Sebastián confirmó el modo semi-autónomo con ROS2 Humble sobre Ubuntu 22.04 LTS para navegación asistida y telemetría avanzada.
+Sebastián confirmó el modo semi-autónomo con ROS 2 LTS (evaluación entre Humble y Jazzy según versión de RPi) sobre Ubuntu 22.04 LTS para navegación asistida y telemetría avanzada.
 
 **Causa Raíz:** Maximizar puntaje en la rúbrica oficial de Software, Red y Telemetría.  
 **Solución Aplicada:** Fijado en `contexto_funcional.md` como baseline de software.  
@@ -40,10 +40,10 @@ Se descartó definitivamente reutilizar la plataforma "Dongguan" (Jetson TX1). S
 **Causa Raíz / Justificación:**
 1. Dongguan es un activo institucional del semillero de investigación; no puede ser intervenido ni desmontado.
 2. Sus dimensiones no se adaptan a los requerimientos de la pista ni a la integración vertical del tornillo sinfín.
-3. El hardware (Jetson TX1) corre Ubuntu 18.04 / ROS1 Melodic (EOL), lo cual violaría el baseline ROS2 Humble.
+3. El hardware (Jetson TX1) corre Ubuntu 18.04 / ROS1 Melodic (EOL), lo cual violaría el baseline ROS 2 LTS (evaluación entre Humble y Jazzy según versión de RPi).
 
 **Solución Aplicada:**
-- Compute principal: Raspberry Pi 4 o 5 corriendo Ubuntu 22.04 LTS + ROS2 Humble.
+- Compute principal: Raspberry Pi 4 o 5 corriendo Ubuntu 22.04 LTS + ROS 2 LTS (evaluación entre Humble y Jazzy según versión de RPi).
 - Capa de control y potencia: ESP32 con micro-ROS para control PWM de tracción, lectura analógica/I2C de sensores y actuación del tornillo sinfín.
 
 **Lección Aprendida:** Validar la disponibilidad legal y la condición de propiedad de los equipos existentes antes de considerarlos en la arquitectura de un proyecto de competencia.
