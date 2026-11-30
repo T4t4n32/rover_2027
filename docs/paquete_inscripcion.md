@@ -32,9 +32,9 @@
 ---
 
 ## 3. Abstract Técnico para Inscripción (Máximo 90 palabras)
-> **Conteo oficial:** 88 palabras
+> **Conteo oficial:** 87 palabras
 
-El proyecto ROVER YODA 6379 presenta un vehículo robótico terrestre con arquitectura IoT de tres capas diseñado para el Reto de Innovación ROVER 2027. Integra cómputo distribuido mediante ROS 2 Humble en Raspberry Pi y control en tiempo real con micro-ROS en ESP32. Su sistema móvil supera terreno no estructurado, adquiere variables agro-climáticas calibradas (temperatura, humedad, presión, radiación UV y pH) y ejecuta siembra de precisión de tres semillas de maíz a 3 cm mediante un tornillo sinfín vertical, transmitiendo telemetría cifrada vía MQTT a una estación base.
+El proyecto ROVER YODA 6379 presenta un vehículo robótico terrestre con arquitectura IoT de tres capas diseñado para el Reto de Innovación ROVER 2027. Integra cómputo distribuido mediante ROS 2 en Raspberry Pi y control en tiempo real con micro-ROS en ESP32. Su sistema móvil supera terreno no estructurado, adquiere variables agro-climáticas calibradas (temperatura, humedad, presión, radiación UV y pH) y ejecuta siembra de precisión de tres semillas de maíz a 3 cm mediante un tornillo sinfín vertical, transmitiendo telemetría cifrada vía MQTT a una estación base.
 
 ---
 
@@ -47,7 +47,7 @@ ROVER YODA 6379 aborda los desafíos de soberanía tecnológica y agricultura de
 
 ## 5. Checklist para el Formulario de Inscripción
 - [x] Placa asignada bajo normativa (`YODA 6379`).
-- [x] Abstract dentro del límite estricto (88 / 90 palabras).
+- [x] Abstract neutral de distribución ROS 2 dentro del límite estricto (87 / 90 palabras).
 - [x] Descripción dentro del límite estricto (117 / 120 palabras).
-- [x] Nómina completa de los cuatro integrantes.
+- [x] Nómina completa de los cuatro integrantes sin cargos rígidos.
 - [ ] Radicación en el formulario oficial antes del 15 de diciembre de 2026.
