@@ -1,0 +1,100 @@
+<!-- Template: paper_ieee_borrador.md -->
+<!-- Generado por robotic-rup — Entregable Teórico Oficial (30 de enero de 2027) -->
+
+# Estado de Avance del Proyecto ROVER YODA 6379: Sistema Robótico Terrestre para Monitoreo Agro-Ambiental y Siembra de Precisión en Terrenos Hostiles
+
+**Autores:**  
+Sebastián, Juan Diego, Juan José, Juan Sebastián  
+*Facultad de Ingeniería, Universidad Distrital Francisco José de Caldas / Red T4OS*  
+Bogotá D.C., Colombia  
+
+---
+
+## Resumen (Abstract)
+El presente artículo describe el estado de desarrollo del vehículo robótico terrestre **ROVER YODA 6379**, concebido en el marco del certamen tecnológico *Reto de Innovación ROVER 2027* organizado por IEEE AESS Colombia. El sistema implementa una arquitectura IoT desacoplada de tres capas integrando el framework ROS 2 en un sistema embebido Linux de alto nivel (Raspberry Pi) y control determinista de tiempo real mediante micro-ROS sobre microcontrolador ESP32. Para solventar los requerimientos de la misión en una pista de terreno simulado no estructurado (~1 x 6 m en <10 min), se diseñó un chasis modular de bajo costo con componentes locales y un mecanismo vertical de perforación y siembra de precisión basado en barrena helicoidal (tornillo sinfín) que garantiza la colocación de tres semillas de maíz a una cota exacta de 3 cm. Asimismo, se incorpora una suite sensorial para la caracterización microclimática (temperatura, humedad, presión, radiación UV y pH) enlazada mediante telemetría MQTT cifrada hacia una estación base remota orientada a la apertura de datos públicos.
+
+**Palabras clave:** Robótica móvil, ROS 2, micro-ROS, Siembra de precisión, Telemetría IoT, Reto ROVER 2027, Sensores agro-ambientales.
+
+---
+
+## I. Introducción
+La exploración robótica en entornos no estructurados y la modernización de la agricultura mediante tecnologías de precisión demandan plataformas móviles compactas, energéticamente eficientes y de bajo costo. En Colombia, el acceso a sistemas comerciales de robótica agrícola suele verse limitado por costos elevados y escasa disponibilidad de refacciones locales.
+
+El *Reto de Innovación ROVER 2027* plantea un escenario riguroso que emula simultáneamente los desafíos de la exploración de superficies planetarias (suelo marciano con arena, roca y tierra arcillosa) y las exigencias de la agricultura de precisión. La plataforma debe ser capaz de:
+1. Navegar de forma semi-autónoma asistida una pista de prueba confinada ($1\text{ m} \times 6\text{ m}$) en un tiempo máximo de 10 minutos.
+2. Adquirir y calibrar variables agro-climáticas superficiales.
+3. Ejecutar una tarea mecánica de precisión crítica: excavar y depositar exactamente tres semillas de maíz a una profundidad de $3\text{ cm}$.
+4. Retransmitir telemetría estructurada bajo protocolos estándar (MQTT) a una distancia de 10 metros.
+
+Este trabajo presenta la línea base de diseño arquitectónico, mecánico y electrónico del prototipo **ROVER YODA 6379**, destacando el cumplimiento de las restricciones de la interventoría y la priorización de componentes disponibles en el mercado nacional.
+
+---
+
+## II. Arquitectura General y Distribución de Cómputo
+
+Para garantizar alta fiabilidad sin comprometer el presupuesto, el sistema adopta una **arquitectura en capas distribuidas**:
+
+### A. Capa de Percepción y Tiempo Real (Firmware Embebido)
+Gobernada por un microcontrolador ESP32 DevKit V1 operando bajo el middleware `micro-ROS`. Esta capa asume de forma determinista:
+- Bucles de control de tracción PWM hacia drivers MOSFET BTS7960 de alta corriente (43A).
+- Lectura periódica de buses I2C (sensor ambiental BME280) y entradas analógicas (sensor UV GUVA-S12SD y electrodo de pH).
+- Control de los actuadores del mecanismo de siembra y lectura del fin de carrera mecánico.
+
+### B. Capa de Coordinación de Misión y Red (Linux Embebido)
+Implementada sobre un computador monoplaca Raspberry Pi corriendo Ubuntu Linux y el framework **ROS 2**. Aloja:
+- El agente micro-ROS (`micro_ros_agent`) comunicándose vía UART serie con el ESP32.
+- Nodo gestor de misión basado en máquina de estados finitos (FSM).
+- Nodo puente de telemetría (`telemetry_bridge`) que serializa los datos en JSON y publica a través de WiFi mediante un cliente MQTT con cifrado simétrico hacia la estación base.
+- Nodo de parada de emergencia pasiva (*Watchdog*) con desconexión automática si el retardo de comunicación supera los 2.0 segundos.
+
+---
+
+## III. Mecanismo de Siembra de Precisión por Barrena Sinfín
+
+A diferencia de los esquemas convencionales basados en brazos robóticos articulados de múltiples grados de libertad —los cuales introducen holguras cinemáticas, elevado consumo energético y perturbaciones dinámicas sobre el chasis—, el **ROVER YODA 6379** emplea un actuador vertical integrado:
+
+### A. Cinemática de Penetración
+Se utiliza una barrena helicoidal cilíndrica de paso corto ($\varnothing 28\text{ mm}$, longitud activa $50\text{ mm}$) acoplada a un motorreductor DC de alto torque ($8\text{ kg}\cdot\text{cm}$). El descenso se realiza sobre una corredera guiada por husillo trapezoidal T8.
+
+### B. Garantía Mecánica de la Cota de 3 cm
+La exactitud de la profundidad de 30 mm exigida por la rúbrica se asegura mediante una doble barrera:
+1. **Tope mecánico rígido colineal:** Un collarín de aluminio en la corredera hace tope físico contra el marco del rover impidiendo cualquier sobre-penetración.
+2. **Sensor de final de carrera:** Un microswitch conmutable al contactar el tope apaga el motor de avance vertical e inicia el ciclo de dosificación.
+
+### C. Tolva Dosificadora de Semillas
+Para evitar atascos provocados por la morfología asimétrica del grano de maíz, se implementó un disco horizontal rotativo de 3 alvéolos indexados a $120^\circ$ gobernado por un micro-servomotor con piñonería metálica (MG90S). Cada rotación posiciona un grano sobre el ducto de descarga concéntrico a la cavidad abierta por el sinfín.
+
+---
+
+## IV. Suite Agro-Ambiental y Telemetría IoT
+
+### A. Sensores Integrados
+- **BME280:** Adquiere temperatura superficial ($[-40, +85]^\circ\text{C}$), humedad relativa ($[0, 100]\%$) y presión barométrica con precisión de $\pm 1\text{ hPa}$.
+- **GUVA-S12SD:** Sensado espectral de radiación ultravioleta ($240 - 370\text{ nm}$).
+- **Sonda Analógica de pH:** Electrodo de inmersión para caracterización química preliminar del sustrato.
+
+### B. Enlace MQTT y Datos Abiertos
+Los paquetes se transmiten a 1 Hz hacia un broker Mosquitto en la estación base (10 m de alcance en línea de vista). Cada paquete incluye firma criptográfica básica de integridad (MSPI) y se almacena en esquemas normalizados JSON aptos para su carga en portales gubernamentales de datos abiertos (`datos.gov.co`).
+
+---
+
+## V. Plan de Ensayos y Resultados Preliminares
+
+La validación se divide en tres hitos:
+1. **Banco de Pruebas (TRL 3 - Enero 2027):** Ensayos de perforación y dosificación repetitiva en sustrato compactado de arena y tierra arcillosa en laboratorio. Verificación de caída de voltaje $\Delta V < 0.2\text{ V}$ en la Raspberry Pi.
+2. **Integración en Chasis (TRL 4 - Marzo 2027):** Ensayos de tracción en pendiente y demostración continua en video de 2 minutos.
+3. **Validación de Campo (TRL 5 - Abril 2027):** Simulación completa en la pista de $1\text{ m} \times 6\text{ m}$ cronometrando tiempo de ciclo total $<10\text{ min}$.
+
+---
+
+## VI. Conclusiones y Trabajo Futuro
+
+El diseño del **ROVER YODA 6379** demuestra la viabilidad de implementar robótica móvil avanzada para agricultura de precisión y exploración en terrenos irregulares a partir de una arquitectura distribuida (ROS 2 / micro-ROS) y componentes comerciales de fácil sustitución en Colombia. Los próximos pasos contemplan el ensamble estructural del chasis definitivo en perfilería 2020 y la calibración experimental del disco dosificador de maíz.
+
+---
+
+## Referencias
+[1] IEEE AESS Colombia, "Bases Generales del Reto de Innovación ROVER 2027," Universidad Distrital Francisco José de Caldas, Bogotá, 2026.  
+[2] Open Source Robotics Foundation (OSRF), "ROS 2 Documentation and Best Practices," 2024. [Online]. Disponible: https://docs.ros.org  
+[3] micro-ROS Consortium, "micro-ROS for Microcontrollers: Bridging Real-Time Embedded Systems and Robotics Middleware," 2023.  
+[4] MinTIC Colombia, "Manual de Gobierno Digital: Lineamientos para Apertura y Reutilización de Datos Públicos," Ministerio de Tecnologías de la Información y las Comunicaciones, Bogotá, 2022.  
