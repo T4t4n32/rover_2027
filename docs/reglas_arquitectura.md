@@ -1,7 +1,7 @@
 <!-- Template: reglas_arquitectura.md -->
 <!-- Generado por robotics-sdd — Reglas permanentes del proyecto -->
 
-# Reglas de Arquitectura Inquebrantables: ROVER JJSS 7369
+# Reglas de Arquitectura Inquebrantables: ROVER YODA 6379
 
 **Versión:** 1.0.0  
 **Fecha de emisión:** 2026-11-29  

@@ -1,11 +1,11 @@
 <!-- Template: documentacion_arquitectura.md -->
 <!-- Generado por robotics-sdd — Fase 2 (Elaboration RUP, Gate G1) -->
 
-# Documentación de Arquitectura de Sistema: ROVER JJSS 7369
+# Documentación de Arquitectura de Sistema: ROVER YODA 6379
 
 **Fecha:** 2026-11-29  
 **Versión:** 1.0.0 (Línea Base de Elaboration)  
-**Autor:** robotic-rup / Lucky (Arquitecto de Sistemas) + Sebastián (Líder Técnico)  
+**Autor:** robotic-rup / Lucky (Arquitecto de Sistemas) + Equipo YODA 6379  
 **Estado:** Propuesta de Arquitectura para Gate G1  
 
 ---
@@ -103,7 +103,7 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 ### Estructura de Payload JSON (Broker MQTT)
 ```json
 {
-  "placa": "JJSS 7369",
+  "placa": "YODA 6379",
   "timestamp": 1795874400,
   "telemetria": {
     "bateria_volt": 11.8,

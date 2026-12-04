@@ -1,13 +1,13 @@
 <!-- Template: contexto_funcional.md -->
 <!-- Generado por robotics-sdd — Fase 1 (Inception RUP, Gate G0 Cerrado) -->
 
-# Contexto Funcional: ROVER JJSS 7369
+# Contexto Funcional: ROVER YODA 6379
 
 **Fecha de creación:** 2026-11-24  
-**Última actualización:** 2026-11-29  
-**Versión:** 1.0.0 (Línea Base Aprobada - Gate G0 Cerrado)  
-**Autor:** Lucky / robotic-rup (orquestador RUP/robotics-sdd) + Sebastián (Líder de Proyecto)  
-**Estado:** APROBADO por Sebastián  
+**Última actualización:** 2026-12-04  
+**Versión:** 1.1.0 (Línea Base Aprobada - Gate G0 Cerrado; placa actualizada por RD-007)  
+**Autor:** Lucky / robotic-rup (orquestador RUP/robotics-sdd) + Equipo YODA 6379  
+**Estado:** APROBADO por el equipo (líder: Ferney)  
 
 **Fuente normativa:** https://aesscolombia.blogspot.com/p/rover-2027.html  
 (Reto de Innovación ROVER 2027, AESS Colombia / Universidad Distrital Francisco José de Caldas, IEEE AESS. Documento original: Germán Cabuya Parra.)
@@ -54,11 +54,13 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 
 ## 5. Stakeholders y Equipo de Trabajo
 
-### Equipo "JJSS" (Placa: JJSS 7369)
-- **Sebastián:** Líder de Proyecto, Arquitectura de Hardware, Integración y Control ROS2.
+### Equipo (Placa: YODA 6379)
+- **Sebastián:** Integrante — Hardware, Integración y Control ROS2 (rango igual al resto del equipo; roles y cargos se distribuirán formalmente más adelante).
 - **Juan Diego:** Co-desarrollador (Electrónica / Telemetría MQTT / Sensores).
 - **Juan José:** Co-desarrollador (Diseño Mecánico / Mecanismo Sinfín / Chasis).
 - **Juan Sebastián:** Co-desarrollador (Software de Estación Base / Dashboard / Documentación).
+
+> **Nota de gobernanza (RD-009):** El liderazgo técnico y real del proyecto corresponde a **Ferney** (mentor del semillero). Ferney no figura en el formulario oficial de inscripción AESS (los docentes/mentores no pueden inscribirse como expositores); uno de los 4 integrantes listados arriba figurará como "líder" puramente administrativo en ese formulario, pendiente de decidir cuál. Adicionalmente, el equipo ampliado de colaboradores del semillero que participa en el desarrollo es de ~11-12 personas a la fecha; solo los 4 nombres anteriores figuran como expositores oficiales ante AESS.
 
 ### Stakeholders Externos
 - **Jurado de Interventoría (IEEE AESS / IEEE PES):** Evaluación contra rúbrica de 100 puntos.
@@ -82,7 +84,7 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 - ✅ **Stack de Software:** ROS 2 LTS (Humble/Jazzy) LTS en Compute Principal (Raspberry Pi 4 o 5). Modo semi-autónomo asistido (RD-001).
 - ✅ **Chasis y Cómputo (RD-002):** Chasis nuevo diseñado y fabricado para el certamen. Se descarta Dongguan (incompatible con ROS 2, dimensiones no aptas y activo restringido del semillero). Microcontrolador ESP32 con micro-ROS para tiempo real.
 - ✅ **Mecanismo de Siembra (RD-004):** Perforación vertical con tornillo sinfín (auger drill) accionado por motor DC/paso a paso y servomecanismo de tolva para dosificación de 3 semillas. Se descarta brazo robótico por ineficiencia en grados de libertad y peso.
-- ✅ **Placa e Identidad (RD-005):** Placa oficial asignada `JJSS 7369`.
+- ✅ **Placa e Identidad (RD-005, superada por RD-007):** Placa oficial vigente `YODA 6379`.
 
 ## 7. Métricas de Éxito (Rúbrica de 100 Puntos)
 
@@ -102,3 +104,4 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 |---|---|---|---|
 | 2026-11-24 | 0.1.0 | Creación inicial de requerimientos | Lucky |
 | 2026-11-29 | 1.0.0 | Cierre de Gate G0: Descarte de Dongguan, confirmación de tornillo sinfín, asignación de placa JJSS 7369 y equipo completo | robotic-rup + Sebastián |
+| 2026-12-04 | 1.1.0 | Corrección de línea base: placa oficial actualizada a YODA 6379 (ver RD-007); sincronización con paquete_inscripcion.md | robotic-rup (auditoría) |

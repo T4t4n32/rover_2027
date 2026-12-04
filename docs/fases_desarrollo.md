@@ -1,7 +1,7 @@
 <!-- Template: fases_desarrollo.md -->
 <!-- Generado por robotics-sdd — Plan de Fases RUP -->
 
-# Plan de Fases de Desarrollo: ROVER JJSS 7369
+# Plan de Fases de Desarrollo: ROVER YODA 6379
 
 **Versión:** 1.0.0  
 **Fecha:** 2026-11-29  
@@ -19,8 +19,22 @@ cd /home/t4t4n32/Documents/rover_2027
 python3 -m venv --system-site-packages .venv
 # Activación obligatoria
 source .venv/bin/activate
+
+# Instalación de dependencias de modelado y análisis geométrico 3D:
+pip install trimesh numpy-stl gmsh charset-normalizer
 ```
 *Toda compilación con `colcon` y ejecución de scripts Python debe realizarse con `.venv` activo.*
+
+### Pipeline de Auditoría Geométrica 3D y Generación URDF
+Para auditar mallas STL y modelos CAD STEP:
+```bash
+# Ejecutar escaneo completo, cálculo inercial y generación de renders:
+python3 scripts/analisis_3d.py --dir "hardware/cad" --material pla
+
+# Generar visor web interactivo en 3D:
+python3 scripts/generar_visor_3d.py
+# Abrir docs/visor_3d.html en el navegador web
+```
 
 ---
 
@@ -35,10 +49,10 @@ source .venv/bin/activate
 ### Hito Administrativo Inmediato: Inscripción Oficial AESS (15 de diciembre de 2026)
 - **Objetivo:** Formalizar la participación ante IEEE AESS Colombia y la Universidad Distrital.
 - **Entregables:**
-  1. Placa oficial registrada: `JJSS 7369`.
+  1. Placa oficial registrada: `YODA 6379`.
   2. Abstract técnico de 90 palabras.
   3. Descripción de arquitectura de 120 palabras.
-  4. Registro de equipo: Sebastián (Líder), Juan Diego, Juan José, Juan Sebastián.
+  4. Registro de equipo: Sebastián, Juan Diego, Juan José, Juan Sebastián (rango igual; liderazgo real del proyecto: Ferney — ver RD-009 sobre rol formal en el formulario AESS, pendiente de confirmar).
 
 ---
 
