@@ -219,13 +219,42 @@ Esto contradice directamente la conclusión de `analisis_morfologico_locomocion.
 
 ---
 
+### [RD-010] 2026-12-04 — Verificación directa de los formularios oficiales de Google (expositores y visitantes): fechas y categoría corregidas
+
+**Fase:** Elaboration (G1) — Cierre parcial de RD-009  
+**Tipo:** Corrección de Línea Base / Verificación de Fuente Primaria  
+**Severidad:** Mayor  
+
+**Descripción:**  
+Se accedió directamente a los dos formularios oficiales de Google enlazados desde la convocatoria:
+- Formulario de EXPOSITORES (equipos): confirma "Inscripción gratuita hasta el 15 de febrero de 2027", y que ese único formulario recoge en un solo paso: correo, placa (ID del rover), abstract (90 palabras), descripción general (120 palabras), nombre del grupo/semillero, documento de identidad del líder (un solo campo, singular), categoría (Águilas/Cóndores/Papagayos) e institución.
+- Formulario de VISITANTES: confirma el evento presencial "el día viernes 23 de abril de 2027, 7:50 AM a 1:10 PM" en la sede Aduanilla de Paiba — respalda que 23-abril es la fecha vigente y que la mención de "12 de marzo de 2027" en la Sección II de la página de la convocatoria es texto desactualizado (no limpiado tras una actualización de fechas anterior).
+
+**Hallazgos aplicados:**
+1. **Fecha de inscripción de expositores:** confirmada en **15 de febrero de 2027** (no 15-dic-2026). Corregido en `contexto_funcional.md`.
+2. **Categoría del equipo:** el formulario define exactamente "Águilas: 8°-10° semestre y posgrados; Cóndores: 1°-7° semestre, técnicos/tecnológicos/escuelas militares; Papagayos: educación media." La hipótesis previa del equipo ("Águilas" por tener integrantes de 5° semestre o más) es **incorrecta** bajo esta definición: 5° semestre cae en el rango de Cóndores (1°-7°), no de Águilas (8°-10°). Se corrige la categoría tentativa a **"Cóndores"**, sujeta a verificar la composición exacta de semestres del equipo antes de enviar el formulario.
+3. **Evento presencial:** confirmado 23 de abril de 2027, 7:50 AM-1:10 PM. Se mantiene como hito final TRL5 (RD-003).
+4. **Líder único en el formulario:** el campo "Documento de Identidad del Líder" es singular — confirma que el equipo debe designar formalmente a UNO de los 4 estudiantes como líder administrativo del formulario antes del 15-feb-2027. Esta es una decisión interna del equipo (no depende de AESS) y sigue pendiente (ver RD-009).
+
+**Lo que sigue sin resolver (pendiente de respuesta escrita de AESS, no se puede inferir de los formularios):**
+- Si la fecha de entrega de CDR + Paper IEEE + BOM (actualmente 30-ene-2027 en `fases_desarrollo.md`) coincide con el 15-feb-2027 de inscripción, o es un hito distinto y posterior.
+- Dimensión real de la pista de pruebas (1 m x 6 m vs. 3 m x 6 m — ambas cifras aparecen en la página oficial).
+- Si el "video de presentación de 2 min" de la rúbrica (18 pts, Sustentación) es el mismo que el "video demostrativo de 2 min" de la Fase II/TRL4, o son dos entregables distintos.
+- No se pudo inspeccionar la segunda página del formulario de expositores (datos de los 3 integrantes restantes) sin diligenciar campos obligatorios con datos reales; revisar directamente al momento de inscribirse.
+
+**Estado:** PARCIALMENTE CERRADO. Los puntos (1), (2) y (3) de RD-009 quedan resueltos por evidencia directa de los formularios oficiales. RD-009 permanece abierto únicamente para los puntos de fecha de CDR/BOM, tamaño de pista y duplicidad del video — pendientes de respuesta escrita del organizador.
+
+**Lección Aprendida:** Los formularios de inscripción de Google suelen contener la definición operativa más precisa y menos ambigua que el texto libre de la convocatoria (ej. rangos exactos de semestre por categoría) — deben revisarse directamente, no solo inferirse del blog.
+
+---
+
 ## Estadísticas
 
 | Métrica | Valor |
 |---------|-------|
-| Total entradas | 9 |
+| Total entradas | 10 |
 | Errores críticos | 0 |
-| Decisiones de arquitectura cerradas | 7 (RD-001 a RD-007) |
-| Decisiones abiertas / huecos de contexto | 2 (RD-008 — locomoción oruga adaptativa; RD-009 — liderazgo y verificación de fechas oficiales) |
-| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-008 y RD-009 |
+| Decisiones de arquitectura cerradas | 8 (RD-001 a RD-007, RD-010 parcial) |
+| Decisiones abiertas / huecos de contexto | 2 (RD-008 — locomoción oruga adaptativa; RD-009 — fecha CDR/BOM, pista, video, pendientes de AESS) |
+| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-008 y el remanente de RD-009 |
 | Última actualización | 2026-12-04 |
