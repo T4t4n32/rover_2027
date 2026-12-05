@@ -254,13 +254,34 @@ Se accedió directamente a la portada pública del blog (aesscolombia.blogspot.c
 
 ---
 
+### [RD-011] 2026-12-04 — Institución de origen del equipo: Semillero de Robótica, Universidad Autónoma de Occidente (Cali) — riesgo logístico de desplazamiento identificado
+
+**Fase:** Elaboration (G1) — Corrección de línea base + riesgo nuevo identificado  
+**Tipo:** Corrección de Contexto / Riesgo de Gestión de Proyecto  
+**Severidad:** Mayor  
+
+**Descripción:**  
+`contexto_funcional.md` nunca documentó la institución de origen real del equipo. Solo mencionaba a la Universidad Distrital Francisco José de Caldas, que es la entidad **convocante** (organizadora, sede en Bogotá), no la institución a la que pertenece el equipo. Se corrige: el equipo pertenece al **Semillero de Robótica de la Universidad Autónoma de Occidente (UAO), Cali, Valle del Cauca**.
+
+**Riesgo nuevo identificado:** La convocatoria oficial (Sección VII, "Justificación y Enfoque de Innovación Abierta") describe explícitamente un "modelo híbrido y multirregional, permitiendo la participación de nodos regionales mediante simulación virtual previa y telemetría descentralizada (ejemplo, Universidad Nacional Abierta y a Distancia -UNAD)". Esto sugiere que la convocatoria contempla equipos de regiones distintas a Bogotá, pero **no queda claro en ningún documento revisado si la prueba de campo final del 23 de abril de 2027 admite participación remota/híbrida, o si es obligatorio el desplazamiento físico del rover y del equipo a la sede Aduanilla de Paiba, Bogotá.** Para un equipo de Cali esto es una decisión logística y presupuestal mayor (transporte del rover armado, viáticos del equipo) que no está en `fases_desarrollo.md` ni en el BOM.
+
+**Estado:** ABIERTO. No se asume nada sobre modalidad de participación (presencial obligatoria vs. híbrida) — pendiente de decidir si se agrega como pregunta al correo de aclaración con AESS (`docs/correo_aclaracion_aess.md`) o se resuelve de otra forma (p. ej. el equipo ya tiene decidido viajar).
+
+**Acción Requerida:**
+1. Decidir con el equipo si el desplazamiento Cali-Bogotá para el 23-abr-2027 ya está presupuestado/planeado, o si se necesita preguntar a AESS por la modalidad híbrida.
+2. Si se confirma desplazamiento físico, añadir una línea de presupuesto de transporte/logística en `bom_preliminar.md` (hoy el BOM solo cubre componentes del rover, no logística de equipo).
+
+**Lección Aprendida:** La institución de origen del equipo y la entidad organizadora del evento son datos distintos que deben documentarse por separado desde Inception — confundirlos oculta riesgos logísticos reales (desplazamiento, presupuesto de viaje) que no aparecen en ningún BOM ni cronograma si no se nombran explícitamente.
+
+---
+
 ## Estadísticas
 
 | Métrica | Valor |
 |---------|-------|
-| Total entradas | 10 |
+| Total entradas | 11 |
 | Errores críticos | 0 |
 | Decisiones de arquitectura cerradas | 8 (RD-001 a RD-007, RD-010 parcial) |
-| Decisiones abiertas / huecos de contexto | 2 (RD-008 — locomoción oruga adaptativa; RD-009 — fecha CDR/BOM, pista, video, pendientes de AESS) |
-| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-008 y el remanente de RD-009 |
+| Decisiones abiertas / huecos de contexto | 3 (RD-008 — locomoción; RD-009 — pista y fecha marzo/abril; RD-011 — logística Cali-Bogotá) |
+| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-008, RD-009 y RD-011 |
 | Última actualización | 2026-12-04 |

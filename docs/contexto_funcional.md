@@ -64,7 +64,8 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 
 ### Stakeholders Externos
 - **Jurado de Interventoría (IEEE AESS / IEEE PES):** Evaluación contra rúbrica de 100 puntos.
-- **AESS Colombia / Universidad Distrital Francisco José de Caldas:** Entidad convocante.
+- **AESS Colombia / Universidad Distrital Francisco José de Caldas:** Entidad convocante y sede del evento (Bogotá) — NO es la institución de origen del equipo.
+- **Institución de origen del equipo:** Semillero de Robótica, Universidad Autónoma de Occidente (UAO), Cali, Valle del Cauca. El equipo participa como grupo externo/regional en una convocatoria organizada en Bogotá (ver RD-011 sobre implicación logística de desplazamiento Cali-Bogotá para el evento presencial del 23-abr-2027).
 - **Comunidad de Datos Abiertos:** Consumo de telemetría en formatos estandarizados.
 
 ## 6. Restricciones y Supuestos
