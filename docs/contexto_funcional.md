@@ -77,7 +77,7 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 - **Formato:** JSON/XML en Dashboard público de Datos Abiertos.
 - **Fechas Hito (CORREGIDAS 2026-12-04 por verificación directa del formulario oficial de expositores — ver RD-010):**
   - **15 de febrero de 2027:** Cierre de inscripción de expositores (formulario completo: placa, abstract 90 palabras, descripción 120 palabras, nombre del grupo, documento de identidad del líder, categoría, institución).
-  - **30 de enero de 2027 (fecha de trabajo interna, sujeta a confirmación con AESS):** Entrega de CDR (6-8 diapositivas), Paper IEEE (3 páginas), BOM local — ver nota en RD-010 sobre si esta fecha coincide o no con el 15-feb.
+  - **30 de enero de 2027:** Entrega de CDR (6-8 diapositivas), Paper IEEE (3 páginas), BOM local — NOTA (RD-010): la convocatoria liga "documentos de exposición" al mismo 15-feb-2027 de inscripción; esta fecha interna del 30-ene queda como margen de seguridad propio del equipo (1er borrador listo antes del plazo oficial), no como fecha distinta exigida por AESS.
   - **23 de abril de 2027, 7:50 AM a 1:10 PM:** Evento presencial y prueba de campo en sede Aduanilla de Paiba (Calle 13 # 31-75, Bogotá) — confirmado por el formulario de inscripción de visitantes.
   - **Categoría del equipo: "Cóndores"** (1° a 7° semestre / técnicos / tecnológicos), NO "Águilas" (8°-10° semestre y posgrados) — corregido tras leer la definición exacta en el formulario de expositores. Verificar composición real del equipo (semestres) antes de marcar la categoría definitiva.
 
