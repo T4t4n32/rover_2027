@@ -1,0 +1,27 @@
+{
+  "problem": "La locomocion por oruga adaptativa simplificada (RD-008, docs/registro_decisiones.md) cumple, dentro del presupuesto de masa/consumo/DoF, el desempeno exigido por la convocatoria ROVER 2027 (pista de arena/piedra/tierra, <10 min, cubo 60x60x60cm +-25%) sin el riesgo de fallo mecanico que descarto la variante 'oruga con flippers' en docs/analisis_morfologico_locomocion.md",
+  "created": "2026-12-04",
+  "round": 0,
+  "budget": {
+    "max_rounds": 6,
+    "max_calls": 120,
+    "calls_used": 0
+  },
+  "attempts": [],
+  "lemmas": [],
+  "deadends": [
+    {
+      "claim": "Llantas normales (rigidas/lisas) para la pista de arena/piedra/tierra",
+      "reason": "Descartada en docs/analisis_morfologico_locomocion.md: slip ratio >40% en arena, empanzamiento del chasis. Calificacion ponderada 2.88/5.0."
+    },
+    {
+      "claim": "Oruga continua convencional (tracks simples, sin flippers)",
+      "reason": "Descartada en docs/analisis_morfologico_locomocion.md: friccion de viraje en skid-steering dispara corrientes de pico 15-20A, riesgo critico de desorugamiento con piedra entre cadena y rueda dentada. Calificacion ponderada 2.74/5.0."
+    },
+    {
+      "claim": "Oruga adaptativa con flippers (version completa, 2 tracks + 2 articulaciones angulares)",
+      "reason": "Descartada en docs/analisis_morfologico_locomocion.md: minimo 4 motorreductores adicionales, encoders absolutos y control cinematico complejo; riesgo de fallo mecanico inaceptable para cronograma de integracion en febrero. Calificacion ponderada 2.53/5.0 (la mas baja de las 5 alternativas evaluadas)."
+    }
+  ],
+  "status": "open"
+}

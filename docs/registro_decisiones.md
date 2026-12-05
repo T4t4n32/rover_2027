@@ -175,6 +175,8 @@ Esto contradice directamente la conclusión de `analisis_morfologico_locomocion.
 3. Validar con Ferney el argumento técnico por escrito (no solo verbal) y anexarlo como fuente en este registro.
 4. Solo si la variante simplificada supera a la rueda convencional y a la rueda compliant TPU en la matriz, se promueve a RD-009 (decisión cerrada) y se actualizan `documentacion_arquitectura.md` y `bom_preliminar.md` en el mismo commit.
 
+**Workspace de verificación adversarial (`cogentic-prove-verify`):** inicializado en `verificacion/RD-008_locomocion_oruga_adaptativa/` (2026-12-04). Contiene `literature.md` con el corpus interno ya verificado ([R1]-[R4]: análisis morfológico, BOM, arquitectura, convocatoria oficial), `ledger.md` con los 3 callejones ya descartados en `analisis_morfologico_locomocion.md` (llantas normales, oruga continua convencional, oruga con flippers completa) precargados para no revisitarlos, y `directions.md` con las 3 direcciones pre-planificadas (D1 presupuesto de masa/potencia, D2 matriz comparativa extendida, D3 riesgo de fallo vs. callejón ya descartado) para la Ronda 1. El run permanece en ronda 0 ("open", sin provers despachados) hasta que se cumpla la Acción Requerida 1 de este RD-008 — despachar provers antes de tener la ficha técnica produciría borradores sobre una afirmación sin objeto, lo que la skill prohíbe.
+
 **Lección Aprendida:** Las decisiones de arquitectura discutidas verbalmente con mentores externos deben pasar por el mismo rigor comparativo que las que ya están en los documentos antes de tratarse como "decididas" — de lo contrario el registro de decisiones pierde su función de huella auditable.
 
 ---

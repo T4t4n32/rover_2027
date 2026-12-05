@@ -92,6 +92,7 @@ rover_2027/
 │   └── media/               Imágenes, renders 3D, visor HTML
 ├── hardware/cad/            Fuente CAD (SolidWorks .SLDASM/.SLDPRT, .STEP, .STL, .DXF) — versionado con git-lfs
 ├── scripts/                 Utilidades Python: auditoría geométrica 3D, cálculo de potencia/tracción
+├── verificacion/            Workspaces de cogentic-prove-verify (ledger, literature, direcciones) por decisión abierta de alto riesgo
 ├── .venv/                   Entorno virtual aislado del proyecto (NO se versiona)
 ├── .gitattributes           Reglas de git-lfs para binarios CAD/imagen/PDF
 └── README.md                Este archivo
@@ -132,20 +133,32 @@ python3 scripts/generar_visor_3d.py   # genera docs/media/visor_3d.html
 
 ## `cogentic-prove-verify`: verificación adversarial para decisiones de alto riesgo
 
-A partir de 2026-12-04 el proyecto adopta `cogentic-prove-verify` como protocolo
-complementario a RUP para afirmaciones técnicas de largo alcance que no se pueden
-aceptar de un solo intento (p. ej. "esta locomoción cumple el presupuesto de masa
-y DoF") — NO para tareas mecánicas ni para organización de archivos. El flujo:
-varios "provers" proponen direcciones en competencia, cada borrador pasa por un
-verificador individual y uno transversal (ambos adversariales), y solo lo que
-pasa ambos se promueve al `ledger.md`. Ver skill `cogentic-prove-verify` para el
-procedimiento completo por rondas.
+A partir de 2026-12-04 el proyecto adopta `cogentic-prove-verify` (skill en la
+que trabajó Ferney) como protocolo complementario a RUP para afirmaciones
+técnicas de largo alcance que no se pueden aceptar de un solo intento (p. ej.
+"esta locomoción cumple el presupuesto de masa y DoF") — NO para tareas
+mecánicas ni para organización de archivos. El flujo: varios "provers" proponen
+direcciones en competencia, cada borrador pasa por un verificador individual y
+uno transversal (ambos adversariales), y solo lo que pasa ambos se promueve al
+`ledger.md`. Ver skill `cogentic-prove-verify` para el procedimiento completo
+por rondas.
 
-**Candidato inmediato de uso:** RD-008 (locomoción por oruga adaptativa). Hoy
-NO hay ficha técnica (grados de libertad, actuadores, masa) que someter a
-verificación — primero se necesita esa ficha (ver Acción Requerida en RD-008);
-una vez exista, es el caso de uso natural para correr un prove-verify loop antes
-de promoverla a arquitectura aprobada.
+**Workspace ya inicializado:** `verificacion/RD-008_locomocion_oruga_adaptativa/`
+— contiene `literature.md` (corpus interno ya verificado: análisis morfológico,
+BOM, arquitectura, convocatoria oficial), `ledger.md` (3 callejones ya
+descartados precargados: llantas normales, oruga continua convencional, oruga
+con flippers completa) y `directions.md` (3 direcciones pre-planificadas para
+la Ronda 1). El run está en ronda 0, "open", SIN provers despachados aún — eso
+es correcto, no un error: falta la ficha técnica mínima de RD-008 (Acción
+Requerida 1) antes de que tenga sentido verificar nada. En cuanto esa ficha
+exista, el run arranca desde `directions.md` sin tener que re-planificar.
+
+```bash
+# Ruta exacta de scripts/ledger.py: la de tu instalación de la skill
+# (consultar con `hermes skills list | grep cogentic` o skill_view).
+python3 /ruta/a/cogentic-prove-verify/scripts/ledger.py status \
+  verificacion/RD-008_locomocion_oruga_adaptativa
+```
 
 ## Puntos abiertos que bloquean el cierre de Gate G1
 
