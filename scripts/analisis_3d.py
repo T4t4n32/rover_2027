@@ -330,7 +330,7 @@ def main():
     parser = argparse.ArgumentParser(description="Analizador y Diagnóstico de Archivos 3D (Rover YODA 6379)")
     parser.add_argument('--dir', type=str, default='hardware/cad', help="Directorio a escanear")
     parser.add_argument('--render', action='store_true', default=True, help="Generar renders multi-vista en PNG")
-    parser.add_argument('--out-renders', type=str, default='docs/renders_3d', help="Directorio destino para renders")
+    parser.add_argument('--out-renders', type=str, default='docs/media/renders_3d', help="Directorio destino para renders")
     parser.add_argument('--material', type=str, default='pla', choices=list(DENSITIES.keys()), help="Material para cálculo de inercia y masa")
     parser.add_argument('--report', type=str, default='docs/reporte_analisis_3d.md', help="Ruta del reporte Markdown")
     args = parser.parse_args()

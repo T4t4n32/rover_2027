@@ -41,7 +41,7 @@
 
 ### Pieza: `Engranaje motor V0.1.STL`
 
-![Render Multi-vista](renders_3d/render_Engranaje_motor_V0.1.png)
+![Render Multi-vista](media/renders_3d/render_Engranaje_motor_V0.1.png)
 
 **Bounding Box:** [0.0, 0.0, 0.0] a [41.7, 41.7, 15.0] mm  
 **Centro de Masa:** [21.02, 20.81, 7.50] mm  
@@ -73,7 +73,7 @@
 
 ### Pieza: `Soporte lateral V0.1.STL`
 
-![Render Multi-vista](renders_3d/render_Soporte_lateral_V0.1.png)
+![Render Multi-vista](media/renders_3d/render_Soporte_lateral_V0.1.png)
 
 **Bounding Box:** [0.2, 0.0, 0.0] a [43.0, 165.8, 46.0] mm  
 **Centro de Masa:** [21.48, 93.79, 33.88] mm  
@@ -105,7 +105,7 @@
 
 ### Pieza: `Soporte motor V0.1.STL`
 
-![Render Multi-vista](renders_3d/render_Soporte_motor_V0.1.png)
+![Render Multi-vista](media/renders_3d/render_Soporte_motor_V0.1.png)
 
 **Bounding Box:** [0.0, 0.1, 0.0] a [37.0, 41.5, 45.0] mm  
 **Centro de Masa:** [18.50, 30.66, 29.88] mm  
@@ -137,7 +137,7 @@
 
 ### Pieza: `engranaje eje V0.1.STL`
 
-![Render Multi-vista](renders_3d/render_engranaje_eje_V0.1.png)
+![Render Multi-vista](media/renders_3d/render_engranaje_eje_V0.1.png)
 
 **Bounding Box:** [0.0, 0.0, 0.0] a [41.7, 41.7, 15.0] mm  
 **Centro de Masa:** [20.84, 20.84, 7.50] mm  
@@ -169,7 +169,7 @@
 
 ### Pieza: `soporte lateral variante.STL`
 
-![Render Multi-vista](renders_3d/render_soporte_lateral_variante.png)
+![Render Multi-vista](media/renders_3d/render_soporte_lateral_variante.png)
 
 **Bounding Box:** [0.0, 0.0, 0.0] a [38.0, 170.2, 10.0] mm  
 **Centro de Masa:** [18.98, 88.06, 5.01] mm  
@@ -201,7 +201,7 @@
 
 ### Pieza: `37d-gearmotor-100-131-150-encoder.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-100-131-150-encoder.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-100-131-150-encoder.png)
 
 **Bounding Box:** [1.5, -22.8, -52.7] a [38.4, 18.4, 41.9] mm  
 **Centro de Masa:** [20.04, -0.43, -22.14] mm  
@@ -233,7 +233,7 @@
 
 ### Pieza: `37d-gearmotor-100-131-150.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-100-131-150.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-100-131-150.png)
 
 **Bounding Box:** [1.5, -18.4, -42.3] a [38.3, 18.4, 41.9] mm  
 **Centro de Masa:** [19.93, -0.13, -7.04] mm  
@@ -265,7 +265,7 @@
 
 ### Pieza: `37d-gearmotor-19-30-encoder.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-19-30-encoder.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-19-30-encoder.png)
 
 **Bounding Box:** [1.5, -22.8, -47.7] a [38.4, 18.4, 41.9] mm  
 **Centro de Masa:** [20.05, -0.44, -19.11] mm  
@@ -297,7 +297,7 @@
 
 ### Pieza: `37d-gearmotor-19-30.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-19-30.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-19-30.png)
 
 **Bounding Box:** [1.5, -18.4, -37.3] a [38.3, 18.4, 41.9] mm  
 **Centro de Masa:** [19.93, -0.15, -4.61] mm  
@@ -329,7 +329,7 @@
 
 ### Pieza: `37d-gearmotor-50-70-encoder.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-50-70-encoder.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-50-70-encoder.png)
 
 **Bounding Box:** [1.5, -22.8, -50.2] a [38.4, 18.4, 41.9] mm  
 **Centro de Masa:** [20.05, -0.44, -20.63] mm  
@@ -361,7 +361,7 @@
 
 ### Pieza: `37d-gearmotor-50-70.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-50-70.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-50-70.png)
 
 **Bounding Box:** [1.5, -18.4, -39.8] a [38.3, 18.4, 41.9] mm  
 **Centro de Masa:** [19.93, -0.14, -5.82] mm  
@@ -393,7 +393,7 @@
 
 ### Pieza: `37d-gearmotor-6-10-encoder.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-6-10-encoder.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-6-10-encoder.png)
 
 **Bounding Box:** [1.5, -22.8, -46.2] a [38.4, 18.4, 41.9] mm  
 **Centro de Masa:** [20.05, -0.45, -18.20] mm  
@@ -425,7 +425,7 @@
 
 ### Pieza: `37d-gearmotor-6-10.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-6-10.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-6-10.png)
 
 **Bounding Box:** [1.5, -18.4, -35.8] a [38.3, 18.4, 41.9] mm  
 **Centro de Masa:** [19.92, -0.15, -3.88] mm  
@@ -457,7 +457,7 @@
 
 ### Pieza: `37d-gearmotor-without-gearbox-with-helical-pinion-gear.step`
 
-![Render Multi-vista](renders_3d/render_37d-gearmotor-without-gearbox-with-helical-pinion-gear.png)
+![Render Multi-vista](media/renders_3d/render_37d-gearmotor-without-gearbox-with-helical-pinion-gear.png)
 
 **Bounding Box:** [-9.0, -22.8, -17.4] a [46.1, 17.4, 18.5] mm  
 **Centro de Masa:** [28.64, -0.21, 0.16] mm  

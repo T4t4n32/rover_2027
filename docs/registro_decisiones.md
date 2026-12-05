@@ -118,7 +118,7 @@ Se estandarizó la cadena de herramientas de software para el análisis, diagnó
 3. **Mecanismo de mitigación y auto-sanitización:**
    Se implementó un pre-filtro que detecta y remueve dinámicamente bloques de ceros iniciales (`\x00` padding) generados por anomalías de disco o transferencias binarias.
 4. **Inspección visual interactiva:**
-   Generación de reportes automáticos multi-vista en PNG (`docs/renders_3d/`) y visor 3D interactivo en navegador (`docs/visor_3d.html` con Three.js).
+   Generación de reportes automáticos multi-vista en PNG (`docs/media/renders_3d/`) y visor 3D interactivo en navegador (`docs/media/visor_3d.html` con Three.js).
 
 **Acción Preventiva:**
 Todo cálculo inercial debe parametrizarse con la densidad del material correspondiente (PLA: 1.25 g/cm³, Aluminio 6061: 2.70 g/cm³, Acero: 7.85 g/cm³).
@@ -239,7 +239,7 @@ Se accedió directamente a la portada pública del blog (aesscolombia.blogspot.c
 3. **Evento presencial:** confirmado 23 de abril de 2027, 7:50 AM-1:10 PM. Se mantiene como hito final TRL5 (RD-003).
 4. **Líder único en el formulario:** el campo "Documento de Identidad del Líder" es singular — confirma que el equipo debe designar formalmente a UNO de los 4 estudiantes como líder administrativo del formulario antes del 15-feb-2027. Esta es una decisión interna del equipo (no depende de AESS) y sigue pendiente (ver RD-009).
 
-**Lo que sigue genuinamente sin resolver (pendiente de respuesta escrita de AESS — correo enviado, ver `docs/correo_aclaracion_aess.md`):**
+**Lo que sigue genuinamente sin resolver (pendiente de respuesta escrita de AESS — correo enviado, ver `docs/entregables/correo_aclaracion_aess.md`):**
 - Dimensión real de la pista de pruebas (1 m x 6 m vs. 3 m x 6 m — ambas cifras aparecen en la página oficial, sin una tercera fuente que las desempate).
 - Si "12 de marzo de 2027, 8 AM-1 PM" (Sección II) es una actividad de presentación previa distinta del evento final del 23 de abril, o es texto desactualizado. No se pudo inspeccionar la segunda página del formulario de expositores (datos de los 3 integrantes restantes) sin diligenciar campos obligatorios con datos reales; revisar directamente al momento de inscribirse.
 
@@ -248,7 +248,7 @@ Se accedió directamente a la portada pública del blog (aesscolombia.blogspot.c
 - Categoría del equipo: "Cóndores" es la categoría correcta por definición textual del propio formulario (no es algo que AESS deba confirmar, es una regla ya publicada).
 - Duplicidad del video (18 pts vs. TRL4): se deja fuera del correo por ahora a petición del equipo (no es la duda más urgente); si al preparar los entregables de Elaboration sigue sin estar claro, se puede retomar en un correo de seguimiento.
 
-**Estado:** PARCIALMENTE CERRADO. Fechas de inscripción/evento: CERRADAS (3 fuentes). Categoría: CERRADA (regla textual). Pendiente real y único: dimensión de pista + fecha marzo-vs-abril de la Sección II — correo de aclaración ya redactado en `docs/correo_aclaracion_aess.md`, a la espera de que el equipo lo envíe desde el correo institucional.
+**Estado:** PARCIALMENTE CERRADO. Fechas de inscripción/evento: CERRADAS (3 fuentes). Categoría: CERRADA (regla textual). Pendiente real y único: dimensión de pista + fecha marzo-vs-abril de la Sección II — correo de aclaración ya redactado en `docs/entregables/correo_aclaracion_aess.md`, a la espera de que el equipo lo envíe desde el correo institucional.
 
 **Lección Aprendida:** Los formularios de inscripción de Google suelen contener la definición operativa más precisa y menos ambigua que el texto libre de la convocatoria (ej. rangos exactos de semestre por categoría) — deben revisarse directamente, no solo inferirse del blog.
 
@@ -265,7 +265,7 @@ Se accedió directamente a la portada pública del blog (aesscolombia.blogspot.c
 
 **Riesgo nuevo identificado:** La convocatoria oficial (Sección VII, "Justificación y Enfoque de Innovación Abierta") describe explícitamente un "modelo híbrido y multirregional, permitiendo la participación de nodos regionales mediante simulación virtual previa y telemetría descentralizada (ejemplo, Universidad Nacional Abierta y a Distancia -UNAD)". Esto sugiere que la convocatoria contempla equipos de regiones distintas a Bogotá, pero **no queda claro en ningún documento revisado si la prueba de campo final del 23 de abril de 2027 admite participación remota/híbrida, o si es obligatorio el desplazamiento físico del rover y del equipo a la sede Aduanilla de Paiba, Bogotá.** Para un equipo de Cali esto es una decisión logística y presupuestal mayor (transporte del rover armado, viáticos del equipo) que no está en `fases_desarrollo.md` ni en el BOM.
 
-**Estado:** ABIERTO — pregunta ya incluida en el correo de aclaración (`docs/correo_aclaracion_aess.md`, punto 3), a la espera de respuesta escrita de AESS. El equipo confirmó que, si la modalidad presencial resulta obligatoria, asumen el desplazamiento Cali-Bogotá; la pregunta se hace de todas formas para no asumir sin verificar si existe la modalidad híbrida/remota que la convocatoria menciona para nodos regionales.
+**Estado:** ABIERTO — pregunta ya incluida en el correo de aclaración (`docs/entregables/correo_aclaracion_aess.md`, punto 3), a la espera de respuesta escrita de AESS. El equipo confirmó que, si la modalidad presencial resulta obligatoria, asumen el desplazamiento Cali-Bogotá; la pregunta se hace de todas formas para no asumir sin verificar si existe la modalidad híbrida/remota que la convocatoria menciona para nodos regionales.
 
 **Acción Requerida:**
 1. ~~Decidir con el equipo si el desplazamiento Cali-Bogotá para el 23-abr-2027 ya está presupuestado/planeado, o si se necesita preguntar a AESS por la modalidad híbrida.~~ Resuelto: se pregunta a AESS y, si la respuesta exige presencialidad, el equipo viaja.

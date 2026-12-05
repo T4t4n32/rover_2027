@@ -33,7 +33,7 @@ python3 scripts/analisis_3d.py --dir "hardware/cad" --material pla
 
 # Generar visor web interactivo en 3D:
 python3 scripts/generar_visor_3d.py
-# Abrir docs/visor_3d.html en el navegador web
+# Abrir docs/media/visor_3d.html en el navegador web
 ```
 
 ---

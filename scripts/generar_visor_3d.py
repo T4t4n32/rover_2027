@@ -368,7 +368,7 @@ def build_viewer_html(stl_files: dict, output_html_path: Path):
 
 def main():
     stl_dir = Path("hardware/cad/STL V0.1")
-    output_html = Path("docs/visor_3d.html")
+    output_html = Path("docs/media/visor_3d.html")
     
     stls = {}
     if stl_dir.exists():
