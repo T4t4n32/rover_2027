@@ -256,15 +256,15 @@
     {
       "id": "req-1796844688679",
       "code": "REQ-03",
-      "name": "Excavación de hoyo de siembra a profundidad calibrada",
-      "description": "El efector final excava un hoyo de 3 cm de profundidad antes de depositar la semilla.",
+      "name": "Extracción, siembra y tape con manipulador de 4 GDL",
+      "description": "El efector final (barrena) montado en un manipulador articulado de 4 GDL extrae sustrato, deposita 3 semillas de maíz a 3 cm de profundidad calibrada y tapa el hoyo (RD-019, revierte RD-004).",
       "priority": "High",
       "status": "pending",
       "coverage": {
         "usecase": true,
-        "design": true,
+        "design": false,
         "code": false,
-        "test": true
+        "test": false
       }
     },
     {
@@ -517,6 +517,249 @@
         "Juan José Ruales Clavijo",
         "Juan Sebastian Garcia Arcila"
       ]
+    },
+    {
+      "id": "k-1796950000000",
+      "title": "REQ-01.1 Confirmar con Juan José piezas CAD/ficha técnica reutilizables del anteproyecto VGSTR (vence 2026-12-18)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000001",
+      "title": "REQ-01.2 Adaptar CAD del anteproyecto al envolvente 60x60x60cm (±25%) (vence 2027-01-05)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000002",
+      "title": "REQ-01.3 Orden de compra combinada: 3 motores Pololu + 3 drivers BTS7960 faltantes (vence 2027-01-10)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000003",
+      "title": "REQ-01.4 Ensayo de banco TP-01 del mecanismo de geometría variable (limitado a 3 motores) (vence 2027-01-20)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000004",
+      "title": "REQ-01.5 Cálculo de presupuesto de masa del chasis vs. capacidad de 6 motores (vence 2027-01-20)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000005",
+      "title": "REQ-03.1 Especificar modelo/torque de los 4 motores del manipulador (hueco de contexto, no inferir) (vence 2026-12-18)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000006",
+      "title": "REQ-03.2 Diseño CAD del manipulador escalado al rover real (ya programado en customDeliverables) (vence 2027-01-05)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000007",
+      "title": "REQ-03.3 Implementar driver de 4 motores + barrena en ESP32/micro-ROS (vence 2026-12-22)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000008",
+      "title": "REQ-03.4 Lógica de límite de profundidad con doble restricción, reubicada en efector final (RA-06) (vence 2027-01-05)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000009",
+      "title": "REQ-03.5 Control del servomotor dosificador de 3 semillas en efector final móvil (vence 2027-01-08)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000010",
+      "title": "REQ-03.6 Presupuesto de masa/CoM/consumo/tiempo de ciclo del manipulador (RA-09, RD-020) (vence 2027-01-12)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000011",
+      "title": "REQ-03.7 Ensayo de banco TP-02: 10 ciclos extraer+sembrar+tapar (vence 2027-01-18)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000012",
+      "title": "REQ-07.1 Diseño del nodo ROS2 agro_sensors_node (I2C/ADC, mensaje AgroSensors.msg) (vence 2026-12-22)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000013",
+      "title": "REQ-07.2 Driver I2C del BME280 (temp/humedad/presión) (vence 2027-01-05)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000014",
+      "title": "REQ-07.3 Calibración de sensor UV (GUVA-S12SD) y sonda de pH (vence 2027-01-12)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000015",
+      "title": "REQ-07.4 Ensayo TP-03: comparación contra estación ambiental de referencia (vence 2027-01-18)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000016",
+      "title": "REQ-08.1 Verificar/documentar configuración de captura de cámara (vence 2026-12-18)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000017",
+      "title": "REQ-08.2 Validar sincronización audio/video (vence 2027-01-05)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000018",
+      "title": "REQ-08.3 Almacenamiento local con política de retención en Raspberry Pi (vence 2027-01-10)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000019",
+      "title": "REQ-08.4 Prueba de banco de captura continua de 10 min (vence 2027-01-15)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000020",
+      "title": "REQ-09.1 Formalizar diseño de telemetry_bridge_node (payload JSON, cifrado AES-128) (vence 2026-12-22)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000021",
+      "title": "REQ-09.2 Implementar cifrado simétrico + hash de integridad (vence 2027-01-05)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000022",
+      "title": "REQ-09.3 Configurar y probar broker MQTT (Mosquitto) en Estación Base (vence 2027-01-10)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000023",
+      "title": "REQ-09.4 Ensayo preliminar TP-05: transmisión 1Hz a 10m (vence 2027-01-18)",
+      "category": "Capa 1 - Ingeniería",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000100",
+      "title": "[ALERTA] Capa 2 — integración de navegación (23-ene-2027 interno vs. Oleada 3 oficial: feb-2027): Contenido técnico pendiente de reconciliación de cronograma (ver ruta_accion_cumplimiento_rf.md v1.9.0, nota del 2026-12-10): esta fecha interna es más agresiva que las Oleadas oficiales del documento (que llegan hasta 2027-04-15). No se asignan actividades aquí hasta que el equipo decida formalmente comprimir el documento oficial o ajustar este calendario interno.",
+      "category": "Capa 2 - Pendiente de Reconciliación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000101",
+      "title": "[ALERTA] Capa 3 — orquestación de misión (1-feb-2027 interno vs. Oleada 4 oficial: mar-2027): Contenido técnico pendiente de reconciliación de cronograma (ver ruta_accion_cumplimiento_rf.md v1.9.0, nota del 2026-12-10): esta fecha interna es más agresiva que las Oleadas oficiales del documento (que llegan hasta 2027-04-15). No se asignan actividades aquí hasta que el equipo decida formalmente comprimir el documento oficial o ajustar este calendario interno.",
+      "category": "Capa 3 - Pendiente de Reconciliación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
+    },
+    {
+      "id": "k-1796950000102",
+      "title": "[ALERTA] Capa 4 — publicación y validación de sistema (15-feb-2027 interno vs. Oleada 5 oficial: abr-2027): Contenido técnico pendiente de reconciliación de cronograma (ver ruta_accion_cumplimiento_rf.md v1.9.0, nota del 2026-12-10): esta fecha interna es más agresiva que las Oleadas oficiales del documento (que llegan hasta 2027-04-15). No se asignan actividades aquí hasta que el equipo decida formalmente comprimir el documento oficial o ajustar este calendario interno.",
+      "category": "Capa 4 - Pendiente de Reconciliación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": []
     }
   ],
   "customTeamMembers": [
