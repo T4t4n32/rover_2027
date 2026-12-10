@@ -21,7 +21,7 @@ El presente artículo describe el estado de desarrollo del vehículo robótico t
 La exploración robótica en entornos no estructurados y la modernización de la agricultura mediante tecnologías de precisión demandan plataformas móviles compactas, energéticamente eficientes y de bajo costo. En Colombia, el acceso a sistemas comerciales de robótica agrícola suele verse limitado por costos elevados y escasa disponibilidad de refacciones locales.
 
 El *Reto de Innovación ROVER 2027* plantea un escenario riguroso que emula simultáneamente los desafíos de la exploración de superficies planetarias (suelo marciano con arena, roca y tierra arcillosa) y las exigencias de la agricultura de precisión. La plataforma debe ser capaz de:
-1. Navegar de forma semi-autónoma asistida una pista de prueba confinada ($1\text{ m} \times 6\text{ m}$) en un tiempo máximo de 10 minutos.
+1. Navegar de forma autónoma por GPS-RTK (sin teleoperación continua; el operador solo inicia la misión y controla el E-STOP) una pista de prueba confinada ($1\text{ m} \times 6\text{ m}$) en un tiempo máximo de 10 minutos.
 2. Adquirir y calibrar variables agro-climáticas superficiales.
 3. Ejecutar una tarea mecánica de precisión crítica: excavar y depositar exactamente tres semillas de maíz a una profundidad de $3\text{ cm}$.
 4. Retransmitir telemetría estructurada bajo protocolos estándar (MQTT) a una distancia de 10 metros.
@@ -36,16 +36,17 @@ Para garantizar alta fiabilidad sin comprometer el presupuesto, el sistema adopt
 
 ### A. Capa de Percepción y Tiempo Real (Firmware Embebido)
 Gobernada por un microcontrolador ESP32 DevKit V1 operando bajo el middleware `micro-ROS`. Esta capa asume de forma determinista:
-- Bucles de control de tracción PWM hacia drivers MOSFET BTS7960 de alta corriente (43A).
+- Bucles de control del mecanismo de locomoción VGSTR (Variable Geometry Single-Tracked Robot): 6 motores en total (2 de tracción + 4 de pivote de geometría, 1+2 por lado) sobre drivers MOSFET BTS7960 de alta corriente (43A), con límite de carrera físico independiente en cada actuador de pivote.
 - Lectura periódica de buses I2C (sensor ambiental BME280) y entradas analógicas (sensor UV GUVA-S12SD y electrodo de pH).
 - Control de los actuadores del mecanismo de siembra y lectura del fin de carrera mecánico.
 
-### B. Capa de Coordinación de Misión y Red (Linux Embebido)
+### B. Capa de Coordinación de Misión, Localización y Red (Linux Embebido)
 Implementada sobre un computador monoplaca Raspberry Pi corriendo Ubuntu Linux y el framework **ROS 2**. Aloja:
 - El agente micro-ROS (`micro_ros_agent`) comunicándose vía UART serie con el ESP32.
-- Nodo gestor de misión basado en máquina de estados finitos (FSM).
+- Un nodo de fusión de localización (`localization_fusion_node`) que combina un receptor GPS-RTK (con estación base de corrección propia en pista, baseline corto) junto con IMU y odometría de encoders mediante un filtro EKF/UKF, sin depender de LiDAR.
+- Nodo gestor de misión basado en máquina de estados finitos (FSM) que ejecuta la navegación de forma autónoma de principio a fin; el operador humano solo emite el comando de inicio de misión y controla la parada de emergencia.
 - Nodo puente de telemetría (`telemetry_bridge`) que serializa los datos en JSON y publica a través de WiFi mediante un cliente MQTT con cifrado simétrico hacia la estación base.
-- Nodo de parada de emergencia pasiva (*Watchdog*) con desconexión automática si el retardo de comunicación supera los 2.0 segundos.
+- Nodo de parada de emergencia pasiva (*Watchdog*) con desconexión automática si el retardo de comunicación supera los 2.0 segundos, o si se pierde el "fix" de posicionamiento GPS-RTK más allá de una ventana de tolerancia definida.
 
 ---
 
@@ -89,7 +90,9 @@ La validación se divide en tres hitos:
 
 ## VI. Conclusiones y Trabajo Futuro
 
-El diseño del **ROVER YODA 6379** demuestra la viabilidad de implementar robótica móvil avanzada para agricultura de precisión y exploración en terrenos irregulares a partir de una arquitectura distribuida (ROS 2 / micro-ROS) y componentes comerciales de fácil sustitución en Colombia. Los próximos pasos contemplan el ensamble estructural del chasis definitivo en perfilería 2020 y la calibración experimental del disco dosificador de maíz.
+El diseño del **ROVER YODA 6379** demuestra la viabilidad de implementar robótica móvil avanzada para agricultura de precisión y exploración en terrenos irregulares a partir de una arquitectura distribuida (ROS 2 / micro-ROS), navegación autónoma por GPS-RTK y componentes comerciales de fácil sustitución en Colombia. Los próximos pasos contemplan el ensamble estructural del VGSTR definitivo, la validación de banco del mecanismo de geometría variable y la calibración experimental del disco dosificador de maíz.
+
+**Nota de transparencia metodológica:** la locomoción por oruga de geometría variable (VGSTR) fue adoptada por decisión directa del equipo, con el objetivo explícito de diferenciarse de soluciones de locomoción convencionales (ruedas) que otros equipos de la convocatoria podrían presentar por igual. El análisis morfológico cuantitativo interno del equipo seguía favoreciendo una rueda compliant de material flexible; la variante de oruga introduce actuadores adicionales (motores de pivote de geometría) cuyo riesgo mecánico se mitiga mediante límites de carrera físicos redundantes y validación obligatoria de banco antes de la integración final. El diseño parte de un anteproyecto previo concreto de uno de los integrantes del equipo (curso Diseño Mecatrónico 1, UAO), con CAD, prototipo físico parcial y componentes verificados, adaptado al envolvente de competencia de 60x60x60 cm.
 
 ---
 

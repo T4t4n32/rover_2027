@@ -69,7 +69,19 @@ Se comparan 5 alternativas frente a las condiciones del reto:
   - En suelo liso y duro, los radios mantienen rigidez circular $\rightarrow$ Mínima resistencia de rodadura $\rightarrow$ **Ahorro energético**.
   - Al entrar en arena suelta o cargar peso, los radios inferiores se flexionan elásticamente, aplanando la base y aumentando el área de contacto en un **$40 - 60\%$** $\rightarrow$ Disminuye la presión específica sobre el suelo, evita el hundimiento (*sinkage*) y reduce el resbalamiento (*slip*) a cero $\rightarrow$ **Máxima eficiencia energética sin gastar un solo julio en motores adicionales**.
   - Al impactar piedras, la rueda absorbe el choque geométricamente funcionando como su propia suspensión integrada.
-- **Veredicto:** **PROPUESTA GANADORA PARA EL ROVER YODA 6379**.
+- **Veredicto:** **PROPUESTA GANADORA PARA EL ROVER YODA 6379 (según este análisis cuantitativo).**
+
+---
+
+## 5. Cierre de la Decisión (RD-014, 2026-12-10; corregido por RD-016): el equipo adopta VGSTR, no la rueda compliant TPU recomendada por esta matriz
+
+**Esta matriz NO se modifica ni se recalcula con datos inventados.** Se deja constancia formal de que, pese a que el análisis anterior concluye que la rueda compliant TPU es la "ÓPTIMA" (4.69/5.0), el equipo instruyó directamente (fuera de este documento, confirmado en sesión de trabajo del 2026-12-10) adoptar un **VGSTR (Variable Geometry Single-Tracked Robot)** como línea base de locomoción: una oruga por lado sobre bastidor articulado, con **6 motores en total (1 de tracción + 2 de pivote de geometría, por lado)**.
+
+**Corrección (RD-016, 2026-12-10):** la frase original de esta sección decía "diseño propio desde cero inspirado en la categoría de literatura VGSTV" — esto era incompleto. Existe un **anteproyecto previo concreto** desarrollado por Juan José Ruales Clavijo (integrante del equipo) en el curso Diseño Mecatrónico 1 (UAO), documentado en `hardware/Informacion_anteproyecto/` (3 entregas PDF), con CAD real, un prototipo físico parcial ya construido y probado (rango de 70° por soporte sin colisión, 3 modos geométricos: 50° externo, recto, 20° interno) y componentes con especificaciones verificadas (motorreductor Pololu 150:1 37Dx73L, driver BTS7960, sensor ACS712). Ese anteproyecto además ejecutó su propia selección de concepto (metodología SBCE, 4 iteraciones) que descartó ruedas y patas frente a la oruga de geometría variable — pero para un problema distinto (agricultura de ladera, autonomía en horas, masa ≤30 kg), por lo que **no sustituye** la matriz cuantitativa de este documento, específica para la pista de 6 m de la competencia.
+
+**Hallazgo relevante para quien lea esta matriz después:** el conteo de actuadores del VGSTR (4 motores de pivote nuevos) es **numéricamente idéntico** al de "Oruga Adaptativa (Con Flippers)" — la fila de esta misma tabla que obtuvo la calificación más baja (**2.53/5.0**) precisamente por "Masa y Complejidad Mecánica" (1.0/5.0, "Crítica: 4+ motores extra") y "Riesgo en Pista" (1.0/5.0, "Arena traba articulaciones"). No se reevalúa el VGSTR con una fila nueva en esta matriz porque hacerlo sin datos reales de masa/consumo/tasa de fallo del diseño propio del equipo sería inventar un puntaje — en su lugar, se registra en `registro_decisiones.md` (RD-014, corregido por RD-016) que la decisión se tomó por mandato del equipo, aceptando explícitamente el mismo riesgo que esta matriz ya cuantificó, ahora con una validación empírica parcial (70° sin colisión) pero sin el ensayo de tracción en suelo suelto que tanto esta matriz como el propio anteproyecto de referencia dejan sin resolver, y se exige mitigación mínima (RA-08: límite de carrera físico en cada actuador de pivote + validación de banco obligatoria antes de integración final).
+
+**Esta matriz permanece como el análisis cuantitativo de referencia** — si el VGSTR falla en banco (TP-01), este documento es el punto de partida para evaluar alternativas, no algo a descartar por haber sido "superado" por una decisión que nunca compitió formalmente en él.
 
 ---
 

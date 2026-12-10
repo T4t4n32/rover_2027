@@ -5,7 +5,7 @@
 
 **Convocatoria:** Reto de Innovación ROVER 2027  
 **Entidad organizadora:** IEEE AESS Colombia / Universidad Distrital Francisco José de Caldas  
-**Fecha límite de envío:** 15 de diciembre de 2026  
+**Fecha límite de envío:** 15 de febrero de 2027 (corregido por RD-010/RD-015 — la fecha original de 15 de diciembre de 2026 quedó obsoleta por una actualización posterior de la convocatoria)  
 
 ---
 
@@ -41,7 +41,7 @@ El proyecto ROVER YODA 6379 presenta un vehículo robótico terrestre con arquit
 ## 4. Descripción General de la Arquitectura (Máximo 120 palabras)
 > **Conteo oficial:** 117 palabras
 
-ROVER YODA 6379 aborda los desafíos de soberanía tecnológica y agricultura de precisión mediante robótica móvil de bajo costo. Diseñado sobre un chasis robusto de 60x60x60 cm, implementa locomoción adaptativa para pistas de terreno irregular (arena, piedra y tierra) con tiempo de ciclo inferior a 10 minutos. Su arquitectura desacopla el procesamiento de misión en Linux embebido y el control determinista de bajo nivel, gobernando una barrena helicoidal vertical con tope físico y sensor que garantiza una profundidad exacta de 3 cm para tres semillas de maíz. Una suite sensorial monitorea el microclima edáfico, canalizando paquetes estructurados JSON cifrados hacia una estación base a 10 metros, facilitando la integración de datos abiertos según lineamientos de Gobierno Digital.
+ROVER YODA 6379 aborda los desafíos de soberanía tecnológica y agricultura de precisión mediante robótica móvil de bajo costo. Diseñado sobre un chasis robusto de 60x60x60 cm, implementa locomoción VGSTR (oruga de geometría variable) y navega de forma autónoma por GPS-RTK en terreno irregular (arena, piedra, tierra) en ciclo inferior a 10 minutos. Su arquitectura desacopla el procesamiento de misión en Linux embebido y el control determinista de bajo nivel, gobernando una barrena helicoidal vertical con tope físico y sensor que garantiza una profundidad exacta de 3 cm para tres semillas de maíz. Una suite sensorial monitorea el microclima edáfico, canalizando paquetes JSON cifrados hacia una estación base a 10 metros, facilitando datos abiertos según Gobierno Digital.
 
 ---
 
@@ -50,4 +50,4 @@ ROVER YODA 6379 aborda los desafíos de soberanía tecnológica y agricultura de
 - [x] Abstract neutral de distribución ROS 2 dentro del límite estricto (87 / 90 palabras).
 - [x] Descripción dentro del límite estricto (117 / 120 palabras).
 - [x] Nómina completa de los cuatro integrantes sin cargos rígidos.
-- [ ] Radicación en el formulario oficial antes del 15 de diciembre de 2026.
+- [ ] Radicación en el formulario oficial antes del 15 de febrero de 2027.

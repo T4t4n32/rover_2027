@@ -20,22 +20,25 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 |  - Dashboard Web (Datos Abiertos / JSON)                                         |
 |  - Broker MQTT (Eclipse Mosquitto) con Cifrado Simétrico MSPI                    |
 |  - Teleoperación / Botón de Parada de Emergencia (E-STOP)                         |
+|  - Estación Base RTK (corrección GPS, baseline corto <50 m, radio/WiFi local)    |
 +------------------------------------------^----------------------------------------+
-                                           | WiFi 2.4/5 GHz (MQTT / CoAP)
+                                           | WiFi 2.4/5 GHz (MQTT / CoAP) + Radio RTK
 +------------------------------------------v----------------------------------------+
 |                   CAPA 2: RED Y CÓMPUTO SUPERIOR (Raspberry Pi 4/5)               |
 |   Sistema Operativo: Ubuntu 22.04 LTS | Middleware: ROS 2 Humble                  |
 |                                                                                   |
-|   [Nodo Telemetry Bridge] <---> [Nodo Misión / FSM] <---> [Nodo Cámara/Audio]     |
-|          ^                               ^                        ^               |
-|          | (Topics ROS2)                 |                        |               |
-|   [micro-ROS Agent] <--------------------+                        |               |
+|   [Telemetry Bridge] <-> [Misión/FSM] <-> [localization_fusion_node] <-> [Cámara] |
+|          ^                     ^                  ^         ^                     |
+|          | (Topics ROS2)       |            GPS-RTK Rx   IMU+Odom                |
+|   [micro-ROS Agent] <----------+                                                  |
 +----------^--------------------------------------------------------+---------------+
            | UART / Serial (115200 / 921600 baud)                   | USB
 +----------v--------------------------------------------------------v---------------+
 |              CAPA 1: PERCEPCIÓN Y TIEMPO REAL (ESP32 Micro-ROS Client)             |
 |                                                                                   |
-|  - Tracción: Puente H (PWM motores DC con encoders de cuadratura)                 |
+|  - Tracción: VGSTR (oruga de geometría variable) — 2 motores de tracción + 4      |
+|    motores de pivote de geometría (1 tracción + 2 pivote por lado), con           |
+|    encoders de cuadratura y límite de carrera físico en cada pivote (RA-08)       |
 |  - Siembra: Tornillo Sinfín Vertical (Motor barrena + Servo tolva 3 semillas)    |
 |  - Suite Ambiental: BME280 (Temp, Hum, Presión), Sensor UV, Sensor de pH          |
 |  - Fin de carrera / Sensor de profundidad a 3 cm exactos                          |
@@ -55,15 +58,20 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
   - Cámara USB / CSI para video en cabina.
 
 ### 2.2 Controlador de Tiempo Real y Actuación: ESP32 NodeMCU-32S
-- **Función:** Ejecución de bucles de control PID de motores, decodificación de pulsos de encoders, lectura periódica de buses I2C y entradas analógicas, control de estado del mecanismo de siembra.
+- **Función:** Ejecución de bucles de control PID de motores, decodificación de pulsos de encoders, lectura periódica de buses I2C y entradas analógicas, control de estado del mecanismo de siembra y del mecanismo de geometría variable de la oruga.
 - **Middleware:** `micro-ROS` para comunicación nativa con ROS 2 Humble sin intermediarios seriales customizados frágiles.
 - **Periféricos:**
-  - Driver de potencia (e.g. L298N reforzado o BTS7960) para tracción en terreno pesado.
+  - Tracción VGSTR (Variable Geometry Single-Tracked Robot, RD-014): **6 motores en total** — 1 motor de tracción + 2 motores de pivote de geometría por lado (2 tracción + 4 pivote), cada uno con su propio driver de potencia (e.g. BTS7960) y encoder de cuadratura. Cada actuador de pivote lleva límite de carrera físico independiente (RA-08) para evitar sobre-recorrido mecánico.
   - Driver de control para motorreductor de tornillo sinfín + Servo SG90/MG995 para la compuerta de semillas.
   - Bus I2C para sensor agro-ambiental BME280.
   - Entradas ADC para sonda de pH y sensor de radiación UV.
 
-### 2.3 Mecanismo de Siembra de Precisión por Tornillo Sinfín
+### 2.3 Navegación Autónoma: Receptor GPS-RTK (RD-012/RD-013)
+- **Función:** Sensor primario de posición absoluta para la navegación autónoma de principio a fin. No hay LiDAR en el rover bajo ninguna circunstancia (RD-013).
+- **Componentes:** Receptor GPS-RTK en modo "rover" a bordo + estación base RTK fija en la pista (baseline corto <50 m, corrección por radio/WiFi local, sin NTRIP ni datos celulares).
+- **Fusión de pose:** `localization_fusion_node` (Capa 2, Raspberry Pi) combina GPS-RTK + IMU + odometría de encoders mediante EKF/UKF. Declara el estado de "fix" (`fixed`/`float`/`none`) en tiempo real; ante pérdida de "fix" prolongada, prioriza la parada segura (no hay LiDAR de respaldo de deriva).
+
+### 2.4 Mecanismo de Siembra de Precisión por Tornillo Sinfín
 - **Principio físico:** Barrena helicoidal guiada verticalmente sobre el eje Z con tope mecánico y sensor de fin de carrera calibrado a **3 cm**.
 - **Secuencia de operación:**
   1. El rover se detiene en la estación de siembra designada (`cmd_vel = 0`).
@@ -79,19 +87,22 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 
 ### 3.1 Grafo de Nodos Principales
 1. **`micro_ros_agent`:** Puente serial-DDS entre el microcontrolador ESP32 y el grafo ROS 2.
-2. **`telemetry_bridge_node`:**
+2. **`localization_fusion_node`:** Fusiona GPS-RTK + IMU + odometría de encoders (EKF/UKF, sin LiDAR — RD-013) y publica la pose estimada junto con el estado de "fix" RTK.
+3. **`telemetry_bridge_node`:**
    - Suscribe a `/environment_data`, `/rover_status`, `/seeding_status`.
    - Serializa a JSON bajo estándar de la convocatoria.
    - Aplica cifrado simétrico ligero (AES-128 / MSPI) y publica en el broker MQTT de la Estación Base (`topic: rover/jjss7369/telemetry`).
-3. **`mission_controller_node`:** Máquina de estados finitos (FSM) que orquesta las fases de la prueba:
+4. **`mission_controller_node`:** Máquina de estados finitos (FSM) que orquesta las fases de la prueba, navegando de forma autónoma con la pose de `localization_fusion_node`:
    - `ESTADO_INICIO` -> `ESTADO_NAVEGACION` -> `ESTADO_SENSADO` -> `ESTADO_SIEMBRA` -> `ESTADO_FIN`.
-4. **`safety_watchdog_node`:** Monitoreo de heartbeat de enlace inalámbrico. En caso de pérdida de señal >2 segundos, frena el rover (`E-STOP activo`).
+5. **`safety_watchdog_node`:** Monitoreo de heartbeat de enlace inalámbrico **y** del estado de "fix" RTK. En caso de pérdida de señal >2 segundos o pérdida de "fix" prolongada, frena el rover (`E-STOP activo`).
 
 ### 3.2 Tópicos e Interfaces de Mensajes (Topics ROS2)
 | Tópico | Tipo de Mensaje | Frecuencia | Descripción |
 |---|---|---|---|
 | `/cmd_vel` | `geometry_msgs/msg/Twist` | 10 Hz | Comandos de velocidad lineal y angular |
-| `/odom` | `nav_msgs/msg/Odometry` | 20 Hz | Estimación de desplazamiento calculada por encoders |
+| `/gps/fix` | `sensor_msgs/msg/NavSatFix` | ≥ 5 Hz | Lectura cruda del receptor GPS-RTK (rover), incluye estado de fix |
+| `/odom/filtered` | `nav_msgs/msg/Odometry` | 20 Hz | Pose fusionada de `localization_fusion_node` (GPS-RTK + IMU + odometría) |
+| `/track/geometry_status` | `std_msgs/msg/String` | 2 Hz | Estado de los 4 actuadores de pivote de geometría del VGSTR (posición, límite de carrera) |
 | `/env/sensors` | `rover_interfaces/msg/AgroSensors` | 1 Hz | Lecturas calibradas: temp, hum, pres, UV, pH |
 | `/seeding/command` | `std_msgs/msg/String` | On-demand | Disparo de secuencia de siembra (`START`, `ABORT`) |
 | `/seeding/status` | `std_msgs/msg/String` | 2 Hz | Estado del mecanismo (`IDLE`, `DRILLING`, `DROPPING`, `DONE`) |
@@ -131,3 +142,5 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 ## 5. Decisiones de Diseño y Trade-offs
 - **micro-ROS vs Serial Manual:** Se adopta micro-ROS por garantizar tipos de datos fuertemente tipados, serialización CDR eficiente y trazabilidad ROS2 nativa, reduciendo errores de parseo por strings seriales.
 - **Tornillo Sinfín vs Brazo:** Elimina 3 servomotores de alto consumo, reduciendo el riesgo de vuelco por centro de masa alto y asegurando los 3 cm exactos mediante tope lineal directo.
+- **VGSTR vs Ruedas (RD-014, corregido por RD-016/RD-017/RD-018):** El equipo adoptó por mandato directo una oruga de geometría variable (6 motores: 2 tracción + 4 pivote) en vez de la línea base de ruedas de goma. Esta decisión **no está respaldada por la matriz comparativa de `analisis_morfologico_locomocion.md`**, que seguía calificando como óptima la rueda compliant TPU (4.69/5.0) y penalizaba con la nota más baja (2.53/5.0) exactamente este perfil de 4 actuadores adicionales. Existe un anteproyecto de referencia concreto (Juan José, UAO, `hardware/Informacion_anteproyecto/`) con CAD y validación geométrica de 70° sin colisión (revisión visual de imágenes confirmada por el orquestador, RD-018 — es una validación de diseño en CAD, no un ensayo motorizado filmado). **Inventario real confirmado: solo 3/6 motores y 3/6 drivers BTS7960 en mano** (RD-018 corrige la cifra de 6/6 motores que se había registrado en RD-017) — falta una compra combinada de 3 motores + 3 drivers. Hasta completarla, no puede probarse el VGSTR completo en banco. Se documenta como riesgo mecánico aceptado explícitamente, mitigado por RA-08 y por la validación geométrica parcial heredada del anteproyecto (que sigue sin probar tracción en suelo suelto).
+- **GPS-RTK vs Odometría/IMU pura (RD-012):** Se adopta GPS-RTK con estación base propia para obtener precisión de posición absoluta (necesaria para georreferenciar lecturas ambientales y repetir trayectorias), en vez de depender solo de odometría/IMU. Sin LiDAR de respaldo (RD-013), la ventana de tolerancia a pérdida de "fix" es más estricta (ver `requisitos_no_funcionales.md` RNF-SW-09).

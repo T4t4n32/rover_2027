@@ -3,7 +3,7 @@
 
 # Plan de Fases de Desarrollo: ROVER YODA 6379
 
-**Versión:** 1.0.0  
+**Versión:** 1.1.0  
 **Fecha:** 2026-11-29  
 **Modelo de Ciclo de Vida:** Rational Unified Process (RUP) adaptado a Robótica Competitiva (TRL 3 a TRL 5).  
 **Hito Final:** Prueba de Campo Presencial (23 de abril de 2027).  
@@ -46,7 +46,7 @@ python3 scripts/generar_visor_3d.py
 
 ---
 
-### Hito Administrativo Inmediato: Inscripción Oficial AESS (15 de diciembre de 2026)
+### Hito Administrativo Inmediato: Inscripción Oficial AESS (15 de febrero de 2027, corregido por RD-010/RD-015)
 - **Objetivo:** Formalizar la participación ante IEEE AESS Colombia y la Universidad Distrital.
 - **Entregables:**
   1. Placa oficial registrada: `YODA 6379`.
@@ -76,10 +76,15 @@ python3 scripts/generar_visor_3d.py
 
 ### Fase 3: Construction (Integración de Hardware y Software) — [2027-02-01 a 2027-03-20]
 - **Objetivo:** Construir el rover físico completo y funcional (TRL 4).
-- **Sprint 3.1:** Fabricación y ensamble mecánico del chasis definitivo, tren de tracción y sujeción del sinfín.
-- **Sprint 3.2:** Cableado y aislamiento de potencia (batería, regulador DC-DC buck, driver de motores y sensores).
-- **Sprint 3.3:** Integración del software ROS 2 (nodo FSM de misión, teleoperación asistida con joystick/web y Watchdog de seguridad).
+- **Sprint 3.1:** Fabricación y ensamble mecánico del VGSTR definitivo (bastidor articulado + lazo de oruga por lado, 6 motores: 2 tracción + 4 pivote de geometría — RD-014/RA-08) y sujeción del sinfín. Ver detalle de actividades en `ruta_accion_cumplimiento_rf.md` Oleada 2.
+- **Sprint 3.2:** Cableado y aislamiento de potencia (batería, regulador DC-DC buck, 6 drivers de motor VGSTR y sensores), integración del receptor GPS-RTK a bordo y de la estación base RTK en pista (RD-012/RD-013).
+- **Sprint 3.3:** Integración del software ROS 2 (`localization_fusion_node` GPS-RTK + IMU + odometría sin LiDAR, nodo FSM de misión autónoma, y Watchdog de seguridad con doble condición: pérdida de enlace **y** pérdida de "fix" RTK). El operador NO teleopera de forma continua — solo emite el comando de inicio de misión y controla el E-STOP (RD-012/RD-013). Ver detalle en `ruta_accion_cumplimiento_rf.md` Oleada 3 y Oleada 4.
 - **Gate G2 (20 de marzo de 2027):** Video demostrativo de funcionamiento continuo de ≤2 minutos en banco/piso plano (requisito TRL 4 de la convocatoria).
+
+---
+
+### Hito intermedio: Prueba de banco del mecanismo de geometría variable (RA-08)
+Antes de iniciar Sprint 3.1, debe completarse el ensayo de banco de Capa 1 (`ruta_accion_cumplimiento_rf.md`, plazo 2027-01-20) que confirma que el mecanismo de pivote del VGSTR no falla mecánicamente. Si falla, se escala a Ferney sin alternativa preaprobada (RD-014).
 
 ---
 
@@ -95,3 +100,11 @@ python3 scripts/generar_visor_3d.py
 ### Hito Final: Certamen Presencial ROVER 2027 (23 de abril de 2027)
 - **Lugar:** Universidad Distrital Francisco José de Caldas, sede Aduanilla de Paiba (Calle 13 # 31-75, Bogotá).
 - **Actividades:** Defensa teórica del proyecto + Prueba oficial en pista de competencia (100 puntos de rúbrica).
+
+---
+
+**Histórico de cambios:**
+| Fecha | Versión | Cambio | Autor |
+|---|---|---|---|
+| 2026-11-29 | 1.0.0 | Creación inicial del plan de fases RUP | robotic-rup + Sebastián |
+| 2026-12-10 | 1.1.0 | Sprint 3.1-3.3 actualizados: locomoción VGSTR (RD-014/RA-08) reemplaza "tren de tracción" genérico; GPS-RTK sin LiDAR (RD-012/RD-013) añadido a Sprint 3.2-3.3; eliminada la mención de "teleoperación asistida con joystick/web" (contradice la navegación 100% autónoma); añadido hito intermedio de validación de banco del mecanismo de geometría variable antes de Sprint 3.1 | robotic-rup + Sebastián |

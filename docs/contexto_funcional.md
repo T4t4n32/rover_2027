@@ -4,8 +4,8 @@
 # Contexto Funcional: ROVER YODA 6379
 
 **Fecha de creación:** 2026-11-24  
-**Última actualización:** 2026-12-04  
-**Versión:** 1.1.0 (Línea Base Aprobada - Gate G0 Cerrado; placa actualizada por RD-007)  
+**Última actualización:** 2026-12-10  
+**Versión:** 1.3.0 (Línea Base Aprobada - Gate G0 Cerrado; placa actualizada por RD-007; locomoción VGSTR por RD-014, corregida por RD-016; navegación GPS-RTK sin LiDAR por RD-012/RD-013)  
 **Autor:** Lucky / robotic-rup (orquestador RUP/robotics-sdd) + Equipo YODA 6379  
 **Estado:** APROBADO por el equipo (líder: Ferney)  
 
@@ -18,7 +18,7 @@
 
 Un rover terrestre con arquitectura IoT de tres capas (percepción, red, aplicación) construido para el "Reto de Innovación ROVER 2027": certamen de robótica terrestre y simulación de exploración marciana organizado por IEEE AESS Colombia y la Universidad Distrital Francisco José de Caldas. 
 
-El rover debe recorrer de forma semi-autónoma asistida una pista de terreno irregular que simula suelo marciano/agrícola (~1 x 6 m) en un tiempo inferior a 10 minutos, portando una suite de sensores ambientales calibrados, cámara de video y micrófono, ejecutando en cabecera o punto designado una siembra de precisión de tres semillas de maíz a exactamente 3 cm de profundidad mediante un tornillo sinfín vertical, mientras transmite telemetría en tiempo real mediante MQTT a una estación base situada a 10 metros.
+El rover debe recorrer de forma autónoma (GPS-RTK, sin teleoperación continua — RD-012/RD-013) una pista de terreno irregular que simula suelo marciano/agrícola (~1 x 6 m) en un tiempo inferior a 10 minutos, portando una suite de sensores ambientales calibrados, cámara de video y micrófono, ejecutando en cabecera o punto designado una siembra de precisión de tres semillas de maíz a exactamente 3 cm de profundidad mediante un tornillo sinfín vertical, mientras transmite telemetría en tiempo real mediante MQTT a una estación base situada a 10 metros. El operador humano solo emite el comando de inicio de misión y controla la parada de emergencia (E-STOP).
 
 ## 2. ¿Qué problema resuelve?
 
@@ -38,7 +38,7 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 
 | ID | Funcionalidad | Descripción | Prioridad |
 |---|---|---|---|
-| F-01 | Locomoción todo-terreno | Chasis nuevo (60x60x60 cm ±25%), tracción en terreno simulado (1x6 m arena/piedra/tierra) en <10 min | Alta (Obligatorio) |
+| F-01 | Locomoción todo-terreno (VGSTR) | Chasis nuevo (60x60x60 cm ±25%), tracción por oruga de geometría variable (VGSTR — Variable Geometry Single-Tracked Robot, RD-014) en terreno simulado (1x6 m arena/piedra/tierra) en <10 min | Alta (Obligatorio) |
 | F-02 | Sensado agro-ambiental | Monitoreo y calibración de temperatura, humedad de aire, presión atmosférica, radiación UV y pH | Alta (Obligatorio) |
 | F-03 | Mecanismo de siembra sinfín | Actuador vertical de tornillo sinfín con tolva dosificadora para 3 semillas de maíz a 3 cm exactos | Alta (Obligatorio) |
 | F-04 | Percepción audiovisual | Cámara HD para navegación/monitoreo de pista + micrófono a bordo | Alta (Obligatorio) |
@@ -49,7 +49,7 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 
 | ID | Funcionalidad | Descripción | Prioridad |
 |---|---|---|---|
-| F-07 | Navegación asistida (Semi-autónoma) | Control por odometría/IMU y telemetría asistida en ROS 2 con parada de emergencia | Media |
+| F-07 | Navegación autónoma GPS-RTK | Navegación autónoma de principio a fin (GPS-RTK + IMU + odometría, sin LiDAR — RD-012/RD-013) en ROS 2; el operador solo inicia la misión y controla la parada de emergencia | Alta |
 | F-08 | Telemetría de diagnóstico | Monitoreo de batería (voltaje/corriente), temperatura de SoC Raspberry Pi y estado de nodos | Media |
 
 ## 5. Stakeholders y Equipo de Trabajo
@@ -87,6 +87,8 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 - ✅ **Chasis y Cómputo (RD-002):** Chasis nuevo diseñado y fabricado para el certamen. Se descarta Dongguan (incompatible con ROS 2, dimensiones no aptas y activo restringido del semillero). Microcontrolador ESP32 con micro-ROS para tiempo real.
 - ✅ **Mecanismo de Siembra (RD-004):** Perforación vertical con tornillo sinfín (auger drill) accionado por motor DC/paso a paso y servomecanismo de tolva para dosificación de 3 semillas. Se descarta brazo robótico por ineficiencia en grados de libertad y peso.
 - ✅ **Placa e Identidad (RD-005, superada por RD-007):** Placa oficial vigente `YODA 6379`.
+- ✅ **Locomoción (RD-014, cierra RD-008/RD-008 bis; corregido por RD-016):** VGSTR (Variable Geometry Single-Tracked Robot) — oruga de geometría variable por lado, 6 motores en total (1 de tracción + 2 de pivote por lado), **adaptado de un anteproyecto previo concreto** de un integrante del equipo (curso Diseño Mecatrónico 1, UAO; CAD, prototipo físico parcial y componentes verificados — ver RD-016), no diseño desde cero. Reemplaza la línea base de ruedas de goma (M-01/M-02). Riesgo mecánico documentado y aceptado explícitamente por el equipo, no resuelto por matriz comparativa — ver RA-08 (mitigación mínima exigida).
+- ✅ **Navegación (RD-012, corregido por RD-013):** GPS-RTK autónomo de principio a fin, con estación base RTK propia en pista (baseline corto <50 m). Sin LiDAR bajo ninguna circunstancia — la estimación de pose fusiona solo GPS-RTK + IMU + odometría de encoders.
 
 ## 7. Métricas de Éxito (Rúbrica de 100 Puntos)
 
@@ -107,3 +109,5 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 | 2026-11-24 | 0.1.0 | Creación inicial de requerimientos | Lucky |
 | 2026-11-29 | 1.0.0 | Cierre de Gate G0: Descarte de Dongguan, confirmación de tornillo sinfín, asignación de placa JJSS 7369 y equipo completo | robotic-rup + Sebastián |
 | 2026-12-04 | 1.1.0 | Corrección de línea base: placa oficial actualizada a YODA 6379 (ver RD-007); sincronización con paquete_inscripcion.md | robotic-rup (auditoría) |
+| 2026-12-10 | 1.2.0 | F-01 actualizado a locomoción VGSTR (RD-014, cierra RD-008/RD-008 bis); F-07 reescrito de "Semi-autónoma" a "Navegación autónoma GPS-RTK" (RD-012/RD-013, sin LiDAR); nuevos supuestos consolidados en §6 | robotic-rup + Sebastián |
+| 2026-12-10 | 1.3.0 | Corrección RD-016: eliminada la afirmación "diseño propio desde cero" del VGSTR — existe un anteproyecto previo concreto (CAD + prototipo + componentes verificados) de un integrante del equipo | robotic-rup + Sebastián |

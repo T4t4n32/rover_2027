@@ -43,3 +43,11 @@
 
 - **RA-07: Respeto estricto del cubo de 60x60x60 cm (±25%)**  
   Ningún elemento desplegable o componente estático del rover en reposo o tránsito puede exceder los límites dimensionales de la rúbrica oficial de la interventoría.
+
+## 4. Reglas de Locomoción VGSTR (RD-014)
+
+- **RA-08: Redundancia de límite de carrera en actuadores de pivote de geometría**  
+  El VGSTR (Variable Geometry Single-Tracked Robot, RD-014) añade 4 motores de pivote de geometría nuevos frente a la línea base de ruedas — el mismo perfil de actuadores que `analisis_morfologico_locomocion.md` calificó como el de mayor riesgo mecánico (2.53/5.0) entre 5 alternativas evaluadas. Esta decisión se aceptó por mandato directo del equipo, no por resultado de esa matriz, por lo que la mitigación mecánica es obligatoria, no opcional. Existe un anteproyecto previo concreto (Juan José, UAO, `hardware/Informacion_anteproyecto/`, RD-016) que validó empíricamente un rango de **70° por soporte sin colisión** (3 modos discretos: 50° externo, recto, 20° interno) con tensión de cadena conservada solo por geometría — esa cifra es la referencia de diseño, no una garantía para nuestra escala (60x60x60 cm) ni para suelo suelto (arena), que ni el propio anteproyecto ensayó:
+  1. Cada uno de los 4 actuadores de pivote debe tener su **propio límite de carrera físico independiente** (microswitch o equivalente) que impida el sobre-recorrido mecánico de la articulación.
+  2. El mecanismo completo de cambio de geometría debe probarse en banco (bajo las mismas condiciones de TP-01: arena/piedra/tierra) **antes** de integrarse al chasis definitivo — no puede validarse únicamente por simulación o cálculo, y el ensayo en suelo suelto es el hueco empírico más crítico heredado (ni el anteproyecto de referencia lo hizo).
+  3. Si el mecanismo falla en banco, debe escalarse de inmediato a Ferney con los datos de falla documentados (no existe una alternativa preaprobada lista para sustituirlo sin reabrir la decisión de locomoción desde cero).

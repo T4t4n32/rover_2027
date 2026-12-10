@@ -1,0 +1,510 @@
+{
+  "id": "proj-1796843373167",
+  "name": "Rover 2027",
+  "description": "",
+  "academicLevel": "mecatronica",
+  "tutor": "Sin Asignar",
+  "semester": "Ciclo Actual",
+  "matrix": {
+    "business_model-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "requirements-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "analysis_design-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "implementation-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "test-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "deployment-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "change_management-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "project_management-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "environment-inception": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "business_model-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "requirements-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "analysis_design-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "implementation-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "test-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "deployment-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "change_management-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "project_management-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "environment-elaboration": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "business_model-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "requirements-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "analysis_design-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "implementation-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "test-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "deployment-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "change_management-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "project_management-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "environment-construction": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "business_model-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "requirements-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "analysis_design-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "implementation-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "test-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "deployment-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "change_management-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "project_management-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    },
+    "environment-transition": {
+      "completed": false,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "evidenceLink": "",
+      "lastUpdated": "2026-12-09"
+    }
+  },
+  "umlDiagrams": [],
+  "requirements": [
+    {
+      "id": "req-1796844559819",
+      "code": "REQ-01",
+      "name": "Locomoción todo-terreno con tracción oruga Descripción",
+      "description": "El rover se desplaza mediante tracción tipo oruga sobre terreno irregular (arena, piedra, tierra arcillosa) y supera los obstáculos del recorrido (piedras y desniveles) sin detenerse ni volcar.",
+      "priority": "High",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": true,
+        "code": false,
+        "test": false
+      }
+    },
+    {
+      "id": "req-1796844637975",
+      "code": "REQ-02",
+      "name": "Cumplimiento de tiempo de misión",
+      "description": "El rover completa el recorrido completo de la pista y la secuencia de siembra en menos de 10 minutos.",
+      "priority": "Medium",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": false
+      }
+    },
+    {
+      "id": "req-1796844688679",
+      "code": "REQ-03",
+      "name": "Excavación de hoyo de siembra a profundidad calibrada",
+      "description": "El efector final excava un hoyo de 3 cm de profundidad antes de depositar la semilla.",
+      "priority": "High",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": true,
+        "code": false,
+        "test": true
+      }
+    },
+    {
+      "id": "req-1796844787063",
+      "code": "REQ-04",
+      "name": "Georreferenciación de lecturas ambientales",
+      "description": "Cada lectura de sensor ambiental se asocia a la posición estimada del rover en la pista en el momento de la medición.",
+      "priority": "Medium",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": true
+      }
+    },
+    {
+      "id": "req-1796844829383",
+      "code": "REQ-05",
+      "name": "Secuencia de siembra automática por orden del operador",
+      "description": "Tras la orden de siembra emitida por el operador, el rover ejecuta automáticamente la secuencia completa: detención, perforación, dosificación de 3 semillas, retracción y confirmación.",
+      "priority": "High",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": false
+      }
+    },
+    {
+      "id": "req-1796844877411",
+      "code": "REQ-06",
+      "name": "Navegación autónoma por la pista",
+      "description": "El rover navega de forma autónoma (sin teleoperación continua) a lo largo de la pista, usando GPS-RTK y control embebido, hasta el punto de siembra; el operador solo emite comandos de alto nivel o parada de emergencia.",
+      "priority": "High",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": true
+      }
+    },
+    {
+      "id": "req-1796844944125",
+      "code": "REQ-07",
+      "name": "Sensado agro-ambiental multiparamétrico",
+      "description": "El rover mide y reporta, en cada punto de muestreo: temperatura del aire, humedad relativa, presión atmosférica, radiación UV y pH del suelo.",
+      "priority": "Medium",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": false,
+        "test": true
+      }
+    },
+    {
+      "id": "req-1796845062813",
+      "code": "REQ-08",
+      "name": "Percepción audiovisual a bordo",
+      "description": "El rover captura imagen/video y audio a bordo durante el recorrido.",
+      "priority": "Low",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": false
+      }
+    },
+    {
+      "id": "req-1796845129436",
+      "code": "REQ-09",
+      "name": "Enlace de telemetría y control bidireccional",
+      "description": "El rover transmite telemetría de forma bidireccional a la estación base (10 m en línea recta del inicio de pista) y recibe comandos de ella",
+      "priority": "Medium",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": false
+      }
+    },
+    {
+      "id": "req-1796845168485",
+      "code": "REQ-010",
+      "name": "Gestión y publicación de datos en la estación base",
+      "description": "La estación base recibe, valida y almacena las lecturas en formato estructurado (JSON/XML); publica las lecturas ambientales en un dashboard público alineado con la política de datos abiertos de datos.gov.co; y exporta los datos en JSON y CSV con metadatos y licencia abierta.",
+      "priority": "Medium",
+      "status": "in_progress",
+      "coverage": {
+        "usecase": true,
+        "design": false,
+        "code": true,
+        "test": false
+      }
+    }
+  ],
+  "commits": [
+    {
+      "id": "c-init",
+      "hash": "INIT-633",
+      "message": "Inicialización de Repositorio de I+D (Limpio)",
+      "branch": "main",
+      "author": "Investigador Principal",
+      "timestamp": "12/9/2026, 2:09:33 PM",
+      "phase": "inception",
+      "workstream": "Inicio de Proyecto",
+      "changes": [
+        "/README.md"
+      ]
+    }
+  ],
+  "metrics": {
+    "mechatronics": {
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "overshoot": 0,
+      "latency": 0,
+      "torque": 0,
+      "steadyStateError": 0,
+      "frequency": 0
+    },
+    "ai": {
+      "accuracy": 0,
+      "loss": 0,
+      "epochs": 0,
+      "inferenceTime": 0,
+      "datasetSize": 0,
+      "lossHistory": []
+    },
+    "phd": {
+      "complianceScore": 0,
+      "scientificNovelty": 0,
+      "paperPages": 0,
+      "referencesCount": 0,
+      "formalVerificationStatus": "pending",
+      "stateOfTheArtComplete": false
+    }
+  },
+  "inceptionIterations": 0,
+  "elaborationIterations": 0,
+  "constructionIterations": 0,
+  "transitionIterations": 0,
+  "createdAt": "2026-12-09T19:09:33.167Z",
+  "updatedAt": "2026-12-09T19:48:47.005Z",
+  "budget": {
+    "totalLimit": 3000,
+    "items": []
+  },
+  "health": {
+    "notes": "Proyecto inicializado en blanco. Define el presupuesto y los requisitos para calcular la salud."
+  },
+  "aiConfig": {
+    "provider": "gemini",
+    "modelName": "gemini-2.5-flash"
+  },
+  "customKanbanTasks": [],
+  "customTeamMembers": [
+    {
+      "id": "tm-5",
+      "name": "Javier Ferney Castillo",
+      "avatar": "JF",
+      "role": "Líder de Proyecto"
+    },
+    {
+      "id": "tm-1796845394988",
+      "name": "Joseph David Paredes Grisales",
+      "avatar": "JD",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845413082",
+      "name": "Sebastian Sanchez Chacon",
+      "avatar": "SS",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845431397",
+      "name": "Natalia Ortega Pabon",
+      "avatar": "NO",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845446122",
+      "name": "Juan Diego Herrera Ramirez",
+      "avatar": "JD",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845465938",
+      "name": "Alejandro Rodriguez Cortes",
+      "avatar": "AR",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845492402",
+      "name": "Diego Alejandro Murillo Perez",
+      "avatar": "DA",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845518147",
+      "name": "Jose Esteban Lopez Montoya",
+      "avatar": "JE",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845550203",
+      "name": "Andrés Felipe Nieva Cifuente",
+      "avatar": "AF",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845586342",
+      "name": "Juan Camilo Lozano Herrera",
+      "avatar": "JC",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845649017",
+      "name": "Dilan Valencia Montenegro",
+      "avatar": "DV",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845665973",
+      "name": "Juan José Ruales Clavijo",
+      "avatar": "JJ",
+      "role": "Colaborador"
+    },
+    {
+      "id": "tm-1796845711780",
+      "name": "Juan Sebastian Garcia Arcila",
+      "avatar": "JS",
+      "role": "Colaborador"
+    }
+  ]
+}
