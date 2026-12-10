@@ -5,7 +5,7 @@
 
 **Fecha de creación:** 2026-11-24  
 **Última actualización:** 2026-12-10  
-**Versión:** 1.3.0 (Línea Base Aprobada - Gate G0 Cerrado; placa actualizada por RD-007; locomoción VGSTR por RD-014, corregida por RD-016; navegación GPS-RTK sin LiDAR por RD-012/RD-013)  
+**Versión:** 1.4.0 (Línea Base Aprobada - Gate G0 Cerrado; placa actualizada por RD-007; locomoción VGSTR por RD-014, corregida por RD-016; navegación GPS-RTK sin LiDAR por RD-012/RD-013; mecanismo de siembra revertido a manipulador 4 GDL por RD-019)  
 **Autor:** Lucky / robotic-rup (orquestador RUP/robotics-sdd) + Equipo YODA 6379  
 **Estado:** APROBADO por el equipo (líder: Ferney)  
 
@@ -85,7 +85,7 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 ### Supuestos y Decisiones Técnicas Consolidadas (Línea Base G0)
 - ✅ **Stack de Software:** ROS 2 LTS (Humble/Jazzy) LTS en Compute Principal (Raspberry Pi 4 o 5). Modo semi-autónomo asistido (RD-001).
 - ✅ **Chasis y Cómputo (RD-002):** Chasis nuevo diseñado y fabricado para el certamen. Se descarta Dongguan (incompatible con ROS 2, dimensiones no aptas y activo restringido del semillero). Microcontrolador ESP32 con micro-ROS para tiempo real.
-- ✅ **Mecanismo de Siembra (RD-004):** Perforación vertical con tornillo sinfín (auger drill) accionado por motor DC/paso a paso y servomecanismo de tolva para dosificación de 3 semillas. Se descarta brazo robótico por ineficiencia en grados de libertad y peso.
+- ✅ **Mecanismo de Siembra (RD-004, revertida por RD-019):** Línea base original: perforación vertical con tornillo sinfín (auger drill) accionado por motor DC/paso a paso y servomecanismo de tolva para dosificación de 3 semillas. **Revertido por mandato del equipo/Ferney (RD-019):** manipulador articulado de 4 GDL (transmisión por poleas, muñeca con engranajes cónicos) que porta la barrena como efector final para extraer suelo, sembrar y tapar. Riesgo de consumo/vuelco reintroducido explícitamente (4 motores, uno más que los 3 ya descartados en RD-004) y aceptado sin resolver — ver RA-09 (mitigación mínima exigida, presupuesto de masa/estabilidad pendiente).
 - ✅ **Placa e Identidad (RD-005, superada por RD-007):** Placa oficial vigente `YODA 6379`.
 - ✅ **Locomoción (RD-014, cierra RD-008/RD-008 bis; corregido por RD-016):** VGSTR (Variable Geometry Single-Tracked Robot) — oruga de geometría variable por lado, 6 motores en total (1 de tracción + 2 de pivote por lado), **adaptado de un anteproyecto previo concreto** de un integrante del equipo (curso Diseño Mecatrónico 1, UAO; CAD, prototipo físico parcial y componentes verificados — ver RD-016), no diseño desde cero. Reemplaza la línea base de ruedas de goma (M-01/M-02). Riesgo mecánico documentado y aceptado explícitamente por el equipo, no resuelto por matriz comparativa — ver RA-08 (mitigación mínima exigida).
 - ✅ **Navegación (RD-012, corregido por RD-013):** GPS-RTK autónomo de principio a fin, con estación base RTK propia en pista (baseline corto <50 m). Sin LiDAR bajo ninguna circunstancia — la estimación de pose fusiona solo GPS-RTK + IMU + odometría de encoders.
@@ -111,3 +111,4 @@ Rover de exploración y siembra de maíz con telemetría MQTT segura, arquitectu
 | 2026-12-04 | 1.1.0 | Corrección de línea base: placa oficial actualizada a YODA 6379 (ver RD-007); sincronización con paquete_inscripcion.md | robotic-rup (auditoría) |
 | 2026-12-10 | 1.2.0 | F-01 actualizado a locomoción VGSTR (RD-014, cierra RD-008/RD-008 bis); F-07 reescrito de "Semi-autónoma" a "Navegación autónoma GPS-RTK" (RD-012/RD-013, sin LiDAR); nuevos supuestos consolidados en §6 | robotic-rup + Sebastián |
 | 2026-12-10 | 1.3.0 | Corrección RD-016: eliminada la afirmación "diseño propio desde cero" del VGSTR — existe un anteproyecto previo concreto (CAD + prototipo + componentes verificados) de un integrante del equipo | robotic-rup + Sebastián |
+| 2026-12-10 | 1.4.0 | RD-019: mecanismo de siembra revertido de tornillo sinfín fijo (RD-004) a manipulador de 4 GDL + barrena como efector final, por mandato del equipo/Ferney — riesgo de consumo/vuelco reintroducido y aceptado sin resolver (RA-09) | robotic-rup + Sebastián |

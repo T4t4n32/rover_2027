@@ -3,10 +3,10 @@
 # Ruta de Acción y Cuadro de Precedencia para Cumplimiento de Requisitos Funcionales: ROVER YODA 6379
 
 **Fecha de creación:** 2026-12-10
-**Versión:** 1.6.0
+**Versión:** 1.7.0
 **Autor:** robotic-rup (orquestador RUP/robotics-sdd) + Equipo YODA 6379
 **Estado:** PROPUESTA para aprobación del equipo (Gate G1)
-**Trazabilidad:** REQ-01 a REQ-010 (`rover_2027.json`), `fases_desarrollo.md` (fases/gates/fechas), `registro_decisiones.md` (RD-001 a RD-018), `requisitos_no_funcionales.md` v2.4.0.
+**Trazabilidad:** REQ-01 a REQ-010 (`rover_2027.json`), `fases_desarrollo.md` (fases/gates/fechas), `registro_decisiones.md` (RD-001 a RD-019), `requisitos_no_funcionales.md` v2.4.0.
 
 ---
 
@@ -137,6 +137,8 @@ Capa 1 agrupa los requisitos que **no dependen de ningún otro** para empezar a 
 
 **Nota de gestión:** todos los plazos de Capa 1 cierran a más tardar el **2027-01-20**, dejando ~10 días de margen antes del Gate G1 (30-ene-2027) para consolidar CDR, Paper IEEE y BOM final con los entregables ya producidos. Oleada 2 (REQ-01, fabricación final del VGSTR) puede iniciar en cuanto la actividad 4 de REQ-01 (ensayo de banco del mecanismo de geometría, plazo 2027-01-20) confirme que el mecanismo no falla — RD-014 ya cerró la decisión de arquitectura, pero la validación mecánica real sigue siendo la condición de entrada a Oleada 2. Entre el cierre de Capa 1 (20-ene) y el inicio real de Oleada 2 (05-feb, inicio de Construction) quedan ~16 días de margen para compras/logística de los componentes cotizados en la actividad 3.
 
+**Nota de reconciliación de cronograma (2026-12-10):** el equipo registró en `rover_2027.json` un calendario interno propio de "Capa 1 a Capa 4" (acordado con Ferney: 18-ene, 23-ene, 1-feb y 15-feb-2027 respectivamente) — más agresivo que las Oleadas 1-5 de este documento, que llegan hasta 15-abr-2027. El equipo confirmó que son **fechas ideales acordadas con Ferney, congruentes con los compromisos de los integrantes** — se toman como el objetivo interno de trabajo real del equipo (más estricto que el margen de este documento), sin que esto elimine los Gates oficiales de la competencia (G1 30-ene, G2 20-mar, G3 15-abr) como los plazos duros externos. No se comprime este documento a esas fechas por ahora — queda como pendiente de reconciliación formal si el equipo lo solicita explícitamente.
+
 ### Oleada 2 — Integración física de locomoción VGSTR (Construction, tras validar en banco RA-08/TP-01)
 - **REQ-01** (Alta): fabricación y ensamble del VGSTR definitivo (Sprint 3.1 de `fases_desarrollo.md`). Esta oleada **no puede empezar fabricación final hasta que el ensayo de banco (actividad 4 de Capa 1, plazo 2027-01-20) confirme que el mecanismo de geometría variable no falla mecánicamente** — si falla, se escala a Ferney sin alternativa preaprobada (ver Acción Requerida 3 de RD-014).
 
@@ -223,3 +225,4 @@ Capa 1 agrupa los requisitos que **no dependen de ningún otro** para empezar a 
 | 2026-12-10 | 1.4.0 | Corrección RD-016: actividades 1-3 de REQ-01 (Capa 1) reescritas de "diseño/modelado desde cero" a "adaptar CAD y componentes del anteproyecto previo" (`hardware/Informacion_anteproyecto/`), con candidato de motor concreto (Pololu 150:1 37Dx73L) y cifra de rango validado (70°/3 modos) | robotic-rup + Sebastián |
 | 2026-12-10 | 1.5.0 | RD-017: motores (6/6), IMU y ACS712 confirmados EN INVENTARIO — actividad 3 de REQ-01 reescrita de "cotizar" a "ordenar los 3 drivers BTS7960 faltantes"; actividad 4 (ensayo de banco) aclarada como limitada a 3 motores simultáneos hasta completar los drivers | robotic-rup + Sebastián |
 | 2026-12-10 | 1.6.0 | Corrección RD-018: inventario real de motores es 3/6 (no 6/6); actividad 3 de REQ-01 reescrita a "orden de compra combinada" (3 motores + 3 drivers) | robotic-rup + Sebastián |
+| 2026-12-10 | 1.7.0 | Nota de reconciliación con el calendario interno "Capa 1-4" de `rover_2027.json` (acordado con Ferney, 18-ene a 15-feb-2027) — se mantiene como objetivo interno sin comprimir las Oleadas de este documento | robotic-rup + Sebastián |

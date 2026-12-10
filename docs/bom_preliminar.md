@@ -56,15 +56,18 @@ Siguiendo la rúbrica de interventoría del Reto de Innovación ROVER 2027:
 
 ---
 
-### 2.3 Mecanismo de Siembra de Precisión (Sinfín + Tolva)
+### 2.3 Mecanismo de Siembra — Manipulador de 4 GDL + Barrena (RD-019, revierte RD-004)
 | Ítem | Componente | Especificaciones Técnicas | Fuente Local Recomendada | Estado Inventario | Costo Est. (COP) |
 |---|---|---|---|---|---|
-| S-01 | **Barrena helicoidal / Tornillo sinfín (Broca de tierra 25-30 mm)** | Broca salomónica de acero o barrena helicoidal en espiral impresa en PETG reforzado | Ferretería / Taller 3D | En fabricación local | $35.000 |
-| S-02 | **Motorreductor de barrena (Eje vertical)** | 12V DC, torque alto (relación 1:100 o motor paso a paso con reducción) | Cra 9 / Tiendas CNC | Validar en T4OS | $45.000 |
-| S-03 | **Mecanismo lineal Z (Descenso 3 cm)** | Guía lineal con husillo T8 o mecanismo de cremallera con motor N20 | Tiendas CNC / 3D Bogotá | Por ensamblar | $55.000 |
-| S-04 | **Sensor de fin de carrera mecánico (Endstop)** | Microswitch con palanca y rodillo para tope a 30 mm exactos | Cra 9 / Sigma | Validar en T4OS | $6.000 |
-| S-05 | **Micro-servomotor de tolva (MG90S)** | Piñonería metálica, rotación para indexación de 3 semillas de maíz | Sigma / MercadoLibre | Validar en T4OS | $18.000 |
-| S-06 | **Tolva dosificadora de semillas** | Diseño impreso en 3D con conducto vertical concéntrico al orificio | Fabricación propia 3D | Semillero | $10.000 (filamento) |
+| S-01 | **Barrena helicoidal / Tornillo sinfín (Broca de tierra 25-30 mm)** | Broca salomónica de acero o barrena helicoidal en espiral impresa en PETG reforzado, acoplada en ángulo al extremo del manipulador (`hardware/brazo/tornillo_Barrena.jpeg`) | Ferretería / Taller 3D | En fabricación local | $35.000 |
+| S-02 | **4x Motor/servo del manipulador (transmisión por poleas, muñeca con engranajes cónicos)** | **Hueco de contexto — modelo y torque aún no especificados por el equipo (RD-019 Acción Requerida 2); no se infiere un modelo genérico** | Por definir | Por cotizar | Por cotizar |
+| S-03 | **Poleas y correas de transmisión (por articulación)** | Relación de transmisión por definir junto con el modelo de motor (S-02) | Por definir | Por diseñar | Por cotizar |
+| S-04 | **Par de engranajes cónicos (diferencial de muñeca)** | Visible en `hardware/brazo/Transmicion.jpeg` — modelo/módulo de diente aún sin especificar | Por definir | Por diseñar/cotizar | Por cotizar |
+| S-05 | **Sensor de fin de carrera / profundidad en la barrena (RA-06)** | Debe reubicarse en el efector final (antes montado en la guía lineal fija, ya obsoleta) para seguir garantizando los 30 mm ±2 mm exactos independientemente de la pose del brazo | Cra 9 / Sigma | Validar en T4OS | $6.000 |
+| S-06 | **Micro-servomotor de tolva (MG90S)** | Piñonería metálica, rotación para indexación de 3 semillas de maíz — función de "sembrar" se mantiene, integrada al efector final | Sigma / MercadoLibre | Validar en T4OS | $18.000 |
+| S-07 | **Tolva dosificadora de semillas** | Diseño impreso en 3D con conducto vertical concéntrico al orificio, adaptado para montarse en el efector final móvil | Fabricación propia 3D | Semillero | $10.000 (filamento) |
+
+**Nota de riesgo (RD-019):** Se eliminan de esta sección el motorreductor de eje vertical fijo y el mecanismo lineal Z con husillo/cremallera de la línea base anterior (RD-004) — el manipulador de 4 GDL los reemplaza. Los 4 motores del manipulador (S-02), su transmisión por poleas (S-03) y el diferencial de muñeca por engranajes cónicos (S-04) son **huecos de contexto explícitos**: no existe modelo, torque ni costo real todavía — el equipo debe especificarlos (RD-019 Acción Requerida 2) antes de cerrar el presupuesto de esta sección. El riesgo de consumo/vuelco que esto reintroduce está documentado en RA-09 y RD-019, no resuelto.
 
 ---
 
@@ -96,9 +99,9 @@ Siguiendo la rúbrica de interventoría del Reto de Innovación ROVER 2027:
 | Cómputo y Lógica | $498.000 - $618.000 | $125 - $155 USD |
 | Locomoción VGSTR y Chasis (RD-014) | $734.000 (parcial — M-02/M-05 aún sin cotización real) | $184 USD (parcial) |
 | Navegación GPS-RTK (RD-012/RD-013) | Por cotizar — hueco de contexto (N-01/N-02 sin modelo seleccionado) | Por cotizar |
-| Mecanismo de Siembra Sinfín | $169.000 | $42 USD |
+| Mecanismo de Siembra: Manipulador 4 GDL + Barrena (RD-019, parcial — S-02/S-03/S-04 sin cotizar) | $69.000 (parcial) | $17 USD (parcial) |
 | Suite Agro-Ambiental | $172.000 | $43 USD |
 | Sistema Eléctrico y Potencia | $221.000 | $55 USD |
 | **Total Estimado Proyecto Completo (parcial, pendiente GPS-RTK)** | **$1.794.000+ COP** | **~$450+ USD** |
 
-*Nota:* Dado que Sebastián y el semillero ya cuentan con componentes en inventario (sensores, placas, perfilería, tornillería), el gasto real de compras nuevas será sustancialmente inferior tras la auditoría de stock. El total es parcial porque N-01/N-02 (GPS-RTK) y el modelo concreto de M-02/M-05 (actuadores de pivote VGSTR) siguen siendo huecos de contexto sin cotización real (ver RD-012/RD-013 y RD-014).
+*Nota:* Dado que Sebastián y el semillero ya cuentan con componentes en inventario (sensores, placas, perfilería, tornillería), el gasto real de compras nuevas será sustancialmente inferior tras la auditoría de stock. El total es parcial porque N-01/N-02 (GPS-RTK), el modelo concreto de M-02/M-05 (actuadores de pivote VGSTR, parcialmente cerrado por RD-017/RD-018 — 3/6 motores y 3/6 drivers aún pendientes de compra) y S-02/S-03/S-04 (motores/transmisión del manipulador de 4 GDL, RD-019) siguen siendo huecos de contexto sin cotización real.

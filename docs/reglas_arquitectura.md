@@ -51,3 +51,12 @@
   1. Cada uno de los 4 actuadores de pivote debe tener su **propio límite de carrera físico independiente** (microswitch o equivalente) que impida el sobre-recorrido mecánico de la articulación.
   2. El mecanismo completo de cambio de geometría debe probarse en banco (bajo las mismas condiciones de TP-01: arena/piedra/tierra) **antes** de integrarse al chasis definitivo — no puede validarse únicamente por simulación o cálculo, y el ensayo en suelo suelto es el hueco empírico más crítico heredado (ni el anteproyecto de referencia lo hizo).
   3. Si el mecanismo falla en banco, debe escalarse de inmediato a Ferney con los datos de falla documentados (no existe una alternativa preaprobada lista para sustituirlo sin reabrir la decisión de locomoción desde cero).
+
+## 5. Reglas del Manipulador de Siembra (RD-019, revierte RD-004)
+
+- **RA-09: Presupuesto de masa/centro de masa y estabilidad del manipulador de 4 GDL, obligatorio antes de integración**  
+  RD-019 revirtió RD-004 (que había descartado un brazo robótico por "ineficiencia en grados de libertad y peso") y adoptó un manipulador articulado de 4 GDL con la barrena como efector final, por mandato directo del equipo/Ferney. El manipulador tiene **4 motores** — una unidad más que los "3 servomotores de alto consumo" que RD-004 citaba como la razón original del descarte. El equipo confirmó explícitamente que **no se ha hecho todavía** la evaluación de masa, centro de masa y consumo de esta alternativa. Por lo tanto:
+  1. Antes de integrar el manipulador al chasis definitivo, debe calcularse el presupuesto de masa y la posición del centro de masa combinado (manipulador + VGSTR + chasis), y compararlo contra el margen de estabilidad del cubo de 60x60x60 cm.
+  2. Debe ejecutarse un ensayo de banco de estabilidad (riesgo de vuelco) con el manipulador en su posición de máximo alcance/extensión, no solo en reposo.
+  3. Debe documentarse el consumo eléctrico real de los 4 motores (pico y continuo) una vez seleccionado el modelo concreto — no se asume ni se infiere un valor genérico.
+  4. Si el presupuesto de masa/estabilidad falla, debe escalarse de inmediato a Ferney con los datos documentados — igual que RA-08, no existe alternativa preaprobada lista para sustituir el manipulador sin reabrir la decisión desde cero.

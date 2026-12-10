@@ -545,15 +545,51 @@ El equipo informó que la decisión de locomoción VGSTR no partió de cero: **J
 
 ---
 
+### [RD-019] 2026-12-10 — Reversión de RD-004: se adopta un manipulador de 4 GDL con la barrena como efector final (extracción + siembra + tape), por mandato del equipo/Ferney, riesgo de consumo/vuelco aceptado sin resolver
+
+**Fase:** Elaboration (G1) — Reversión de decisión cerrada por mandato directo del equipo
+**Tipo:** Decisión de Mecánica / Actuación — Reversión de RD-004
+**Severidad:** Crítica (reabre una decisión que RD-004 había cerrado como "Crítico")
+
+**Descripción:** El equipo confirmó la adopción de un **manipulador articulado de 4 grados de libertad (GDL)**, con transmisión por poleas en sus 4 motores y una articulación de muñeca por engranajes cónicos (diferencial), que porta la barrena (tornillo sinfín) como efector final en su extremo. Existe evidencia fotográfica real (no solo texto) en `hardware/brazo/` (`grados_libertad.jpeg`, `Transmicion.jpeg`, `tornillo_Barrena.jpeg`) de un brazo de referencia físico — **de escala mayor a 1 m, de un diseño ajeno, no nuestro hardware final** — que ilustra el concepto (igual rol que el anteproyecto del VGSTR en RD-016: inspiración/referencia, no artefacto final).
+
+**Esto corrige directamente RD-004**, que decía textualmente: *"Se descartó explícitamente el uso de un brazo robótico articulado"* por *"ineficiencia en grados de libertad y peso"*, citando como causa raíz *"Un brazo robótico de 3+ grados de libertad añade peso muerto, juego mecánico, holguras cinemáticas y tiempo de cálculo innecesario"* y *"servomotores dinámicos de brazo"* como fuente de mayor consumo que el mecanismo lineal simple.
+
+**Contradicción cuantitativa encontrada en el grilling (no resuelta, solo expuesta):** el manipulador nuevo tiene **4 motores** — es decir, el mismo tipo de actuador y una unidad MÁS que los "3 servomotores de alto consumo" que `documentacion_arquitectura.md` §5 citaba como justamente lo que el tornillo sinfín fijo eliminaba. Por el mismo criterio cuantitativo que cerró RD-004 (conteo de actuadores → consumo → riesgo de vuelco por centro de masa alto), esta propuesta es numéricamente **peor**, no mejor, que la alternativa ya rechazada.
+
+**Causa raíz dada por el equipo (textual, incompleta por admisión propia):** "nos estamos complicando más y debemos sensar varias cosas y no habíamos evaluado debidamente la funcionalidad y la efectividad que nos ayuda en este rover". Esta respuesta **no refuta** el riesgo de consumo/vuelco de RD-004 — es una admisión explícita de que esa evaluación (masa, centro de masa, presupuesto de potencia) todavía no se ha hecho. Siguiendo el protocolo de grilling, esto se registra como un hueco de contexto real, no se rellena con una cifra inventada.
+
+**Alcance funcional ampliado (no solo un cambio de mecanismo):** el equipo confirmó que la barrena, al final del brazo, ahora debe **extraer la porción de suelo, sembrar y tapar** — tres funciones, frente a las dos originales de REQ-03/REQ-05 (perforar + depositar 3 semillas). Esto requiere actualizar la redacción de REQ-03/REQ-05 en `rover_2027.json` (la fuente de verdad gestionada desde la plataforma de IDE) — no se edita aquí, se deja como acción requerida para el equipo.
+
+**Validación de la grilling (confirmación explícita del usuario):** ante la pregunta directa de si esto es "decisión final del equipo (con autoridad de Ferney), aceptando el riesgo sin resolverlo todavía — igual que se hizo con el VGSTR en RD-014", el usuario respondió: **"Sí, es decisión final del equipo/Ferney — procedan a registrar el brazo de 4 GDL como nueva línea base, riesgo de consumo/vuelco aceptado explícitamente (no resuelto)."**
+
+**Solución Aplicada:**
+- Se adopta el manipulador de 4 GDL + barrena como nueva línea base del mecanismo de siembra, reemplazando el tornillo sinfín vertical fijo de RD-004.
+- Nueva regla **RA-09** en `reglas_arquitectura.md`: presupuesto de masa/centro de masa y de consumo del manipulador obligatorio, con ensayo de estabilidad (vuelco) en banco, **antes** de integrar el manipulador al chasis definitivo — mitigación mínima exigida, análoga a RA-08 para el VGSTR.
+- `contexto_funcional.md`, `documentacion_arquitectura.md`: actualizados para reflejar el manipulador de 4 GDL (ver commits de propagación).
+- `bom_preliminar.md`: nueva sección de manipulador con **hueco de contexto explícito** — modelo/torque de los 4 motores aún no especificado por el equipo; no se inventa un modelo.
+
+**Estado:** CERRADO como decisión de arquitectura (por mandato); ABIERTO como riesgo técnico — el presupuesto de masa/consumo/estabilidad exigido por RA-09 no se ha hecho todavía.
+
+**Acción Requerida:**
+1. Ejecutar el presupuesto de masa y centro de masa del manipulador + barrena, y compararlo contra el margen de estabilidad del chasis VGSTR (que ya tiene su propio riesgo aceptado por RD-014) — el riesgo de vuelco se compone entre ambos subsistemas, no se evalúa aislado.
+2. Especificar el modelo concreto de los 4 motores/servos del manipulador y su consumo real (no genérico) para `bom_preliminar.md`.
+3. Actualizar la redacción de REQ-03 y REQ-05 en `rover_2027.json` para reflejar la secuencia de 3 funciones (extraer, sembrar, tapar), no 2 — pendiente del equipo en su herramienta de gestión.
+4. Diseñar y cotizar las piezas nuevas del manipulador escaladas a las dimensiones reales del rover (el brazo fotografiado es de referencia a escala >1 m, no utilizable literalmente) — ya programado como entregable "Diseño CAD MANIPULADOR" (5-enero-2027, `rover_2027.json`).
+
+**Lección Aprendida:** Un mandato de equipo que revierte una decisión ya cerrada por razones cuantitativas (conteo de actuadores, consumo, vuelco) debe registrarse con el riesgo original intacto y visible, no reescribiendo ni suavizando la cifra que motivó el rechazo original — la nueva propuesta tiene, por ahora, el mismo problema que la que reemplaza (4 motores ≥ los 3 ya rechazados), solo que el equipo decidió aceptarlo.
+
+---
+
 ## Estadísticas
 
 | Métrica | Valor |
 |---------|-------|
-| Total entradas | 19 |
+| Total entradas | 20 |
 | Errores críticos | 0 |
-| Decisiones de arquitectura cerradas | 17 (RD-001 parcial, RD-002 a RD-007, RD-008 cerrada por RD-014, RD-008 bis cerrada por RD-014, RD-010 parcial, RD-012 corregido por RD-013, RD-013, RD-014, RD-015, RD-016, RD-017 parcial, RD-018) |
-| Decisiones abiertas / huecos de contexto | 4 (RD-009 — pista y fecha marzo/abril; RD-011 — logística Cali-Bogotá; RD-016 — adaptación formal del anteproyecto: química de batería, firmware ESP32; RD-017 — compra de 3 motores Pololu + 3 drivers BTS7960 faltantes, corregido por RD-018) |
+| Decisiones de arquitectura cerradas | 18 (RD-001 parcial, RD-002 a RD-007 (RD-004 revertida por RD-019), RD-008 cerrada por RD-014, RD-008 bis cerrada por RD-014, RD-010 parcial, RD-012 corregido por RD-013, RD-013, RD-014, RD-015, RD-016, RD-017 parcial, RD-018, RD-019 parcial) |
+| Decisiones abiertas / huecos de contexto | 5 (RD-009 — pista y fecha marzo/abril; RD-011 — logística Cali-Bogotá; RD-016 — adaptación formal del anteproyecto: química de batería, firmware ESP32; RD-017 — compra de 3 motores Pololu + 3 drivers BTS7960 faltantes, corregido por RD-018; RD-019 — presupuesto de masa/consumo/estabilidad del manipulador de 4 GDL, RA-09) |
 | Deuda documental pendiente | Ninguna activa |
-| Riesgo mecánico aceptado (no resuelto) | RD-014 — VGSTR adoptado por mandato del equipo con el mismo perfil de actuadores que la matriz comparativa ya calificó como el más riesgoso (2.53/5.0), ahora con validación geométrica en CAD (RD-016: 70° sin colisión) y hardware real parcial verificado (RD-018: 3/6 motores Pololu, 3/6 drivers, ambos con 3 unidades pendientes de compra), pero sin ensayo en suelo suelto (pendiente, ni siquiera el anteproyecto lo hizo) y sin poder probar los 6 motores simultáneos hasta completar la compra |
-| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-009, RD-011 y las decisiones de adaptación de RD-016/RD-017/RD-018 |
+| Riesgo mecánico aceptado (no resuelto) | RD-014 (VGSTR) y ahora también **RD-019 (manipulador de 4 GDL)** — ambos adoptados por mandato del equipo contra el criterio cuantitativo de un análisis o decisión previa ya cerrada (matriz comparativa en RD-014; conteo de actuadores de RD-004 en RD-019). RD-019 reintroduce 4 motores exactamente del tipo que RD-004 había calificado de "alto consumo" y causa de riesgo de vuelco — sin presupuesto de masa/consumo/estabilidad todavía hecho (RA-09 pendiente) |
+| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-009, RD-011 y las decisiones de adaptación de RD-016/RD-017/RD-018/RD-019 |
 | Última actualización | 2026-12-10 |

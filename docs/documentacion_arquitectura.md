@@ -39,7 +39,7 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 |  - Tracción: VGSTR (oruga de geometría variable) — 2 motores de tracción + 4      |
 |    motores de pivote de geometría (1 tracción + 2 pivote por lado), con           |
 |    encoders de cuadratura y límite de carrera físico en cada pivote (RA-08)       |
-|  - Siembra: Tornillo Sinfín Vertical (Motor barrena + Servo tolva 3 semillas)    |
+|  - Siembra: Manipulador 4 GDL + Barrena como efector final (extracción+siembra+tape)|
 |  - Suite Ambiental: BME280 (Temp, Hum, Presión), Sensor UV, Sensor de pH          |
 |  - Fin de carrera / Sensor de profundidad a 3 cm exactos                          |
 +-----------------------------------------------------------------------------------+
@@ -62,7 +62,7 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 - **Middleware:** `micro-ROS` para comunicación nativa con ROS 2 Humble sin intermediarios seriales customizados frágiles.
 - **Periféricos:**
   - Tracción VGSTR (Variable Geometry Single-Tracked Robot, RD-014): **6 motores en total** — 1 motor de tracción + 2 motores de pivote de geometría por lado (2 tracción + 4 pivote), cada uno con su propio driver de potencia (e.g. BTS7960) y encoder de cuadratura. Cada actuador de pivote lleva límite de carrera físico independiente (RA-08) para evitar sobre-recorrido mecánico.
-  - Driver de control para motorreductor de tornillo sinfín + Servo SG90/MG995 para la compuerta de semillas.
+  - Driver de control para los 4 motores del manipulador (transmisión por poleas + diferencial de muñeca por engranajes cónicos, RD-019) + Servo SG90/MG995 para la compuerta de semillas.
   - Bus I2C para sensor agro-ambiental BME280.
   - Entradas ADC para sonda de pH y sensor de radiación UV.
 
@@ -71,15 +71,19 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 - **Componentes:** Receptor GPS-RTK en modo "rover" a bordo + estación base RTK fija en la pista (baseline corto <50 m, corrección por radio/WiFi local, sin NTRIP ni datos celulares).
 - **Fusión de pose:** `localization_fusion_node` (Capa 2, Raspberry Pi) combina GPS-RTK + IMU + odometría de encoders mediante EKF/UKF. Declara el estado de "fix" (`fixed`/`float`/`none`) en tiempo real; ante pérdida de "fix" prolongada, prioriza la parada segura (no hay LiDAR de respaldo de deriva).
 
-### 2.4 Mecanismo de Siembra de Precisión por Tornillo Sinfín
-- **Principio físico:** Barrena helicoidal guiada verticalmente sobre el eje Z con tope mecánico y sensor de fin de carrera calibrado a **3 cm**.
-- **Secuencia de operación:**
+### 2.4 Mecanismo de Siembra — Manipulador de 4 GDL + Barrena (RD-019, revierte RD-004)
+- **Principio físico (línea base original, RD-004, revertida):** Barrena helicoidal guiada verticalmente sobre el eje Z con tope mecánico y sensor de fin de carrera calibrado a **3 cm** — mecanismo lineal fijo, sin grados de libertad adicionales.
+- **Principio físico vigente (RD-019):** Manipulador articulado de **4 GDL** (transmisión por poleas en sus 4 motores, muñeca con diferencial de engranajes cónicos) que porta la barrena como efector final. El sensor de fin de carrera/profundidad (antes en la guía lineal fija) debe reubicarse en el propio efector final para seguir garantizando los 30 mm ±2 mm independientemente de la pose del brazo (RA-09).
+- **Secuencia de operación (ampliada: extraer + sembrar + tapar, RD-019):**
   1. El rover se detiene en la estación de siembra designada (`cmd_vel = 0`).
-  2. El motorreductor acciona el tornillo sinfín en sentido horario penetrando el sustrato (arena/tierra).
-  3. Al alcanzar el sensor de profundidad de 3 cm, el motor se detiene.
-  4. La tolva rotativa/servo dosificador libera 1 semilla de maíz por ciclo (3 repeticiones consecutivas o simultáneas según tolva).
-  5. El sinfín gira en sentido inverso para compactar ligeramente el hoyo y se retrae a posición de reposo.
-  6. Se emite evento de confirmación de siembra vía telemetría a la Estación Base.
+  2. El manipulador posiciona la barrena sobre el punto de siembra.
+  3. La barrena perfora y **extrae una porción de suelo** hasta el sensor de profundidad de 3 cm.
+  4. La tolva rotativa/servo dosificador libera 1 semilla de maíz por ciclo (3 repeticiones consecutivas o simultáneas según tolva) — **sembrar**.
+  5. El manipulador reposiciona la barrena/efector para **tapar** el hoyo con el suelo extraído.
+  6. El manipulador se retrae a posición de reposo.
+  7. Se emite evento de confirmación de siembra vía telemetría a la Estación Base.
+
+**Riesgo abierto (RD-019/RA-09):** el presupuesto de masa, centro de masa y consumo de los 4 motores del manipulador aún no se ha calculado — ver Acción Requerida de RD-019.
 
 ---
 
@@ -141,6 +145,6 @@ El sistema se basa en una **arquitectura IoT de tres capas** integrada con el fr
 
 ## 5. Decisiones de Diseño y Trade-offs
 - **micro-ROS vs Serial Manual:** Se adopta micro-ROS por garantizar tipos de datos fuertemente tipados, serialización CDR eficiente y trazabilidad ROS2 nativa, reduciendo errores de parseo por strings seriales.
-- **Tornillo Sinfín vs Brazo:** Elimina 3 servomotores de alto consumo, reduciendo el riesgo de vuelco por centro de masa alto y asegurando los 3 cm exactos mediante tope lineal directo.
+- **Tornillo Sinfín vs Brazo (RD-004, revertido por RD-019):** RD-004 eliminó 3 servomotores de alto consumo para reducir el riesgo de vuelco por centro de masa alto, asegurando los 3 cm exactos mediante tope lineal directo. **RD-019 revierte esta decisión por mandato del equipo/Ferney**: el manipulador adoptado tiene 4 motores — una unidad más que los 3 que se habían eliminado — reintroduciendo el mismo riesgo cuantitativo que RD-004 buscaba evitar, sin que se haya recalculado todavía (RA-09, presupuesto de masa/consumo/estabilidad pendiente).
 - **VGSTR vs Ruedas (RD-014, corregido por RD-016/RD-017/RD-018):** El equipo adoptó por mandato directo una oruga de geometría variable (6 motores: 2 tracción + 4 pivote) en vez de la línea base de ruedas de goma. Esta decisión **no está respaldada por la matriz comparativa de `analisis_morfologico_locomocion.md`**, que seguía calificando como óptima la rueda compliant TPU (4.69/5.0) y penalizaba con la nota más baja (2.53/5.0) exactamente este perfil de 4 actuadores adicionales. Existe un anteproyecto de referencia concreto (Juan José, UAO, `hardware/Informacion_anteproyecto/`) con CAD y validación geométrica de 70° sin colisión (revisión visual de imágenes confirmada por el orquestador, RD-018 — es una validación de diseño en CAD, no un ensayo motorizado filmado). **Inventario real confirmado: solo 3/6 motores y 3/6 drivers BTS7960 en mano** (RD-018 corrige la cifra de 6/6 motores que se había registrado en RD-017) — falta una compra combinada de 3 motores + 3 drivers. Hasta completarla, no puede probarse el VGSTR completo en banco. Se documenta como riesgo mecánico aceptado explícitamente, mitigado por RA-08 y por la validación geométrica parcial heredada del anteproyecto (que sigue sin probar tracción en suelo suelto).
 - **GPS-RTK vs Odometría/IMU pura (RD-012):** Se adopta GPS-RTK con estación base propia para obtener precisión de posición absoluta (necesaria para georreferenciar lecturas ambientales y repetir trayectorias), en vez de depender solo de odometría/IMU. Sin LiDAR de respaldo (RD-013), la ventana de tolerancia a pérdida de "fix" es más estricta (ver `requisitos_no_funcionales.md` RNF-SW-09).

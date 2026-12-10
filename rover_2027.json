@@ -3,8 +3,8 @@
   "name": "Rover 2027",
   "description": "",
   "academicLevel": "mecatronica",
-  "tutor": "Sin Asignar",
-  "semester": "Ciclo Actual",
+  "tutor": "Javier Castillo",
+  "semester": "2027-s1",
   "matrix": {
     "business_model-inception": {
       "completed": false,
@@ -16,7 +16,7 @@
       "completed": false,
       "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "analysis_design-inception": {
       "completed": false,
@@ -231,7 +231,7 @@
       "name": "Locomoción todo-terreno con tracción oruga Descripción",
       "description": "El rover se desplaza mediante tracción tipo oruga sobre terreno irregular (arena, piedra, tierra arcillosa) y supera los obstáculos del recorrido (piedras y desniveles) sin detenerse ni volcar.",
       "priority": "High",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": true,
@@ -245,7 +245,7 @@
       "name": "Cumplimiento de tiempo de misión",
       "description": "El rover completa el recorrido completo de la pista y la secuencia de siembra en menos de 10 minutos.",
       "priority": "Medium",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -259,7 +259,7 @@
       "name": "Excavación de hoyo de siembra a profundidad calibrada",
       "description": "El efector final excava un hoyo de 3 cm de profundidad antes de depositar la semilla.",
       "priority": "High",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": true,
@@ -273,7 +273,7 @@
       "name": "Georreferenciación de lecturas ambientales",
       "description": "Cada lectura de sensor ambiental se asocia a la posición estimada del rover en la pista en el momento de la medición.",
       "priority": "Medium",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -287,7 +287,7 @@
       "name": "Secuencia de siembra automática por orden del operador",
       "description": "Tras la orden de siembra emitida por el operador, el rover ejecuta automáticamente la secuencia completa: detención, perforación, dosificación de 3 semillas, retracción y confirmación.",
       "priority": "High",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -301,7 +301,7 @@
       "name": "Navegación autónoma por la pista",
       "description": "El rover navega de forma autónoma (sin teleoperación continua) a lo largo de la pista, usando GPS-RTK y control embebido, hasta el punto de siembra; el operador solo emite comandos de alto nivel o parada de emergencia.",
       "priority": "High",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -315,7 +315,7 @@
       "name": "Sensado agro-ambiental multiparamétrico",
       "description": "El rover mide y reporta, en cada punto de muestreo: temperatura del aire, humedad relativa, presión atmosférica, radiación UV y pH del suelo.",
       "priority": "Medium",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -329,7 +329,7 @@
       "name": "Percepción audiovisual a bordo",
       "description": "El rover captura imagen/video y audio a bordo durante el recorrido.",
       "priority": "Low",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -343,7 +343,7 @@
       "name": "Enlace de telemetría y control bidireccional",
       "description": "El rover transmite telemetría de forma bidireccional a la estación base (10 m en línea recta del inicio de pista) y recibe comandos de ella",
       "priority": "Medium",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -357,7 +357,7 @@
       "name": "Gestión y publicación de datos en la estación base",
       "description": "La estación base recibe, valida y almacena las lecturas en formato estructurado (JSON/XML); publica las lecturas ambientales en un dashboard público alineado con la política de datos abiertos de datos.gov.co; y exporta los datos en JSON y CSV con metadatos y licencia abierta.",
       "priority": "Medium",
-      "status": "in_progress",
+      "status": "pending",
       "coverage": {
         "usecase": true,
         "design": false,
@@ -403,18 +403,18 @@
     "phd": {
       "complianceScore": 0,
       "scientificNovelty": 0,
-      "paperPages": 0,
+      "paperPages": 30,
       "referencesCount": 0,
       "formalVerificationStatus": "pending",
       "stateOfTheArtComplete": false
     }
   },
-  "inceptionIterations": 0,
+  "inceptionIterations": 1,
   "elaborationIterations": 0,
-  "constructionIterations": 0,
+  "constructionIterations": 5,
   "transitionIterations": 0,
   "createdAt": "2026-12-09T19:09:33.167Z",
-  "updatedAt": "2026-12-09T19:48:47.005Z",
+  "updatedAt": "2026-12-10T20:01:02.627Z",
   "budget": {
     "totalLimit": 3000,
     "items": []
@@ -426,7 +426,99 @@
     "provider": "gemini",
     "modelName": "gemini-2.5-flash"
   },
-  "customKanbanTasks": [],
+  "customKanbanTasks": [
+    {
+      "id": "k-1796932029848",
+      "title": "Estado del arte",
+      "category": "General",
+      "status": "progress",
+      "assignee": "Yo (Estudiante)",
+      "assigneeAvatar": "YO",
+      "assignees": [
+        "Yo (Estudiante)",
+        "Juan José Ruales Clavijo",
+        "Natalia Ortega Pabon"
+      ]
+    },
+    {
+      "id": "k-1796932120079",
+      "title": "Planteamiento del problema",
+      "category": "Documentación",
+      "status": "todo",
+      "assignee": "Yo (Estudiante)",
+      "assigneeAvatar": "YO",
+      "assignees": [
+        "Yo (Estudiante)",
+        "Juan José Ruales Clavijo",
+        "Natalia Ortega Pabon"
+      ]
+    },
+    {
+      "id": "k-1796932154434",
+      "title": "Marco teórico",
+      "category": "Documentación",
+      "status": "todo",
+      "assignee": "Yo (Estudiante)",
+      "assigneeAvatar": "YO",
+      "assignees": [
+        "Yo (Estudiante)",
+        "Natalia Ortega Pabon"
+      ]
+    },
+    {
+      "id": "k-1796932179313",
+      "title": "Metodología",
+      "category": "Documentación",
+      "status": "progress",
+      "assignee": "Yo (Estudiante)",
+      "assigneeAvatar": "YO",
+      "assignees": [
+        "Yo (Estudiante)",
+        "Sebastian Sanchez Chacon",
+        "Juan José Ruales Clavijo",
+        "Javier Ferney Castillo"
+      ]
+    },
+    {
+      "id": "k-1796932232631",
+      "title": "Objetivos",
+      "category": "Documentación",
+      "status": "progress",
+      "assignee": "Yo (Estudiante)",
+      "assigneeAvatar": "YO",
+      "assignees": [
+        "Yo (Estudiante)",
+        "Javier Ferney Castillo",
+        "Juan José Ruales Clavijo",
+        "Sebastian Sanchez Chacon",
+        "Juan Diego Herrera Ramirez"
+      ]
+    },
+    {
+      "id": "k-1796932265824",
+      "title": "Presupuesto",
+      "category": "Documentación",
+      "status": "todo",
+      "assignee": "Yo (Estudiante)",
+      "assigneeAvatar": "YO",
+      "assignees": [
+        "Yo (Estudiante)",
+        "Javier Ferney Castillo",
+        "Joseph David Paredes Grisales",
+        "Sebastian Sanchez Chacon",
+        "Natalia Ortega Pabon",
+        "Juan Diego Herrera Ramirez",
+        "Alejandro Rodriguez Cortes",
+        "Diego Alejandro Murillo Perez",
+        "Jose Esteban Lopez Montoya",
+        "Andrés Felipe Nieva Cifuente",
+        "Juan Camilo Lozano Herrera",
+        "Dilan Valencia Montenegro",
+        "Juan José Ruales Clavijo",
+        "Juan Sebastian Garcia Arcila"
+      ]
+    }
+  ],
   "customTeamMembers": [
     {
       "id": "tm-5",
@@ -506,5 +598,85 @@
       "avatar": "JS",
       "role": "Colaborador"
     }
-  ]
+  ],
+  "customDeliverables": [
+    {
+      "id": "d-1796932557899",
+      "label": "Anteproyecto",
+      "completed": false,
+      "date": "17/diciembre/2026"
+    },
+    {
+      "id": "d-1796932660520",
+      "label": "Diseño CAD LOCOMOCIÓN",
+      "completed": false,
+      "date": "22/diciembre/2026"
+    },
+    {
+      "id": "d-1796932712646",
+      "label": "Diseño CAD MANIPULADOR",
+      "completed": false,
+      "date": "5/enero/2027"
+    },
+    {
+      "id": "d-1796932791527",
+      "label": "Pruebas Unitarias",
+      "completed": false,
+      "date": "20/Enero/2027"
+    },
+    {
+      "id": "d-1796932816407",
+      "label": "Pruebas de Integración",
+      "completed": false,
+      "date": "1/Febrero/2027"
+    },
+    {
+      "id": "d-1796932837521",
+      "label": "Pruebas de Sistema",
+      "completed": false,
+      "date": "8/Febrero/2027"
+    },
+    {
+      "id": "d-1796932862627",
+      "label": "Informe Final",
+      "completed": false,
+      "date": "15/febrero/2027"
+    }
+  ],
+  "customMilestones": [
+    {
+      "id": "m-1796931393135",
+      "title": "Capa 1: subsistemas en paralelo- banco de pruebas",
+      "date": "18/enero/2027",
+      "status": "Pendiente"
+    },
+    {
+      "id": "m-1796931409717",
+      "title": "Capa 2: integración de navegación",
+      "date": "23/enero/2027",
+      "status": "Pendiente"
+    },
+    {
+      "id": "m-1796931462099",
+      "title": "Capa 3: Orquestación de misión",
+      "date": "1/febrero/2027",
+      "status": "Pendiente"
+    },
+    {
+      "id": "m-1796931505724",
+      "title": "Capa 4: Publicación y validación de sistema",
+      "date": "15/febrero/2027",
+      "status": "Pendiente"
+    }
+  ],
+  "ulrichProgress": {
+    "needs": 70,
+    "concepts": 50,
+    "architecture": 10,
+    "detail": 0,
+    "prototype": 0,
+    "validation": 0
+  },
+  "customDocuments": [],
+  "inceptionTasks": "✓ Objetivos del Sistema, ✓ Estado del arte, ✓ Delimitación de requisitos."
 }
