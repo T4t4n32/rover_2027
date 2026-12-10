@@ -76,7 +76,7 @@ python3 scripts/generar_visor_3d.py
 
 ### Fase 3: Construction (Integración de Hardware y Software) — [2027-02-01 a 2027-03-20]
 - **Objetivo:** Construir el rover físico completo y funcional (TRL 4).
-- **Sprint 3.1:** Fabricación y ensamble mecánico del VGSTR definitivo (bastidor articulado + lazo de oruga por lado, 6 motores: 2 tracción + 4 pivote de geometría — RD-014/RA-08) y sujeción del sinfín. Ver detalle de actividades en `ruta_accion_cumplimiento_rf.md` Oleada 2.
+- **Sprint 3.1:** Fabricación y ensamble mecánico del VGSTR definitivo (bastidor articulado + lazo de oruga por lado, 6 motores: 2 tracción + 4 pivote de geometría — RD-014/RA-08) y fabricación de las piezas nuevas del manipulador de 4 GDL + barrena (RD-019, escaladas al rover real, no al brazo de referencia de `hardware/brazo/`). Ver detalle de actividades en `ruta_accion_cumplimiento_rf.md` Oleada 2.
 - **Sprint 3.2:** Cableado y aislamiento de potencia (batería, regulador DC-DC buck, 6 drivers de motor VGSTR y sensores), integración del receptor GPS-RTK a bordo y de la estación base RTK en pista (RD-012/RD-013).
 - **Sprint 3.3:** Integración del software ROS 2 (`localization_fusion_node` GPS-RTK + IMU + odometría sin LiDAR, nodo FSM de misión autónoma, y Watchdog de seguridad con doble condición: pérdida de enlace **y** pérdida de "fix" RTK). El operador NO teleopera de forma continua — solo emite el comando de inicio de misión y controla el E-STOP (RD-012/RD-013). Ver detalle en `ruta_accion_cumplimiento_rf.md` Oleada 3 y Oleada 4.
 - **Gate G2 (20 de marzo de 2027):** Video demostrativo de funcionamiento continuo de ≤2 minutos en banco/piso plano (requisito TRL 4 de la convocatoria).

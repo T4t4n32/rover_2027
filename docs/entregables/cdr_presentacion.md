@@ -21,7 +21,7 @@
 ## Diapositiva 2: Planteamiento del Problema y Objetivos de Misión
 - **Desafío Oficial:** Navegación autónoma por GPS-RTK (sin teleoperación continua) en terreno simulado marciano/agrícola ($1\text{ m} \times 6\text{ m}$) en $<10\text{ minutos}$.
 - **Misión Crítica 1:** Monitoreo y calibración de microclima edáfico (temperatura, humedad, presión barométrica, radiación UV y pH).
-- **Misión Crítica 2:** Perforación y siembra de precisión de 3 semillas de maíz a una cota estricta de $3.0\text{ cm}$.
+- **Misión Crítica 2:** Extracción, siembra y tape de precisión de 3 semillas de maíz a una cota estricta de $3.0\text{ cm}$, mediante un manipulador articulado de 4 GDL con barrena como efector final (RD-019).
 - **Misión Crítica 3:** Telemetría continua a 10 metros mediante MQTT estructurado (JSON) bajo lineamientos de Datos Abiertos.
 
 ---

@@ -3,10 +3,10 @@
 # Ruta de Acción y Cuadro de Precedencia para Cumplimiento de Requisitos Funcionales: ROVER YODA 6379
 
 **Fecha de creación:** 2026-12-10
-**Versión:** 1.7.0
+**Versión:** 1.9.0
 **Autor:** robotic-rup (orquestador RUP/robotics-sdd) + Equipo YODA 6379
 **Estado:** PROPUESTA para aprobación del equipo (Gate G1)
-**Trazabilidad:** REQ-01 a REQ-010 (`rover_2027.json`), `fases_desarrollo.md` (fases/gates/fechas), `registro_decisiones.md` (RD-001 a RD-019), `requisitos_no_funcionales.md` v2.4.0.
+**Trazabilidad:** REQ-01 a REQ-010 (`rover_2027.json`), `fases_desarrollo.md` (fases/gates/fechas), `registro_decisiones.md` (RD-001 a RD-020), `requisitos_no_funcionales.md` v2.4.0.
 
 ---
 
@@ -17,7 +17,7 @@ Tomado directamente de `rover_2027.json` (`coverage`: usecase/design/code/test).
 | REQ | Nombre | Prioridad | Caso de uso | Diseño | Código | Prueba | Bloqueo documental activo |
 |---|---|---|---|---|---|---|---|
 | REQ-01 | Locomoción todo-terreno VGSTR | **Alta** | ✅ | ✅ | ❌ | ❌ | Ninguno — **RD-014 CERRADO** (VGSTR confirmado; riesgo mecánico aceptado, mitigado por RA-08) |
-| REQ-03 | Excavación de hoyo de siembra a 3 cm | **Alta** | ✅ | ✅ | ❌ | ✅ | Ninguno |
+| REQ-03 | Extracción+siembra+tape (manipulador 4 GDL + barrena) | **Alta** | ✅ | ❌ | ❌ | ✅ | **RD-019 ABIERTO parcialmente** (manipulador adoptado por mandato, pero diseño CAD/modelo de motores aún sin especificar — el diseño anterior del sinfín fijo quedó obsoleto) |
 | REQ-05 | Secuencia de siembra automática | **Alta** | ✅ | ❌ | ✅ | ❌ | Ninguno directo; depende de REQ-03/REQ-06 |
 | REQ-06 | Navegación autónoma por GPS-RTK | **Alta** | ✅ | ❌ | ✅ | ✅ | Ninguno — **RD-012/RD-013 ya propagados** a `documentacion_arquitectura.md`/`bom_preliminar.md` (hueco de contexto remanente: modelo concreto de receptor, no arquitectura) |
 | REQ-02 | Cumplimiento de tiempo de misión (<10 min) | Media | ✅ | ❌ | ✅ | ❌ | Es un RF de sistema integrado (ver §3) |
@@ -36,7 +36,7 @@ Tomado directamente de `rover_2027.json` (`coverage`: usecase/design/code/test).
 | REQ | Depende de (predecesores) | Habilita (sucesores) | Tipo de dependencia |
 |---|---|---|---|
 | **REQ-01** Locomoción VGSTR | — (requisito base; RD-014 cerrado) | REQ-06, REQ-02, REQ-05 (indirecto vía REQ-06) | Física: sin chasis+tracción VGSTR funcional no hay plataforma para navegar ni para sostener el mecanismo de siembra sin volcar |
-| **REQ-03** Excavación 3 cm | — (subsistema independiente, desarrollable en banco) | REQ-05 | Mecánica: el sinfín es el actuador que REQ-05 orquesta |
+| **REQ-03** Extracción+siembra+tape (manipulador 4 GDL) | — (subsistema independiente, desarrollable en banco, pero diseño/hardware aún abiertos por RD-019) | REQ-05 | Mecánica: el manipulador+barrena es el actuador que REQ-05 orquesta |
 | **REQ-07** Sensado agro-ambiental | — (subsistema independiente, calibración en banco) | REQ-04 | Datos: REQ-04 georreferencia las lecturas que produce REQ-07 |
 | **REQ-08** Percepción audiovisual | — (subsistema independiente) | — (no bloquea a ningún otro REQ) | Ninguna — puede desarrollarse en cualquier momento sin afectar la ruta crítica |
 | **REQ-09** Enlace de telemetría | — (subsistema independiente, banco con broker MQTT) | REQ-010 | Comunicación: REQ-010 necesita el enlace ya operativo para recibir datos |
@@ -54,7 +54,7 @@ Capa 0 (bloqueos documentales — YA CERRADOS al 2026-12-10)
          |                                         |
          v                                         v
 Capa 1 (subsistemas independientes, en paralelo — banco de pruebas)
-    REQ-01 (locomoción VGSTR)   REQ-03 (excavación)   REQ-07 (sensado)   REQ-08 (A/V)   REQ-09 (telemetría)
+    REQ-01 (locomoción VGSTR)   REQ-03 (extracción+siembra+tape, manipulador 4 GDL)   REQ-07 (sensado)   REQ-08 (A/V)   REQ-09 (telemetría)
          |                     |                     |
          v                     |                     |
 Capa 2 (integración de navegación)                    |
@@ -80,7 +80,7 @@ Capa 4 (publicación y validación de sistema)
 
 ### Oleada 1 — Subsistemas independientes en banco (Elaboration/Construction, en paralelo)
 Ningún REQ de esta oleada depende de otro; pueden repartirse entre los 4 integrantes simultáneamente.
-- **REQ-03** (Alta): completar diseño/código del mecanismo de sinfín — hoy tiene diseño y prueba pero falta código (`coverage.code = false`).
+- **REQ-03** (Alta): completar diseño/código del manipulador de 4 GDL + barrena (RD-019) — hoy no tiene ni diseño CAD a escala real ni código (`coverage.design = false, code = false`); es el requisito "Alta" más atrasado tras la reversión de RD-004.
 - **REQ-07** (Media): completar diseño y código de calibración de sensores (`coverage.design = false, code = false` — es el más atrasado del subsistema de sensado).
 - **REQ-08** (Baja): mantener/estabilizar código existente de cámara+micrófono.
 - **REQ-09** (Media): completar diseño del enlace MQTT/cifrado (`coverage.design = false`).
@@ -99,14 +99,17 @@ Capa 1 agrupa los requisitos que **no dependen de ningún otro** para empezar a 
 | 4   | Ensayo de banco del mecanismo de geometría variable (RA-08) sobre sustrato simulado (caja con arena/piedra/tierra) — no solo tracción longitudinal, también el cambio de geometría. **Limitado a 3 motores simultáneos hasta completar la compra combinada de 3 motores + 3 drivers (RD-017/RD-018)**; documentar esa limitación en la hoja de ensayo, no presentarlo como validación del VGSTR completo | Hoja de ensayo preliminar TP-01 con registro fotográfico/video, medición de par efectivo y verificación de los 4 límites de carrera | **2027-01-20** |
 | 5   | Cálculo de presupuesto de masa del chasis y verificación contra la capacidad de los 6 motores elegidos                                                                             | Memoria de cálculo de masa/torque en `docs/`                                                                                        | **2027-01-20** |
 
-#### REQ-03 — Excavación de hoyo de siembra a 3 cm (falta código; diseño y prueba ya existen)
+#### REQ-03 — Extracción + siembra + tape mediante manipulador de 4 GDL + barrena (RD-019, revierte RD-004; falta código y hardware del manipulador)
 
 | #   | Actividad                                                                                                                             | Entregable                                                              | Plazo          |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------- |
-| 1   | Implementar el driver de control del motorreductor de la barrena en ESP32 vía micro-ROS                                               | Nodo `auger_control` (código fuente en `src/`)                          | **2026-12-22** |
-| 2   | Implementar la lógica de validación del límite de profundidad con doble restricción (tope mecánico + sensor de fin de carrera, RA-06) | Función/módulo `depth_limit_check()` con prueba unitaria                | **2027-01-05** |
-| 3   | Implementar el control del servomotor dosificador para indexación de 3 semillas                                                       | Nodo `seed_dispenser_control` (código fuente)                           | **2027-01-08** |
-| 4   | Ejecutar el ensayo de banco TP-02 (10 perforaciones en mezcla de arena/tierra/piedra fina) con el código ya integrado                 | Hoja de resultados TP-02 con desviación medida (objetivo: 30 mm ± 2 mm) | **2027-01-15** |
+| 1   | Especificar el modelo/torque de los 4 motores del manipulador y su transmisión por poleas + diferencial de muñeca (RD-019 Acción Requerida 2 — hueco de contexto, no inventar modelo) | Ficha técnica de actuadores del manipulador en `bom_preliminar.md` (S-02/S-03/S-04 cerrados) | **2026-12-18** |
+| 2   | Diseñar/adaptar en CAD las piezas nuevas del manipulador escaladas al rover real (el brazo de referencia en `hardware/brazo/` es >1 m, no utilizable literalmente) — entregable "Diseño CAD MANIPULADOR" ya programado en `rover_2027.json` | Archivos CAD del manipulador escalado + reporte dimensional | **2027-01-05** |
+| 3   | Implementar el driver de control de los 4 motores del manipulador + de la barrena en ESP32 vía micro-ROS (cinemática directa/inversa básica para posicionar el efector final) | Nodo `manipulator_control` (código fuente en `src/`)                   | **2026-12-22** |
+| 4   | Implementar la lógica de validación del límite de profundidad con doble restricción (tope mecánico + sensor de fin de carrera, reubicado en el efector final — RA-06) | Función/módulo `depth_limit_check()` con prueba unitaria                | **2027-01-05** |
+| 5   | Implementar el control del servomotor dosificador para indexación de 3 semillas, integrado al efector final móvil                                                       | Nodo `seed_dispenser_control` (código fuente)                           | **2027-01-08** |
+| 6   | Ejecutar el presupuesto de masa/centro de masa, consumo y **tiempo de ciclo** del manipulador en extensión máxima (RA-09) — contrastar el ciclo real contra la cifra de referencia de 45-90s/orificio de `diseno_mecanismo_siembra.md` (RD-020) — condición de entrada antes de integrar al chasis | Memoria de cálculo + hoja de ensayo de estabilidad y tiempo de ciclo (RD-019/RD-020 Acción Requerida) | **2027-01-12** |
+| 7   | Ejecutar el ensayo de banco TP-02 (10 ciclos de extraer+sembrar+tapar en mezcla de arena/tierra/piedra fina) con el código y el manipulador ya integrados                 | Hoja de resultados TP-02 con desviación medida (objetivo: 30 mm ± 2 mm) | **2027-01-18** |
 
 #### REQ-07 — Sensado agro-ambiental multiparamétrico (falta diseño y código — el más atrasado del subsistema de sensado)
 
@@ -179,7 +182,7 @@ Capa 1 agrupa los requisitos que **no dependen de ningún otro** para empezar a 
 |---|---|---|---|
 | 1 | Implementar la FSM completa de `mission_controller_node` (`ESTADO_INICIO -> NAVEGACION -> SENSADO -> SIEMBRA -> FIN`), consumiendo `/odom/filtered` de REQ-06 | Nodo `mission_controller_node` (código fuente) con diagrama de estados documentado | **2027-03-11** |
 | 2 | Implementar el nodo de georreferenciación: asocia cada lectura de `/env/sensors` (REQ-07) con la pose vigente de `/odom/filtered` (REQ-06), desfase **< 200 ms** (RNF-SW-11) | Nodo de georreferenciación (código fuente) con prueba de desfase temporal medido | **2027-03-13** |
-| 3 | Implementar la lógica de disparo automático de REQ-05 al llegar al punto de siembra (umbral de proximidad sobre `/odom/filtered`) y orquestar la secuencia completa de REQ-03 (detención, perforación, dosificación, retracción, confirmación) | Integración FSM + `auger_control` + `seed_dispenser_control` probada en banco | **2027-03-14** |
+| 3 | Implementar la lógica de disparo automático de REQ-05 al llegar al punto de siembra (umbral de proximidad sobre `/odom/filtered`) y orquestar la secuencia completa de REQ-03 (posicionamiento del manipulador, extracción, dosificación, tape, retracción, confirmación — RD-019) | Integración FSM + `manipulator_control` + `seed_dispenser_control` probada en banco | **2027-03-14** |
 | 4 | Ensayo de integración en banco/piso plano (navegación autónoma + siembra automática + georreferenciación simultáneas, cronometrado) — este es el ensayo que satisface literalmente el requisito del Gate G2 ("video demostrativo de funcionamiento continuo ≤2 min en banco/piso plano", `fases_desarrollo.md`), no una prueba de pista completa | Hoja de resultados de integración + video demostrativo ≤2 min (entregable oficial de Gate G2, TRL4) | **2027-03-16** |
 | 5 | Ajuste de parámetros de velocidad/PID tras el ensayo de banco, si el ciclo de siembra excede el presupuesto de 60 s (RNF-SW-06) | Reporte de ajuste con nuevos tiempos medidos | **2027-03-18** |
 
@@ -226,3 +229,5 @@ Capa 1 agrupa los requisitos que **no dependen de ningún otro** para empezar a 
 | 2026-12-10 | 1.5.0 | RD-017: motores (6/6), IMU y ACS712 confirmados EN INVENTARIO — actividad 3 de REQ-01 reescrita de "cotizar" a "ordenar los 3 drivers BTS7960 faltantes"; actividad 4 (ensayo de banco) aclarada como limitada a 3 motores simultáneos hasta completar los drivers | robotic-rup + Sebastián |
 | 2026-12-10 | 1.6.0 | Corrección RD-018: inventario real de motores es 3/6 (no 6/6); actividad 3 de REQ-01 reescrita a "orden de compra combinada" (3 motores + 3 drivers) | robotic-rup + Sebastián |
 | 2026-12-10 | 1.7.0 | Nota de reconciliación con el calendario interno "Capa 1-4" de `rover_2027.json` (acordado con Ferney, 18-ene a 15-feb-2027) — se mantiene como objetivo interno sin comprimir las Oleadas de este documento | robotic-rup + Sebastián |
+| 2026-12-10 | 1.8.0 | Corrección pendiente de RD-019: las actividades de REQ-03 (Capa 1) y la actividad 3 de Oleada 4 (REQ-05) seguían describiendo el tornillo sinfín fijo (RD-004) tras la reversión — reescritas a manipulador de 4 GDL + barrena (extracción+siembra+tape); coverage de REQ-03 corregido (`design` pasa a ❌, diseño anterior obsoleto); tabla de cobertura, cuadro de precedencia y diagrama ASCII actualizados | robotic-rup + Sebastián |
+| 2026-12-10 | 1.9.0 | RD-020: hallazgo de `diseno_mecanismo_siembra.md` (análisis cuantitativo previo, no auditado antes de RD-019) — actividad 6 de REQ-03 ampliada con verificación de tiempo de ciclo (45-90s/orificio del brazo vs 8-15s de la barrena fija) además de masa/estabilidad | robotic-rup + Sebastián |

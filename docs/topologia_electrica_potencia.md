@@ -6,7 +6,7 @@
 **Rover:** YODA 6379  
 **Requisitos Críticos:** Cero reinicios de Raspberry Pi/ESP32 por picos de inductancia de motores; protección contra sobrecorriente; telemetría de batería continua.  
 **Fecha:** 2026-11-30  
-**Versión:** 1.1.0  
+**Versión:** 1.2.0  
 
 ---
 
@@ -25,9 +25,7 @@
                     |             |
                     |             +-----> [Drivers BTS7960 x6] ----> [2x Motores Tracción VGSTR + 4x Motores Pivote Geometría VGSTR (RA-08)]
                     |             |
-                    |             +-----> [Driver Barrena]  ----> [Motor Barrena Sinfín]
-                    |             |
-                    |             +-----> [Driver Eje Z]    ----> [Motor Descenso Z]
+                    |             +-----> [4x Driver Manipulador] ----> [4x Motor Manipulador 4 GDL + Barrena] (RD-019, revierte RD-004)
                     |
       +-------------+-------------+
       |                           |
@@ -94,3 +92,4 @@ $$V_{BAT} = V_{ADC} \times \left(\frac{R_1 + R_2}{R_2}\right) = V_{ADC} \times 4
 |---|---|---|---|
 | 2026-11-30 | 1.0.0 | Creación inicial del esquema de potencia (4 motores de tracción genéricos) | robotic-rup + Sebastián |
 | 2026-12-10 | 1.1.0 | Actualizado el power tree a 6 motores VGSTR (2 tracción + 4 pivote de geometría, RD-014/RA-08); receptor GPS-RTK añadido al ramal lógico (no al de potencia, para proteger el "fix" de ruido inductivo — RD-012/RD-013); nota de recálculo de corriente pico pendiente de cotización real | robotic-rup + Sebastián |
+| 2026-12-10 | 1.2.0 | Reemplazados "Driver Barrena/Motor Barrena Sinfín" y "Driver Eje Z/Motor Descenso Z" (obsoletos, RD-004) por "4x Driver Manipulador / 4x Motor Manipulador 4 GDL + Barrena" (RD-019, revierte RD-004) | robotic-rup + Sebastián |

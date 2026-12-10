@@ -93,3 +93,18 @@
   v
 [IDLE]
 ```
+
+---
+
+## 4. Cierre de la Decisión (RD-019, 2026-12-10): el equipo revierte a Brazo Articulado, no a la Barrena Vertical que este documento recomendaba
+
+**Este documento NO se modifica ni se recalcula con datos inventados.** Se deja constancia formal de que, pese a que el análisis de la sección 1 concluye que la Barrena Vertical era la opción **"Seleccionada"** frente al Brazo Articulado **"Descartado"**, el equipo instruyó directamente (mandato de Ferney, confirmado el 2026-12-10, registrado en RD-019) adoptar un **manipulador articulado de 4 GDL** con la barrena como efector final.
+
+**Hallazgo relevante para quien lea este documento después:** este análisis cuantificó explícitamente tres riesgos del brazo que RD-019 no refuta ni mitiga todavía:
+1. **Tiempo de ciclo:** 45-90 s por orificio (brazo) vs 8-15 s (barrena fija) — hasta 75 s de diferencia sobre el presupuesto total de misión de 600 s (<10 min, REQ-02). No se ha recalculado el presupuesto de tiempo total con el manipulador real.
+2. **Consumo y masa:** "Alto consumo continuo en servos; masa suspendida alta" — exactamente el riesgo que RA-09 (nueva regla de RD-019) exige mitigar con un presupuesto de masa/estabilidad todavía no hecho.
+3. **Repetibilidad a 3 cm:** "Dependiente de cinemática inversa y juego de engranajes" (brazo) vs "garantizada mecánicamente por tope rígido colineal" (barrena fija) — el manipulador requiere posicionar el efector final con precisión angular antes de confiar en el tope mecánico reubicado (RA-06), lo cual es un riesgo de control, no solo mecánico.
+
+No se reevalúa el manipulador con una fila nueva en esta tabla porque hacerlo sin datos reales de ciclo/consumo/masa del diseño del equipo sería inventar una cifra — en su lugar, se registra en `registro_decisiones.md` (RD-019, con hallazgo adicional en RD-020) que la decisión se tomó por mandato del equipo, aceptando explícitamente estos tres riesgos ya cuantificados por este documento, sin resolverlos.
+
+**Este documento permanece como el análisis cuantitativo de referencia** — si el manipulador falla el presupuesto de tiempo/masa/repetibilidad en banco (actividades 6-7 de REQ-03 en `ruta_accion_cumplimiento_rf.md`), este documento es el punto de partida para evaluar si revertir de nuevo a la barrena fija, no algo a descartar por haber sido "superado" por una decisión que nunca compitió formalmente en él.

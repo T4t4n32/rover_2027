@@ -581,15 +581,44 @@ El equipo informó que la decisión de locomoción VGSTR no partió de cero: **J
 
 ---
 
+### [RD-020] 2026-12-10 — Hallazgo adicional sobre RD-019: existe un análisis cuantitativo dedicado (`diseno_mecanismo_siembra.md`) que ya había rechazado el brazo articulado con cifras de ciclo/consumo/repetibilidad, no auditado antes de cerrar RD-019
+
+**Fase:** Elaboration (G1) — Corrección de proceso de grilling
+**Tipo:** Hallazgo de Auditoría Documental / Riesgo Cuantitativo Adicional
+**Severidad:** Alta (no cambia la decisión de RD-019, pero expone riesgos cuantitativos que no se consideraron al cerrarla)
+
+**Descripción:** Al propagar RD-019 a `ruta_accion_cumplimiento_rf.md`, el equipo señaló que la ruta de acción seguía sin reflejar el cambio, lo que llevó a una revisión más completa del repositorio. Se encontró `docs/diseno_mecanismo_siembra.md` (v1.0.0, 2026-11-30) — un documento de diseño técnico dedicado, con la misma función que `analisis_morfologico_locomocion.md` tuvo para el VGSTR, que **nunca se consultó durante el grilling de RD-019**. Repite exactamente el error que RD-016 ya identificó y corrigió una vez (auditar el repositorio antes de asumir que "no existe análisis previo").
+
+**Hallazgos cuantitativos del documento, no inventados, citados textualmente:**
+1. **Tiempo de ciclo:** Brazo Articulado 45-90 s por orificio vs Barrena Vertical 8-15 s — diferencia de hasta 75 s sobre el presupuesto total de misión de 600 s (REQ-02, <10 min). No se ha recalculado si el manipulador real cabe en ese presupuesto.
+2. **Consumo y masa:** el documento ya calificaba al brazo de "alto consumo continuo en servos; masa suspendida alta" — es el mismo riesgo que RA-09 exige mitigar, confirmando que no es una preocupación nueva inventada por este orquestador, sino un riesgo ya documentado por el equipo antes de RD-019.
+3. **Repetibilidad a 3 cm:** el documento señalaba que el brazo depende de "cinemática inversa y juego de engranajes" para la precisión de cota, frente a la garantía mecánica directa de la barrena fija — esto añade un riesgo de **control** (no solo mecánico) al reubicar el sensor de profundidad en un efector final móvil (RA-06).
+
+**Esto NO revierte RD-019** — el mandato de Ferney sigue vigente y con autoridad plena. Pero corrige el proceso: RD-019 se cerró sin cruzar la decisión contra este análisis cuantitativo ya existente, lo cual viola el mismo principio que RD-016 ya había enseñado.
+
+**Solución Aplicada:**
+- `diseno_mecanismo_siembra.md`: añadida §4 "Cierre de la Decisión (RD-019)" — igual tratamiento que `analisis_morfologico_locomocion.md` §5: la tabla original NO se modifica ni se recalcula, se añade una nota de cierre que preserva las cifras originales y expone los 3 riesgos no resueltos.
+- `ruta_accion_cumplimiento_rf.md`: ya reescritas las actividades de REQ-03/REQ-05 en el mismo commit que corrigió el rezago señalado por el usuario; se añade la actividad 6 (presupuesto de masa/estabilidad, RA-09) como condición de entrada — pendiente añadir explícitamente una verificación de presupuesto de tiempo de ciclo contra los 45-90s citados aquí.
+
+**Estado:** CERRADO como hallazgo de proceso; el riesgo cuantitativo (tiempo de ciclo, consumo, repetibilidad) queda ABIERTO dentro del alcance ya definido por RA-09 y las Acciones Requeridas de RD-019 — no se abre una acción duplicada.
+
+**Acción Requerida:**
+1. Al ejecutar la actividad 6 de REQ-03 (presupuesto de masa/estabilidad, RA-09), medir también el tiempo de ciclo real del manipulador completo (posicionamiento + extracción + siembra + tape + retracción) y compararlo contra el presupuesto de REQ-02 (<10 min total) y contra la cifra de referencia de 45-90s de este hallazgo.
+2. Antes de afirmar en el Paper IEEE/CDR que el manipulador "mejora" la siembra, verificar que no se está contradiciendo tácitamente la cifra de ciclo ya documentada — si el ciclo real excede 15s, debe decirse explícitamente como trade-off aceptado, no omitirse.
+
+**Lección Aprendida (refuerzo de la lección de RD-016):** Esta es la segunda vez en el mismo proyecto que se cierra una decisión de reversión (VGSTR en RD-016, manipulador en RD-020) sin haber revisado primero un documento de análisis cuantitativo ya existente en el propio repositorio. El protocolo de grilling (paso 4c) debe aplicarse como checklist obligatorio antes de registrar cualquier decisión que reabra o reemplace una línea base ya cerrada, no solo cuando el usuario lo señala después.
+
+---
+
 ## Estadísticas
 
 | Métrica | Valor |
 |---------|-------|
-| Total entradas | 20 |
+| Total entradas | 21 |
 | Errores críticos | 0 |
-| Decisiones de arquitectura cerradas | 18 (RD-001 parcial, RD-002 a RD-007 (RD-004 revertida por RD-019), RD-008 cerrada por RD-014, RD-008 bis cerrada por RD-014, RD-010 parcial, RD-012 corregido por RD-013, RD-013, RD-014, RD-015, RD-016, RD-017 parcial, RD-018, RD-019 parcial) |
-| Decisiones abiertas / huecos de contexto | 5 (RD-009 — pista y fecha marzo/abril; RD-011 — logística Cali-Bogotá; RD-016 — adaptación formal del anteproyecto: química de batería, firmware ESP32; RD-017 — compra de 3 motores Pololu + 3 drivers BTS7960 faltantes, corregido por RD-018; RD-019 — presupuesto de masa/consumo/estabilidad del manipulador de 4 GDL, RA-09) |
+| Decisiones de arquitectura cerradas | 19 (RD-001 parcial, RD-002 a RD-007 (RD-004 revertida por RD-019), RD-008 cerrada por RD-014, RD-008 bis cerrada por RD-014, RD-010 parcial, RD-012 corregido por RD-013, RD-013, RD-014, RD-015, RD-016, RD-017 parcial, RD-018, RD-019 parcial, RD-020) |
+| Decisiones abiertas / huecos de contexto | 5 (RD-009 — pista y fecha marzo/abril; RD-011 — logística Cali-Bogotá; RD-016 — adaptación formal del anteproyecto: química de batería, firmware ESP32; RD-017 — compra de 3 motores Pololu + 3 drivers BTS7960 faltantes, corregido por RD-018; RD-019/RD-020 — presupuesto de masa/consumo/estabilidad/tiempo de ciclo del manipulador de 4 GDL, RA-09) |
 | Deuda documental pendiente | Ninguna activa |
-| Riesgo mecánico aceptado (no resuelto) | RD-014 (VGSTR) y ahora también **RD-019 (manipulador de 4 GDL)** — ambos adoptados por mandato del equipo contra el criterio cuantitativo de un análisis o decisión previa ya cerrada (matriz comparativa en RD-014; conteo de actuadores de RD-004 en RD-019). RD-019 reintroduce 4 motores exactamente del tipo que RD-004 había calificado de "alto consumo" y causa de riesgo de vuelco — sin presupuesto de masa/consumo/estabilidad todavía hecho (RA-09 pendiente) |
-| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-009, RD-011 y las decisiones de adaptación de RD-016/RD-017/RD-018/RD-019 |
+| Riesgo mecánico aceptado (no resuelto) | RD-014 (VGSTR) y RD-019 (manipulador de 4 GDL) — ambos adoptados por mandato del equipo contra el criterio cuantitativo de un análisis o decisión previa ya cerrada (matriz comparativa en RD-014; `diseno_mecanismo_siembra.md` en RD-019/RD-020: 45-90s de ciclo vs 8-15s, consumo, repetibilidad). Sin presupuesto de masa/consumo/estabilidad/tiempo de ciclo todavía hecho (RA-09 pendiente) |
+| Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-009, RD-011 y las decisiones de adaptación de RD-016/RD-017/RD-018/RD-019/RD-020 |
 | Última actualización | 2026-12-10 |

@@ -52,15 +52,17 @@ Implementada sobre un computador monoplaca Raspberry Pi corriendo Ubuntu Linux y
 
 ## III. Mecanismo de Siembra de Precisión por Barrena Sinfín
 
-A diferencia de los esquemas convencionales basados en brazos robóticos articulados de múltiples grados de libertad —los cuales introducen holguras cinemáticas, elevado consumo energético y perturbaciones dinámicas sobre el chasis—, el **ROVER YODA 6379** emplea un actuador vertical integrado:
+Aunque los esquemas basados en brazos robóticos articulados de múltiples grados de libertad introducen holguras cinemáticas, mayor consumo energético y perturbaciones dinámicas sobre el chasis, el equipo adoptó por decisión directa (RD-019) un **manipulador articulado de 4 GDL** con la barrena como efector final, en vez del actuador vertical fijo de la línea base original (RD-004):
 
 ### A. Cinemática de Penetración
-Se utiliza una barrena helicoidal cilíndrica de paso corto ($\varnothing 28\text{ mm}$, longitud activa $50\text{ mm}$) acoplada a un motorreductor DC de alto torque ($8\text{ kg}\cdot\text{cm}$). El descenso se realiza sobre una corredera guiada por husillo trapezoidal T8.
+Se utiliza una barrena helicoidal cilíndrica de paso corto ($\varnothing 28\text{ mm}$, longitud activa $50\text{ mm}$) acoplada a un motorreductor DC de alto torque ($8\text{ kg}\cdot\text{cm}$), montada como efector final de un manipulador de 4 GDL (transmisión por poleas, muñeca con diferencial de engranajes cónicos — RD-019) que posiciona la barrena sobre el punto de siembra antes de la extracción.
 
-### B. Garantía Mecánica de la Cota de 3 cm
-La exactitud de la profundidad de 30 mm exigida por la rúbrica se asegura mediante una doble barrera:
-1. **Tope mecánico rígido colineal:** Un collarín de aluminio en la corredera hace tope físico contra el marco del rover impidiendo cualquier sobre-penetración.
-2. **Sensor de final de carrera:** Un microswitch conmutable al contactar el tope apaga el motor de avance vertical e inicia el ciclo de dosificación.
+### B. Garantía Mecánica de la Cota de 3 cm (RD-019, revierte RD-004: reubicada del eje Z fijo al efector final del manipulador de 4 GDL)
+La exactitud de la profundidad de 30 mm exigida por la rúbrica se asegura mediante una doble barrera, ahora integrada en el efector final del manipulador en vez de en una corredera vertical fija:
+1. **Tope mecánico rígido colineal:** Un collarín de aluminio en el efector final hace tope físico contra el punto de contacto con el suelo, impidiendo cualquier sobre-penetración.
+2. **Sensor de final de carrera:** Un microswitch conmutable al contactar el tope detiene el avance del manipulador e inicia el ciclo de dosificación.
+
+**Nota de transparencia (RD-019/RD-020):** este mecanismo reemplaza el tornillo sinfín vertical fijo de la línea base original, por mandato directo del equipo. El análisis técnico propio del equipo (`diseno_mecanismo_siembra.md`) había cuantificado el mecanismo fijo como más rápido (8-15 s/ciclo vs 45-90 s/ciclo estimado para un brazo articulado) y de repetibilidad mecánica garantizada; el manipulador reintroduce ese trade-off de tiempo y depende de precisión cinemática en vez de un tope lineal directo. El presupuesto de masa, consumo y tiempo de ciclo del manipulador aún está pendiente de validación en banco (RA-09).
 
 ### C. Tolva Dosificadora de Semillas
 Para evitar atascos provocados por la morfología asimétrica del grano de maíz, se implementó un disco horizontal rotativo de 3 alvéolos indexados a $120^\circ$ gobernado por un micro-servomotor con piñonería metálica (MG90S). Cada rotación posiciona un grano sobre el ducto de descarga concéntrico a la cavidad abierta por el sinfín.

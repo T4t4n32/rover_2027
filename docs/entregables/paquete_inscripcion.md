@@ -32,22 +32,22 @@
 ---
 
 ## 3. Abstract Técnico para Inscripción (Máximo 90 palabras)
-> **Conteo oficial:** 87 palabras
+> **Conteo oficial:** 88 palabras
 
-El proyecto ROVER YODA 6379 presenta un vehículo robótico terrestre con arquitectura IoT de tres capas diseñado para el Reto de Innovación ROVER 2027. Integra cómputo distribuido mediante ROS 2 en Raspberry Pi y control en tiempo real con micro-ROS en ESP32. Su sistema móvil supera terreno no estructurado, adquiere variables agro-climáticas calibradas (temperatura, humedad, presión, radiación UV y pH) y ejecuta siembra de precisión de tres semillas de maíz a 3 cm mediante un tornillo sinfín vertical, transmitiendo telemetría cifrada vía MQTT a una estación base.
+El proyecto ROVER YODA 6379 presenta un vehículo robótico terrestre con arquitectura IoT de tres capas diseñado para el Reto de Innovación ROVER 2027. Integra cómputo distribuido mediante ROS 2 en Raspberry Pi y control en tiempo real con micro-ROS en ESP32. Su sistema móvil supera terreno no estructurado, adquiere variables agro-climáticas calibradas (temperatura, humedad, presión, radiación UV y pH) y ejecuta siembra de precisión de tres semillas de maíz a 3 cm mediante un manipulador articulado con barrena, transmitiendo telemetría cifrada vía MQTT a una estación base.
 
 ---
 
 ## 4. Descripción General de la Arquitectura (Máximo 120 palabras)
-> **Conteo oficial:** 117 palabras
+> **Conteo oficial:** 119 palabras
 
-ROVER YODA 6379 aborda los desafíos de soberanía tecnológica y agricultura de precisión mediante robótica móvil de bajo costo. Diseñado sobre un chasis robusto de 60x60x60 cm, implementa locomoción VGSTR (oruga de geometría variable) y navega de forma autónoma por GPS-RTK en terreno irregular (arena, piedra, tierra) en ciclo inferior a 10 minutos. Su arquitectura desacopla el procesamiento de misión en Linux embebido y el control determinista de bajo nivel, gobernando una barrena helicoidal vertical con tope físico y sensor que garantiza una profundidad exacta de 3 cm para tres semillas de maíz. Una suite sensorial monitorea el microclima edáfico, canalizando paquetes JSON cifrados hacia una estación base a 10 metros, facilitando datos abiertos según Gobierno Digital.
+ROVER YODA 6379 aborda los desafíos de soberanía tecnológica y agricultura de precisión mediante robótica móvil de bajo costo. Diseñado sobre un chasis robusto de 60x60x60 cm, implementa locomoción VGSTR (oruga de geometría variable) y navega de forma autónoma por GPS-RTK en terreno irregular (arena, piedra, tierra) en ciclo inferior a 10 minutos. Su arquitectura desacopla el procesamiento de misión en Linux embebido y el control determinista de bajo nivel, gobernando un manipulador de 4 GDL con barrena en el efector final (tope físico + sensor) a 3 cm exactos para tres semillas de maíz. Una suite sensorial monitorea el microclima edáfico, canalizando paquetes JSON cifrados hacia una estación base a 10 metros, facilitando datos abiertos según Gobierno Digital.
 
 ---
 
 ## 5. Checklist para el Formulario de Inscripción
 - [x] Placa asignada bajo normativa (`YODA 6379`).
-- [x] Abstract neutral de distribución ROS 2 dentro del límite estricto (87 / 90 palabras).
-- [x] Descripción dentro del límite estricto (117 / 120 palabras).
+- [x] Abstract neutral de distribución ROS 2 dentro del límite estricto (88 / 90 palabras).
+- [x] Descripción dentro del límite estricto (119 / 120 palabras).
 - [x] Nómina completa de los cuatro integrantes sin cargos rígidos.
 - [ ] Radicación en el formulario oficial antes del 15 de febrero de 2027.

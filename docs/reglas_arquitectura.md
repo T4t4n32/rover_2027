@@ -37,8 +37,8 @@
 ## 3. Reglas Mecánicas y de Siembra
 
 - **RA-06: Redundancia en límite de profundidad de siembra (3 cm)**  
-  La profundidad de 3 cm de la barrena sinfín no debe depender exclusivamente de temporización por software. Debe existir una doble restricción:
-  1. **Tope mecánico rígido** en la corredera vertical del sinfín que impida físicamente penetrar más de 30 mm.
+  La profundidad de 3 cm de la barrena no debe depender exclusivamente de temporización por software. Desde RD-019 (manipulador de 4 GDL, revierte RD-004), el tope mecánico ya no está en una corredera vertical fija — debe reubicarse en el propio efector final del manipulador. Debe existir una doble restricción:
+  1. **Tope mecánico rígido** en el efector final (antes en la corredera vertical fija, ya obsoleta) que impida físicamente penetrar más de 30 mm, independientemente de la pose/ángulo del brazo.
   2. **Sensor de fin de carrera o encoder lineal** que detecte el contacto con el sustrato y el descenso efectivo a cota.
 
 - **RA-07: Respeto estricto del cubo de 60x60x60 cm (±25%)**  
@@ -54,9 +54,10 @@
 
 ## 5. Reglas del Manipulador de Siembra (RD-019, revierte RD-004)
 
-- **RA-09: Presupuesto de masa/centro de masa y estabilidad del manipulador de 4 GDL, obligatorio antes de integración**  
-  RD-019 revirtió RD-004 (que había descartado un brazo robótico por "ineficiencia en grados de libertad y peso") y adoptó un manipulador articulado de 4 GDL con la barrena como efector final, por mandato directo del equipo/Ferney. El manipulador tiene **4 motores** — una unidad más que los "3 servomotores de alto consumo" que RD-004 citaba como la razón original del descarte. El equipo confirmó explícitamente que **no se ha hecho todavía** la evaluación de masa, centro de masa y consumo de esta alternativa. Por lo tanto:
+- **RA-09: Presupuesto de masa/centro de masa, consumo y tiempo de ciclo del manipulador de 4 GDL, obligatorio antes de integración**  
+  RD-019 revirtió RD-004 (que había descartado un brazo robótico por "ineficiencia en grados de libertad y peso") y adoptó un manipulador articulado de 4 GDL con la barrena como efector final, por mandato directo del equipo/Ferney. El manipulador tiene **4 motores** — una unidad más que los "3 servomotores de alto consumo" que RD-004 citaba como la razón original del descarte. **RD-020 encontró además** que `diseno_mecanismo_siembra.md` ya había cuantificado el riesgo de tiempo de ciclo (45-90 s por orificio del brazo vs 8-15 s de la barrena fija) y de repetibilidad de la cota de 3 cm (dependiente de cinemática inversa, no de un tope mecánico directo). El equipo confirmó explícitamente que **no se ha hecho todavía** la evaluación de masa, centro de masa y consumo de esta alternativa. Por lo tanto:
   1. Antes de integrar el manipulador al chasis definitivo, debe calcularse el presupuesto de masa y la posición del centro de masa combinado (manipulador + VGSTR + chasis), y compararlo contra el margen de estabilidad del cubo de 60x60x60 cm.
   2. Debe ejecutarse un ensayo de banco de estabilidad (riesgo de vuelco) con el manipulador en su posición de máximo alcance/extensión, no solo en reposo.
   3. Debe documentarse el consumo eléctrico real de los 4 motores (pico y continuo) una vez seleccionado el modelo concreto — no se asume ni se infiere un valor genérico.
-  4. Si el presupuesto de masa/estabilidad falla, debe escalarse de inmediato a Ferney con los datos documentados — igual que RA-08, no existe alternativa preaprobada lista para sustituir el manipulador sin reabrir la decisión desde cero.
+  4. Debe medirse el tiempo de ciclo real completo (posicionamiento + extracción + siembra + tape + retracción) y compararlo contra el presupuesto total de misión (<10 min, REQ-02) y contra la cifra de referencia de 45-90s/orificio de `diseno_mecanismo_siembra.md` (RD-020) — si el ciclo real excede significativamente los 8-15s de la barrena fija, debe documentarse como trade-off aceptado, no omitirse.
+  5. Si el presupuesto de masa/estabilidad/ciclo falla, debe escalarse de inmediato a Ferney con los datos documentados — igual que RA-08, no existe alternativa preaprobada lista para sustituir el manipulador sin reabrir la decisión desde cero.
