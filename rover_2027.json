@@ -547,13 +547,13 @@
     },
     {
       "id": "k-1796960000000",
-      "title": "[REQ-01] Decidir con Juan José qué piezas del CAD del anteproyecto VGSTR se reutilizan y cuáles se rediseñan (vence 2026-12-18)",
+      "title": "[DECISIÓN DE EQUIPO] [REQ-01] Decidir con Juan José qué piezas del CAD del anteproyecto VGSTR se reutilizan y cuáles se rediseñan (vence 2026-12-18)",
       "category": "Manufactura",
       "status": "todo",
       "assignee": "Sin asignar",
       "assigneeAvatar": "SA",
       "assignees": [],
-      "description": "ENTREGABLE: Documento de decisión CAD (qué se hereda / qué se rediseña), confirmado por Juan José"
+      "description": "ENTREGABLE: Documento de decisión CAD (qué se hereda / qué se rediseña), confirmado por Juan José | RA-10/RD-021: socializar con todo el equipo antes de cerrar (qué se decide/compra y por qué)."
     },
     {
       "id": "k-1796960000001",
@@ -597,13 +597,13 @@
     },
     {
       "id": "k-1796960000005",
-      "title": "[REQ-01] Emitir la orden de compra combinada: 3 motores Pololu + 3 drivers BTS7960 faltantes (vence 2027-01-10)",
+      "title": "[DECISIÓN DE EQUIPO] [REQ-01] Emitir la orden de compra combinada: 3 motores Pololu + 3 drivers BTS7960 faltantes (vence 2027-01-10)",
       "category": "Electrónica",
       "status": "todo",
       "assignee": "Sin asignar",
       "assigneeAvatar": "SA",
       "assignees": [],
-      "description": "ENTREGABLE: Orden de compra enviada + bom_preliminar.md actualizado con inventario real 3/6"
+      "description": "ENTREGABLE: Orden de compra enviada + bom_preliminar.md actualizado con inventario real 3/6 | RA-10/RD-021: socializar con todo el equipo antes de cerrar (qué se decide/compra y por qué)."
     },
     {
       "id": "k-1796960000006",
@@ -687,13 +687,13 @@
     },
     {
       "id": "k-1796970000006",
-      "title": "[REQ-03] Especificar y cotizar el modelo/torque de los 4 motores del manipulador (hueco de contexto, no inferir modelo) (vence 2026-12-18)",
+      "title": "[DECISIÓN DE EQUIPO] [REQ-03] Especificar y cotizar el modelo/torque de los 4 motores del manipulador (hueco de contexto, no inferir modelo) (vence 2026-12-18)",
       "category": "Electrónica",
       "status": "todo",
       "assignee": "Sin asignar",
       "assigneeAvatar": "SA",
       "assignees": [],
-      "description": "ENTREGABLE: Ficha técnica de actuadores del manipulador"
+      "description": "ENTREGABLE: Ficha técnica de actuadores del manipulador | RA-10/RD-021: socializar con todo el equipo antes de cerrar (qué se decide/compra y por qué)."
     },
     {
       "id": "k-1796970000007",

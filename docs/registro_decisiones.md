@@ -610,15 +610,49 @@ El equipo informó que la decisión de locomoción VGSTR no partió de cero: **J
 
 ---
 
+### [RD-021] 2026-12-10 — Regla de gobernanza: toda decisión de diseño/selección de componente y toda cotización/compra requiere visibilidad y aprobación de todo el equipo, no solo del departamento ejecutor
+
+**Fase:** Elaboration (G1) — Gobernanza / Project Management
+**Tipo:** Regla de Proceso de Equipo (no técnica)
+**Severidad:** Alta — gobierna cómo se cierra cualquier decisión futura, incluidas las de las 3 pistas de Capa 1 (Manufactura/Electrónica/Programación)
+
+**Descripción:** Al repartir el WBS de Capa 1 por departamento (Manufactura/Electrónica/Programación), el usuario aclaró dos reglas de proceso que no estaban escritas en ningún documento:
+
+1. **La documentación no se reparte explícitamente por departamento** — es una responsabilidad transversal que todo el equipo ya asumió ("firmaron verbalmente" que la documentación va con cada tarea, sin necesidad de una tarjeta separada por eso). No se crean tarjetas de Kanban de "entregar documentación" por departamento; cada entregable técnico YA incluye su documentación como parte del mismo entregable (esto es coherente con cómo se definieron los entregables de Capa 1: "ficha técnica", "reporte dimensional", "hoja de ensayo" — todos son, en sí mismos, documentación del trabajo técnico).
+2. **Toda decisión que implique debatir o escoger entre alternativas** (selección de sensor, de componente, de diseño, o cualquier punto que requiera "democracia" del equipo) **debe tomarse en grupo**, no unilateralmente por el departamento que ejecuta la tarea. Esto incluye explícitamente las **cotizaciones/compras**: todo el equipo debe saber **qué** se va a comprar y **por qué** se gastará determinado dinero en determinado elemento, como mecanismo de justificación y contexto compartido — no solo el departamento de Electrónica que gestiona la compra.
+
+**Impacto sobre el Kanban ya construido:** de las 48 tarjetas actuales, se identifican como "decisión de equipo / cotización" (requieren socialización antes de cerrarse, no solo ejecución del departamento):
+- `[REQ-01] Decidir con Juan José qué piezas del CAD... se reutilizan` (Manufactura) — decisión de diseño.
+- `[REQ-01] Emitir la orden de compra combinada (3 motores + 3 drivers)` (Electrónica) — cotización/gasto.
+- `[REQ-03] Especificar y cotizar el modelo/torque de los 4 motores del manipulador` (Electrónica) — decisión de diseño + cotización, hueco de contexto ya marcado en RD-019 Acción Requerida 2.
+- Pendiente al agregarse en el futuro: la cotización del receptor GPS-RTK (N-01/N-02 de `bom_preliminar.md`, Oleada 3) tendrá la misma marca cuando se registre como tarjeta.
+
+El resto de las tarjetas (cableados, implementación de drivers, ensayos de banco, cálculos de memoria) son **ejecución técnica dentro del alcance ya decidido**, no debates — no requieren aprobación de todo el equipo antes de ejecutarse, solo informar el resultado.
+
+**Solución Aplicada:**
+- `reglas_arquitectura.md`: nueva regla **RA-10** (gobernanza de decisiones de equipo), sección "## 6. Reglas de Gobernanza y Toma de Decisiones".
+- `rover_2027.json` (`customKanbanTasks`): las 3 tarjetas identificadas arriba se marcan con el prefijo `[DECISIÓN DE EQUIPO]` en el título y una nota en `description` explicando qué debe socializarse antes de cerrarse.
+
+**Estado:** CERRADO — regla de gobernanza activa desde el 2026-12-10, aplica retroactivamente a toda decisión ya registrada en este documento y prospectivamente a toda decisión futura.
+
+**Acción Requerida:**
+1. Cuando se agregue la tarjeta de cotización del receptor GPS-RTK (Oleada 3, REQ-06), aplicar el mismo prefijo `[DECISIÓN DE EQUIPO]`.
+2. Antes de cerrar cualquiera de las 3 tarjetas ya marcadas, confirmar que hubo una instancia de socialización con todo el equipo (reunión, mensaje de grupo, etc.) — no basta con que el departamento ejecutor decida y reporte el resultado ya hecho.
+
+**Lección Aprendida:** Una regla de gobernanza sobre CÓMO se toman las decisiones del equipo es, en sí misma, una decisión de arquitectura de proceso (RUP: disciplina de Project Management / Change Management) y debe registrarse con el mismo rigor que una decisión técnica — no es "solo una aclaración de flujo de trabajo" que se puede dejar sin documentar, porque gobierna la validez de todas las decisiones futuras del proyecto.
+
+---
+
 ## Estadísticas
 
 | Métrica | Valor |
 |---------|-------|
-| Total entradas | 21 |
+| Total entradas | 22 |
 | Errores críticos | 0 |
-| Decisiones de arquitectura cerradas | 19 (RD-001 parcial, RD-002 a RD-007 (RD-004 revertida por RD-019), RD-008 cerrada por RD-014, RD-008 bis cerrada por RD-014, RD-010 parcial, RD-012 corregido por RD-013, RD-013, RD-014, RD-015, RD-016, RD-017 parcial, RD-018, RD-019 parcial, RD-020) |
+| Decisiones de arquitectura cerradas | 20 (RD-001 parcial, RD-002 a RD-007 (RD-004 revertida por RD-019), RD-008 cerrada por RD-014, RD-008 bis cerrada por RD-014, RD-010 parcial, RD-012 corregido por RD-013, RD-013, RD-014, RD-015, RD-016, RD-017 parcial, RD-018, RD-019 parcial, RD-020, RD-021) |
 | Decisiones abiertas / huecos de contexto | 5 (RD-009 — pista y fecha marzo/abril; RD-011 — logística Cali-Bogotá; RD-016 — adaptación formal del anteproyecto: química de batería, firmware ESP32; RD-017 — compra de 3 motores Pololu + 3 drivers BTS7960 faltantes, corregido por RD-018; RD-019/RD-020 — presupuesto de masa/consumo/estabilidad/tiempo de ciclo del manipulador de 4 GDL, RA-09) |
 | Deuda documental pendiente | Ninguna activa |
 | Riesgo mecánico aceptado (no resuelto) | RD-014 (VGSTR) y RD-019 (manipulador de 4 GDL) — ambos adoptados por mandato del equipo contra el criterio cuantitativo de un análisis o decisión previa ya cerrada (matriz comparativa en RD-014; `diseno_mecanismo_siembra.md` en RD-019/RD-020: 45-90s de ciclo vs 8-15s, consumo, repetibilidad). Sin presupuesto de masa/consumo/estabilidad/tiempo de ciclo todavía hecho (RA-09 pendiente) |
 | Fase actual | Elaboration (G1) — pendiente cierre; bloqueado por RD-009, RD-011 y las decisiones de adaptación de RD-016/RD-017/RD-018/RD-019/RD-020 |
 | Última actualización | 2026-12-10 |
+| Reglas de gobernanza activas | RA-10: toda decisión de diseño/selección de componente y toda cotización/compra requiere visibilidad y aprobación de todo el equipo, no solo del departamento ejecutor (RD-021) |

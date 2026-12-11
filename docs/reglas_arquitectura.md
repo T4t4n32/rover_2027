@@ -61,3 +61,15 @@
   3. Debe documentarse el consumo eléctrico real de los 4 motores (pico y continuo) una vez seleccionado el modelo concreto — no se asume ni se infiere un valor genérico.
   4. Debe medirse el tiempo de ciclo real completo (posicionamiento + extracción + siembra + tape + retracción) y compararlo contra el presupuesto total de misión (<10 min, REQ-02) y contra la cifra de referencia de 45-90s/orificio de `diseno_mecanismo_siembra.md` (RD-020) — si el ciclo real excede significativamente los 8-15s de la barrena fija, debe documentarse como trade-off aceptado, no omitirse.
   5. Si el presupuesto de masa/estabilidad/ciclo falla, debe escalarse de inmediato a Ferney con los datos documentados — igual que RA-08, no existe alternativa preaprobada lista para sustituir el manipulador sin reabrir la decisión desde cero.
+
+---
+
+## 6. Reglas de Gobernanza y Toma de Decisiones (RD-021)
+
+- **RA-10: Toda decisión de diseño/selección de componente y toda cotización/compra requiere visibilidad y aprobación de todo el equipo, no solo del departamento ejecutor**  
+  El WBS de Capa 1 se organiza por departamento (Manufactura/Electrónica/Programación), pero esa organización es de **ejecución**, no de **autoridad de decisión**. El equipo aclaró explícitamente (RD-021) que:
+  1. La **ejecución técnica** dentro del alcance ya decidido (cableados, implementación de drivers, ensayos de banco, cálculos de memoria) la hace el departamento responsable sin necesidad de aprobación previa de todo el equipo — solo debe informar el resultado.
+  2. Toda **decisión que implique debatir o escoger entre alternativas** (selección de sensor, de componente, de diseño, o cualquier punto que requiera "democracia" del equipo) debe tomarse en grupo, nunca unilateralmente por el departamento que ejecuta la tarea relacionada.
+  3. Toda **cotización o compra** debe socializarse con todo el equipo antes de cerrarse: qué se compra, por qué, y cuánto cuesta — como mecanismo de justificación y contexto compartido, no solo registro contable del departamento de Electrónica.
+  4. La **documentación NO se reparte como tarea separada por departamento** — es una responsabilidad transversal ya asumida por todo el equipo; cada entregable técnico (ficha técnica, reporte dimensional, hoja de ensayo) ya es, en sí mismo, la documentación de ese trabajo.
+  5. Toda tarjeta del Kanban que sea una decisión de diseño o una cotización/compra debe marcarse explícitamente con el prefijo `[DECISIÓN DE EQUIPO]` en el título, para que no se cierre como si fuera una tarea de ejecución ordinaria.
