@@ -519,177 +519,6 @@
       ]
     },
     {
-      "id": "k-1796950000005",
-      "title": "REQ-03.1 Especificar modelo/torque de los 4 motores del manipulador (hueco de contexto, no inferir) (vence 2026-12-18)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000006",
-      "title": "REQ-03.2 Diseño CAD del manipulador escalado al rover real (ya programado en customDeliverables) (vence 2027-01-05)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000007",
-      "title": "REQ-03.3 Implementar driver de 4 motores + barrena en ESP32/micro-ROS (vence 2026-12-22)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000008",
-      "title": "REQ-03.4 Lógica de límite de profundidad con doble restricción, reubicada en efector final (RA-06) (vence 2027-01-05)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000009",
-      "title": "REQ-03.5 Control del servomotor dosificador de 3 semillas en efector final móvil (vence 2027-01-08)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000010",
-      "title": "REQ-03.6 Presupuesto de masa/CoM/consumo/tiempo de ciclo del manipulador (RA-09, RD-020) (vence 2027-01-12)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000011",
-      "title": "REQ-03.7 Ensayo de banco TP-02: 10 ciclos extraer+sembrar+tapar (vence 2027-01-18)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000012",
-      "title": "REQ-07.1 Diseño del nodo ROS2 agro_sensors_node (I2C/ADC, mensaje AgroSensors.msg) (vence 2026-12-22)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000013",
-      "title": "REQ-07.2 Driver I2C del BME280 (temp/humedad/presión) (vence 2027-01-05)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000014",
-      "title": "REQ-07.3 Calibración de sensor UV (GUVA-S12SD) y sonda de pH (vence 2027-01-12)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000015",
-      "title": "REQ-07.4 Ensayo TP-03: comparación contra estación ambiental de referencia (vence 2027-01-18)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000016",
-      "title": "REQ-08.1 Verificar/documentar configuración de captura de cámara (vence 2026-12-18)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000017",
-      "title": "REQ-08.2 Validar sincronización audio/video (vence 2027-01-05)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000018",
-      "title": "REQ-08.3 Almacenamiento local con política de retención en Raspberry Pi (vence 2027-01-10)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000019",
-      "title": "REQ-08.4 Prueba de banco de captura continua de 10 min (vence 2027-01-15)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000020",
-      "title": "REQ-09.1 Formalizar diseño de telemetry_bridge_node (payload JSON, cifrado AES-128) (vence 2026-12-22)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000021",
-      "title": "REQ-09.2 Implementar cifrado simétrico + hash de integridad (vence 2027-01-05)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000022",
-      "title": "REQ-09.3 Configurar y probar broker MQTT (Mosquitto) en Estación Base (vence 2027-01-10)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000023",
-      "title": "REQ-09.4 Ensayo preliminar TP-05: transmisión 1Hz a 10m (vence 2027-01-18)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
       "id": "k-1796950000100",
       "title": "[ALERTA] Capa 2 — integración de navegación (23-ene-2027 interno vs. Oleada 3 oficial: feb-2027): Contenido técnico pendiente de reconciliación de cronograma (ver ruta_accion_cumplimiento_rf.md v1.9.0, nota del 2026-12-10): esta fecha interna es más agresiva que las Oleadas oficiales del documento (que llegan hasta 2027-04-15). No se asignan actividades aquí hasta que el equipo decida formalmente comprimir el documento oficial o ajustar este calendario interno.",
       "category": "Capa 2 - Pendiente de Reconciliación",
@@ -795,6 +624,316 @@
       "assigneeAvatar": "SA",
       "assignees": [],
       "description": "ENTREGABLE: Script/nodo de prueba de banco + log de datos exportado | Insumo compartido para TP-01 (con Manufactura y Electrónica)"
+    },
+    {
+      "id": "k-1796970000000",
+      "title": "[REQ-03] Diseñar el diferencial de muñeca (transmisión por poleas) del manipulador (vence 2026-12-18)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Plano/CAD de la transmisión y diferencial cónico"
+    },
+    {
+      "id": "k-1796970000001",
+      "title": "[REQ-03] Diseñar/adaptar en CAD las piezas nuevas del manipulador (brazo+efector final) a escala real del rover (vence 2027-01-05)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Archivos CAD escalados + reporte dimensional"
+    },
+    {
+      "id": "k-1796970000002",
+      "title": "[REQ-03] Fabricar/mecanizar el tope mecánico rígido del efector final (límite físico de 30 mm) (vence 2027-01-05)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Pieza fabricada + verificación dimensional"
+    },
+    {
+      "id": "k-1796970000003",
+      "title": "[REQ-03] Calcular el presupuesto de masa/centro de masa del manipulador en extensión máxima (RA-09) (vence 2027-01-12)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Memoria de cálculo de masa/CoM"
+    },
+    {
+      "id": "k-1796970000004",
+      "title": "[REQ-03] Ejecutar el ensayo de banco de estabilidad (riesgo de vuelco) en extensión máxima (RA-09) (vence 2027-01-12)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Hoja de ensayo de estabilidad"
+    },
+    {
+      "id": "k-1796970000005",
+      "title": "[REQ-03] Ensamblar mecánicamente el manipulador completo + efector final + dosificador, listo para TP-02 (vence 2027-01-18)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Manipulador armado + fotos de verificación | Insumo compartido con: Electrónica, Programación"
+    },
+    {
+      "id": "k-1796970000006",
+      "title": "[REQ-03] Especificar y cotizar el modelo/torque de los 4 motores del manipulador (hueco de contexto, no inferir modelo) (vence 2026-12-18)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Ficha técnica de actuadores del manipulador"
+    },
+    {
+      "id": "k-1796970000007",
+      "title": "[REQ-03] Cablear los 4 motores del manipulador + barrena + sensor de fin de carrera del efector final (vence 2027-01-05)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Cableado terminado + prueba de continuidad"
+    },
+    {
+      "id": "k-1796970000008",
+      "title": "[REQ-03] Cablear y conectar el servomotor dosificador de semillas (vence 2027-01-08)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Servo conectado y alimentado"
+    },
+    {
+      "id": "k-1796970000009",
+      "title": "[REQ-03] Medir el consumo eléctrico real de los 4 motores (pico y continuo) una vez seleccionado el modelo (RA-09) (vence 2027-01-12)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Tabla de consumo pico/continuo medido"
+    },
+    {
+      "id": "k-1796970000010",
+      "title": "[REQ-03] Implementar el driver de control de los 4 motores + barrena en ESP32/micro-ROS (cinemática básica) (vence 2026-12-22)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Nodo manipulator_control (código fuente)"
+    },
+    {
+      "id": "k-1796970000011",
+      "title": "[REQ-03] Implementar la lógica de software del límite de profundidad (doble restricción: tope + sensor fin de carrera) (vence 2027-01-05)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Función depth_limit_check() con prueba unitaria"
+    },
+    {
+      "id": "k-1796970000012",
+      "title": "[REQ-03] Implementar el control del servomotor dosificador (indexación de 3 semillas) (vence 2027-01-08)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Nodo seed_dispenser_control (código fuente)"
+    },
+    {
+      "id": "k-1796970000013",
+      "title": "[REQ-03] Medir el tiempo de ciclo real del manipulador y compararlo contra 45-90s/orificio de referencia (RD-020) (vence 2027-01-12)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Reporte de tiempo de ciclo medido vs. referencia"
+    },
+    {
+      "id": "k-1796970000014",
+      "title": "[REQ-03] Ejecutar e instrumentar el ensayo de banco TP-02 (10 ciclos, registro de desviación de 3cm) (vence 2027-01-18)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Hoja de resultados TP-02 con desviación medida | Insumo compartido con: Manufactura, Electrónica"
+    },
+    {
+      "id": "k-1796970000015",
+      "title": "[REQ-07] Diseñar el nodo ROS2 agro_sensors_node (arquitectura I2C/ADC, mensaje AgroSensors.msg) (vence 2026-12-22)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Sección de arquitectura + definición de mensaje"
+    },
+    {
+      "id": "k-1796970000016",
+      "title": "[REQ-07] Cablear el BME280 por I2C a la Raspberry Pi/ESP32 (vence 2027-01-05)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: BME280 cableado y detectado en el bus I2C"
+    },
+    {
+      "id": "k-1796970000017",
+      "title": "[REQ-07] Implementar el driver de lectura I2C del BME280 (temperatura/humedad/presión) (vence 2027-01-05)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Código del driver integrado en agro_sensors_node | Insumo compartido con: Electrónica"
+    },
+    {
+      "id": "k-1796970000018",
+      "title": "[REQ-07] Cablear el sensor UV (GUVA-S12SD) y la sonda de pH (E-201-C) a las entradas analógicas (vence 2027-01-12)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Sensores cableados y con lectura cruda disponible"
+    },
+    {
+      "id": "k-1796970000019",
+      "title": "[REQ-07] Implementar la lectura analógica y la curva de calibración de UV y pH (vence 2027-01-12)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Tabla de calibración (lectura cruda vs. referencia) | Insumo compartido con: Electrónica"
+    },
+    {
+      "id": "k-1796970000020",
+      "title": "[REQ-07] Ejecutar el ensayo TP-03 (comparación contra estación ambiental de referencia) (vence 2027-01-18)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Hoja de resultados TP-03 con error % medido | Insumo compartido con: Electrónica"
+    },
+    {
+      "id": "k-1796970000021",
+      "title": "[REQ-08] Verificar la conexión física e iluminación de la cámara USB a bordo (vence 2026-12-18)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Cámara conectada y verificada físicamente"
+    },
+    {
+      "id": "k-1796970000022",
+      "title": "[REQ-08] Documentar/configurar resolución, fps y formato de captura de la cámara (vence 2026-12-18)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Sección de especificación de captura documentada | Insumo compartido con: Electrónica"
+    },
+    {
+      "id": "k-1796970000023",
+      "title": "[REQ-08] Validar la sincronización de audio (micrófono USB) con el stream de video (vence 2027-01-05)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Clip de prueba con audio/video sincronizados"
+    },
+    {
+      "id": "k-1796970000024",
+      "title": "[REQ-08] Implementar el almacenamiento local en la Raspberry Pi con política de retención (vence 2027-01-10)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Script/nodo de grabación con política documentada"
+    },
+    {
+      "id": "k-1796970000025",
+      "title": "[REQ-08] Ejecutar la prueba de banco de captura continua de 10 minutos (vence 2027-01-15)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Log + reporte de captura sin cortes"
+    },
+    {
+      "id": "k-1796970000026",
+      "title": "[REQ-09] Formalizar el diseño de telemetry_bridge_node (payload JSON, cifrado AES-128) (vence 2026-12-22)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Sección de arquitectura consolidada del nodo"
+    },
+    {
+      "id": "k-1796970000027",
+      "title": "[REQ-09] Implementar el cifrado simétrico y el hash de integridad del payload (vence 2027-01-05)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Módulo crypto_utils con pruebas unitarias"
+    },
+    {
+      "id": "k-1796970000028",
+      "title": "[REQ-09] Montar y conectar en red el equipo de la Estación Base (router/PC/Raspberry) (vence 2027-01-10)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Estación Base armada y en red local"
+    },
+    {
+      "id": "k-1796970000029",
+      "title": "[REQ-09] Configurar y probar el broker MQTT (Eclipse Mosquitto) en la Estación Base (vence 2027-01-10)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: mosquitto.conf + script de arranque documentado | Insumo compartido con: Electrónica"
+    },
+    {
+      "id": "k-1796970000030",
+      "title": "[REQ-09] Ejecutar el ensayo preliminar TP-05 (transmisión 1Hz a 10m, pérdida de paquetes) (vence 2027-01-18)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Hoja de resultados TP-05 con % de pérdida medido | Insumo compartido con: Electrónica"
     }
   ],
   "customTeamMembers": [
