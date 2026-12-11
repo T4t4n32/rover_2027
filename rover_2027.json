@@ -7,112 +7,112 @@
   "semester": "2027-s1",
   "matrix": {
     "business_model-inception": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Justificar la viabilidad y motivación del proyecto frente a la convocatoria oficial.\n- **Metodología**: Análisis de la convocatoria del Reto de Innovación ROVER 2027 (soberanía tecnológica, agricultura de precisión) y encaje con el perfil del equipo (mecatrónica, UAO Cali).\n- **Resultados/Evidencia**: docs/entregables/paquete_inscripcion.md (abstract/descripción con conteo de palabras verificado); docs/contexto_funcional.md v1.4.0.\n",
+      "evidenceLink": "docs/entregables/paquete_inscripcion.md",
+      "lastUpdated": "2026-12-10"
     },
     "requirements-inception": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Identificar actores, requisitos funcionales de alto nivel y criterios de aceptación medibles.\n- **Metodología**: Derivación de REQ-01 a REQ-010 desde la rúbrica oficial de la convocatoria, con prioridad (Alta/Media/Baja) y trazabilidad usecase/design/code/test.\n- **Resultados/Evidencia**: requirements[] de este JSON (10 REQ); docs/contexto_funcional.md.\n",
+      "evidenceLink": "docs/contexto_funcional.md",
       "lastUpdated": "2026-12-10"
     },
     "analysis_design-inception": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Explorar alternativas de arquitectura para los subsistemas de mayor riesgo (locomoción, siembra) antes de fijar una línea base.\n- **Metodología**: Matrices comparativas cuantitativas: analisis_morfologico_locomocion.md (oruga vs. ruedas vs. piernas) y diseno_mecanismo_siembra.md (barrena fija vs. brazo articulado).\n- **Resultados/Evidencia**: docs/analisis_morfologico_locomocion.md; docs/diseno_mecanismo_siembra.md (ambos con cierre documentado tras decisiones posteriores RD-014/RD-019 — ver registro_decisiones.md).\n",
+      "evidenceLink": "docs/analisis_morfologico_locomocion.md",
+      "lastUpdated": "2026-12-10"
     },
     "implementation-inception": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: No corresponde implementar en Inception (RUP: 'No implementation before the required gate').\n- **Metodología**: N/A — el único antecedente de código/hardware es el prototipo parcial del anteproyecto de Juan José (RD-016), no código propio del equipo.\n- **Resultados/Evidencia**: Sin evidencia propia todavía; antecedente en hardware/Informacion_anteproyecto/ (RD-016/017/018).\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "test-inception": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: No corresponde ejecutar pruebas formales en Inception; solo identificar la estrategia.\n- **Metodología**: N/A — estrategia de pruebas se define recién en Elaboration (fases_pruebas.md).\n- **Resultados/Evidencia**: Pendiente: fases_pruebas.md ya existe (v1.1.0) pero fue producido en la fase de Elaboration, no de Inception.\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "deployment-inception": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: No aplica en Inception.\n- **Metodología**: N/A\n- **Resultados/Evidencia**: N/A\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "change_management-inception": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Establecer el registro de decisiones desde el primer día del proyecto.\n- **Metodología**: registro_decisiones.md creado junto con el primer commit del repositorio, con regla explícita de no editar/borrar entradas retroactivamente.\n- **Resultados/Evidencia**: docs/registro_decisiones.md (RD-001 en adelante, 21 entradas al 2026-12-10).\n",
+      "evidenceLink": "docs/registro_decisiones.md",
+      "lastUpdated": "2026-12-10"
     },
     "project_management-inception": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Definir gates, fechas oficiales y registrar el equipo de trabajo.\n- **Metodología**: fases_desarrollo.md con Gates G1 (30-ene-2027)/G2 (20-mar-2027)/G3 (15-abr-2027); customTeamMembers con 13 integrantes.\n- **Resultados/Evidencia**: docs/fases_desarrollo.md. NOTA ABIERTA: 12/13 integrantes tienen rol genérico 'Colaborador' sin diferenciación por disciplina (Manufactura/Electrónica/Programación) — hueco de contexto pendiente de la próxima reunión de equipo, no se infiere.\n",
+      "evidenceLink": "docs/fases_desarrollo.md",
+      "lastUpdated": "2026-12-10"
     },
     "environment-inception": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Fijar el stack tecnológico base (SO, distro ROS2, simulador).\n- **Metodología**: Verificación del entorno de desarrollo real (host 'Heat': Ubuntu 22.04.5 LTS, ROS2 Humble, Ignition Gazebo 6).\n- **Resultados/Evidencia**: docs/documentacion_arquitectura.md (stack tecnológico); confirmado como baseline del proyecto.\n",
+      "evidenceLink": "docs/documentacion_arquitectura.md",
+      "lastUpdated": "2026-12-10"
     },
     "business_model-elaboration": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Confirmar viabilidad económica (presupuesto, BOM preliminar) antes de comprometer fabricación.\n- **Metodología**: BOM preliminar con huecos de contexto explícitos (sin inventar modelos) y costos por ítem.\n- **Resultados/Evidencia**: docs/bom_preliminar.md. Pendiente de cierre: compra combinada 3 motores+3 drivers (RD-017/018) y motores del manipulador (RD-019, S-02/S-03/S-04 sin especificar).\n",
+      "evidenceLink": "docs/bom_preliminar.md",
+      "lastUpdated": "2026-12-10"
     },
     "requirements-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Formalizar RNF trazados a cada REQ y cerrar la ruta de acción/precedencia con aprobación del equipo.\n- **Metodología**: requisitos_no_funcionales.md (v2.4.0) y ruta_accion_cumplimiento_rf.md (v1.9.0) ya redactados y propagados.\n- **Resultados/Evidencia**: docs/requisitos_no_funcionales.md; docs/ruta_accion_cumplimiento_rf.md. NO completo: la ruta de acción sigue en estado 'PROPUESTA para aprobación del equipo (Gate G1)' — falta la aprobación formal del equipo para cerrar esta disciplina.\n",
+      "evidenceLink": "docs/ruta_accion_cumplimiento_rf.md",
+      "lastUpdated": "2026-12-10"
     },
     "analysis_design-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Fijar la arquitectura baseline (VGSTR + manipulador 4 GDL + GPS-RTK sin LiDAR) con los riesgos mecánicos mitigados.\n- **Metodología**: documentacion_arquitectura.md actualizada; RD-014 (VGSTR) y RD-019 (manipulador) cerradas por mandato del equipo, con riesgo mecánico/consumo ACEPTADO pero NO RESUELTO (RA-08, RA-09).\n- **Resultados/Evidencia**: docs/documentacion_arquitectura.md; docs/reglas_arquitectura.md (RA-08/RA-09). NO completo: ningún ensayo de banco (TP-01, TP-02) se ha ejecutado todavía — el riesgo mecánico sigue sin retirar, que es justamente el criterio de salida de Elaboration (G1).\n",
+      "evidenceLink": "docs/documentacion_arquitectura.md",
+      "lastUpdated": "2026-12-10"
     },
     "implementation-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: N/A como entregable cerrado — Elaboration permite prototipos exploratorios, no código de producción.\n- **Metodología**: Ningún nodo ROS2/firmware propio existe todavía (`coverage.code = false` en 8 de 10 REQ).\n- **Resultados/Evidencia**: requirements[] de este JSON. Correcto que quede incompleto: cerrar esto antes de G1 violaría 'No implementation before the required gate' de robotics-rup.\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "test-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Definir la estrategia y los casos de prueba de banco (TP-01 a TP-05) por requisito.\n- **Metodología**: fases_pruebas.md con TP-01 a TP-05 definidos y trazados a REQ.\n- **Resultados/Evidencia**: docs/fases_pruebas.md (v1.1.0). NO completo: cero pruebas ejecutadas todavía (solo definidas) — ejecutarlas es condición de entrada a Construction (Oleada 1 de ruta_accion_cumplimiento_rf.md).\n",
+      "evidenceLink": "docs/fases_pruebas.md",
+      "lastUpdated": "2026-12-10"
     },
     "deployment-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: N/A en Elaboration — el despliegue se valida en Transition (Gate G3).\n- **Metodología**: N/A\n- **Resultados/Evidencia**: N/A\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "change_management-elaboration": {
-      "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "completed": true,
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Mantener el registro de decisiones y las reglas de arquitectura derivadas como vinculantes durante Elaboration.\n- **Metodología**: 21 decisiones registradas (RD-001 a RD-020, incl. RD-008 bis) con reversiones explícitas (RD-004→RD-019, RD-013/014) documentadas como entradas nuevas, nunca editando el histórico.\n- **Resultados/Evidencia**: docs/registro_decisiones.md; docs/reglas_arquitectura.md (RA-01 a RA-09).\n",
+      "evidenceLink": "docs/registro_decisiones.md",
+      "lastUpdated": "2026-12-10"
     },
     "project_management-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Construir el WBS por disciplina de equipo (Manufactura/Electrónica/Programación) y corregir los contadores de iteración.\n- **Metodología**: customKanbanTasks ampliado con 32 tareas técnicas puntuales de Capa 1 (deliverable + plazo, sin inventar responsables); inceptionIterations/elaborationIterations corregidos (antes: constructionIterations=5 con elaborationIterations=0, violación de la progresión RUP).\n- **Resultados/Evidencia**: customKanbanTasks[] de este JSON. NO completo: 12/13 integrantes siguen sin rol diferenciado por disciplina — pendiente de la próxima reunión de equipo (hueco de contexto explícito, no inferido).\n",
       "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     "environment-elaboration": {
       "completed": false,
-      "notes": "# Hito de Investigación\n\n- **Objetivos**: ...\n- **Metodología**: ...\n- **Resultados/Evidencia**: ...\n",
-      "evidenceLink": "",
-      "lastUpdated": "2026-12-09"
+      "notes": "# Hito de Investigación\n\n- **Objetivos**: Verificar en banco (no solo en papel) que el entorno de desarrollo real soporta la arquitectura baseline (6 motores VGSTR, 4 motores manipulador, GPS-RTK).\n- **Metodología**: Entorno de desarrollo confirmado (ROS2 Humble, Ubuntu 22.04); hardware confirmado parcialmente en inventario (3/6 motores+drivers VGSTR, IMU, ACS712).\n- **Resultados/Evidencia**: docs/documentacion_arquitectura.md; docs/bom_preliminar.md. NO completo: receptor GPS-RTK concreto aún sin cotizar (N-01/N-02), motores del manipulador sin especificar (S-02/S-03/S-04) — ambos huecos de contexto abiertos.\n",
+      "evidenceLink": "docs/bom_preliminar.md",
+      "lastUpdated": "2026-12-10"
     },
     "business_model-construction": {
       "completed": false,
@@ -410,8 +410,8 @@
     }
   },
   "inceptionIterations": 1,
-  "elaborationIterations": 0,
-  "constructionIterations": 5,
+  "elaborationIterations": 1,
+  "constructionIterations": 0,
   "transitionIterations": 0,
   "createdAt": "2026-12-09T19:09:33.167Z",
   "updatedAt": "2026-12-10T20:01:02.627Z",
@@ -517,51 +517,6 @@
         "Juan José Ruales Clavijo",
         "Juan Sebastian Garcia Arcila"
       ]
-    },
-    {
-      "id": "k-1796950000000",
-      "title": "REQ-01.1 Confirmar con Juan José piezas CAD/ficha técnica reutilizables del anteproyecto VGSTR (vence 2026-12-18)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000001",
-      "title": "REQ-01.2 Adaptar CAD del anteproyecto al envolvente 60x60x60cm (±25%) (vence 2027-01-05)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000002",
-      "title": "REQ-01.3 Orden de compra combinada: 3 motores Pololu + 3 drivers BTS7960 faltantes (vence 2027-01-10)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000003",
-      "title": "REQ-01.4 Ensayo de banco TP-01 del mecanismo de geometría variable (limitado a 3 motores) (vence 2027-01-20)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
-    },
-    {
-      "id": "k-1796950000004",
-      "title": "REQ-01.5 Cálculo de presupuesto de masa del chasis vs. capacidad de 6 motores (vence 2027-01-20)",
-      "category": "Capa 1 - Ingeniería",
-      "status": "todo",
-      "assignee": "Sin asignar",
-      "assigneeAvatar": "SA",
-      "assignees": []
     },
     {
       "id": "k-1796950000005",
@@ -760,6 +715,86 @@
       "assignee": "Sin asignar",
       "assigneeAvatar": "SA",
       "assignees": []
+    },
+    {
+      "id": "k-1796960000000",
+      "title": "[REQ-01] Decidir con Juan José qué piezas del CAD del anteproyecto VGSTR se reutilizan y cuáles se rediseñan (vence 2026-12-18)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Documento de decisión CAD (qué se hereda / qué se rediseña), confirmado por Juan José"
+    },
+    {
+      "id": "k-1796960000001",
+      "title": "[REQ-01] Adaptar el CAD del anteproyecto al envolvente 60x60x60 cm (±25%) (vence 2027-01-05)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Archivos STEP/STL + reporte dimensional de verificación de cotas contra el CAD original"
+    },
+    {
+      "id": "k-1796960000002",
+      "title": "[REQ-01] Calcular el presupuesto de masa del chasis vs. capacidad de los 6 motores (vence 2027-01-20)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Memoria de cálculo de masa/torque"
+    },
+    {
+      "id": "k-1796960000003",
+      "title": "[REQ-01] Ensamblar mecánicamente el mecanismo de geometría variable (bastidor + oruga) listo para el ensayo de banco (vence 2027-01-20)",
+      "category": "Manufactura",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Mecanismo armado + fotos de verificación dimensional | Insumo compartido para TP-01 (con Electrónica y Programación)"
+    },
+    {
+      "id": "k-1796960000004",
+      "title": "[REQ-01] Formalizar la ficha técnica final de los 6 motores (2 tracción + 4 pivote) con specs verificadas (Pololu 37D 150:1) (vence 2026-12-18)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Ficha técnica de actuadores archivada en hardware/"
+    },
+    {
+      "id": "k-1796960000005",
+      "title": "[REQ-01] Emitir la orden de compra combinada: 3 motores Pololu + 3 drivers BTS7960 faltantes (vence 2027-01-10)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Orden de compra enviada + bom_preliminar.md actualizado con inventario real 3/6"
+    },
+    {
+      "id": "k-1796960000006",
+      "title": "[REQ-01] Cablear potencia y verificar continuidad de los 3 motores/drivers ya disponibles para el ensayo de banco (vence 2027-01-20)",
+      "category": "Electrónica",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Cableado terminado + prueba de continuidad documentada | Insumo compartido para TP-01 (con Manufactura y Programación)"
+    },
+    {
+      "id": "k-1796960000007",
+      "title": "[REQ-01] Implementar el firmware mínimo de control/lectura para ejecutar el ensayo de banco TP-01 (PWM + lectura ACS712 de corriente/par, registro de los 4 límites de carrera) (vence 2027-01-20)",
+      "category": "Programación",
+      "status": "todo",
+      "assignee": "Sin asignar",
+      "assigneeAvatar": "SA",
+      "assignees": [],
+      "description": "ENTREGABLE: Script/nodo de prueba de banco + log de datos exportado | Insumo compartido para TP-01 (con Manufactura y Electrónica)"
     }
   ],
   "customTeamMembers": [
